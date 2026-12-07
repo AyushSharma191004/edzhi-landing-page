@@ -392,6 +392,86 @@ html, body {
   .edzhome-note { animation: none; }
   .edzhome-btn, .edzhome-btn .bi { transition: none; }
 }
+
+
+/* ==========================================================================
+   EDZHI HOME – BOOK A DEMO MODAL   (append to edzhi.css)
+   Bootstrap modal + theme variables. Depends on .edzhome-btn / .edzhome-btn--primary.
+   ========================================================================== */
+
+/* Dark, semi-transparent overlay in the brand's dark tone */
+.modal-backdrop { --bs-backdrop-bg: var(--edz-color-dark); --bs-backdrop-opacity: .6; }
+
+.edzhome-book { --bs-modal-width: 34rem; }
+.edzhome-book .modal-dialog { margin-inline: auto; padding-inline: .75rem; }   /* breathing room on phones */
+
+/* Subtle open animation: fade + small rise/scale (replaces Bootstrap's slide-down) */
+.edzhome-book.fade .modal-dialog { transform: translateY(18px) scale(.97); transition: transform .3s cubic-bezier(.22, .61, .36, 1); }
+.edzhome-book.show .modal-dialog { transform: none; }
+
+.edzhome-book .modal-content {
+  position: relative; overflow: hidden; background: var(--edz-bg-white);
+  border: var(--edz-border-width-thin) solid var(--edz-border-color-soft); border-radius: 1.5rem;
+  box-shadow: 0 30px 70px -30px rgba(var(--edz-color-dark-rgb), .55);
+}
+.edzhome-book .modal-content::before {          /* dark → yellow top strip, same as the contact card */
+  content: ""; position: absolute; inset: 0 0 auto; height: .4rem;
+  background: linear-gradient(90deg, var(--edz-color-dark) 0 62%, var(--edz-color-primary) 62% 100%);
+}
+.edzhome-book .btn-close {
+  position: absolute; top: 1rem; right: 1rem; z-index: 2; width: .75rem; height: .75rem; padding: .5rem;
+  border-radius: var(--edz-radius-circle); background-color: var(--edz-bg-body); opacity: 1;
+  transition: background-color var(--edz-transition), transform var(--edz-transition);
+}
+.edzhome-book .btn-close:hover { background-color: var(--edz-color-primary); transform: rotate(90deg); }
+.edzhome-book .btn-close:focus { box-shadow: 0 0 0 .2rem rgba(var(--edz-color-primary-rgb), .5); }
+
+.edzhome-book .modal-body { padding: clamp(1.5rem, 1.2rem + 1.5vw, 2rem) clamp(1.25rem, 1rem + 2vw, 2rem) clamp(1.25rem, 1rem + 1.5vw, 1.75rem); }
+
+/* Heading */
+.edzhome-book__icon {
+  display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-bottom: .75rem;
+  border-radius: .875rem; background: var(--edz-color-primary); color: var(--edz-color-dark); font-size: 1.3rem;
+  box-shadow: 0 10px 20px -10px rgba(var(--edz-color-primary-rgb), .95);
+}
+.edzhome-book__title { margin: 0 0 .35rem; padding-right: 2rem; font-size: clamp(1.375rem, 1.2rem + .8vw, 1.625rem); font-weight: var(--edz-font-weight-extrabold); letter-spacing: var(--edz-letter-spacing-tight); }
+.edzhome-book__sub { margin: 0 0 1.25rem; font-size: var(--edz-font-size-sm); line-height: 1.6; color: var(--edz-text-muted); }
+
+/* Labels + fields */
+.edzhome-book .form-label { margin-bottom: .35rem; font-size: .875rem; font-weight: var(--edz-font-weight-semibold); }
+.edzhome-book__req { color: #e5484d; }
+.edzhome-book__opt { font-weight: var(--edz-font-weight-normal); color: var(--edz-text-muted); }
+.edzhome-book__input {
+  flex-wrap: nowrap; overflow: hidden; background: var(--edz-bg-white);
+  border: var(--edz-border-width-thin) solid var(--edz-border-color-soft); border-radius: .75rem;
+  transition: border-color var(--edz-transition), box-shadow var(--edz-transition);
+}
+.edzhome-book__input:hover { border-color: rgba(var(--edz-color-dark-rgb), .35); }
+.edzhome-book__input:focus-within { border-color: var(--edz-color-primary); box-shadow: 0 0 0 .2rem rgba(var(--edz-color-primary-rgb), .35); }
+.edzhome-book__input .input-group-text { padding: 0 .3rem 0 .9rem; border: 0; background: transparent; color: var(--edz-color-dark); font-size: 1.05rem; }
+.edzhome-book__input .form-control { padding: .7rem .9rem .7rem .5rem; border: 0; background: transparent; box-shadow: none; font-size: var(--edz-font-size-sm); color: var(--edz-color-dark); }
+.edzhome-book__input .form-control::placeholder { color: var(--edz-text-muted); opacity: .8; }
+.edzhome-book__input--area { align-items: flex-start; }
+.edzhome-book__input--area .input-group-text { padding-top: .8rem; }
+.edzhome-book__input--area textarea.form-control { min-height: 4.5rem; resize: vertical; }
+
+/* Validation messages (CSS only): shown under the field after the user touches/submits it */
+.edzhome-book__err { display: none; margin-top: .3rem; font-size: .75rem; line-height: 1.4; color: #c62d31; }
+.edzhome-book__field:has(.form-control:user-invalid) .edzhome-book__input { border-color: #e5484d; }
+.edzhome-book__field:has(.form-control:user-invalid:placeholder-shown) .edzhome-book__err--required { display: block; }
+.edzhome-book__field:has(.form-control:user-invalid:not(:placeholder-shown)) .edzhome-book__err--format { display: block; }
+.edzhome-book__field:has(.form-control:invalid:not(:placeholder-shown):not(:focus)) .edzhome-book__err--format { display: block; }   /* fallback for browsers without :user-invalid */
+
+/* Submit + privacy note */
+.edzhome-book__submit { width: 100%; padding: .8rem 1.25rem; font-size: var(--edz-font-size-base); }
+.edzhome-book__submit:hover .bi { transform: none; }
+.edzhome-book__note { display: flex; align-items: flex-start; justify-content: center; gap: .45rem; margin: .85rem 0 0; font-size: .75rem; line-height: 1.5; text-align: center; color: var(--edz-text-muted); }
+.edzhome-book__note .bi { flex: none; margin-top: .1rem; color: var(--edz-color-primary-hover); }
+
+@media (prefers-reduced-motion: reduce) {
+  .edzhome-book.fade .modal-dialog, .edzhome-book .btn-close, .edzhome-book__input { transition: none; }
+}
+
 /* ==========================================================================
    EDZHI HOME – TRUSTED BRANDS MARQUEE   (append to the shared style.css)
    ========================================================================== */
@@ -399,7 +479,7 @@ html, body {
 .edzhome-trust {
   --edzhome-marquee-speed: 45s;                      /* one full loop; raise = slower */
   --edzhome-brand-gap: clamp(1.25rem, 1rem + 3vw, 3.5rem);
-  padding: var(--edz-spacing-10) 0;
+  padding: var(--edz-spacing-8) 0;
   background: var(--edz-bg-soft);
   border-top: var(--edz-border-width-thin) solid var(--edz-border-color-soft);
   border-bottom: var(--edz-border-width-thin) solid var(--edz-border-color-soft);
@@ -441,15 +521,25 @@ html, body {
 
 /* Brand item: muted by default, dark on hover (marquee never pauses) */
 .edzhome-brand {
-  display: inline-flex; align-items: center; gap: .6rem; flex: none;
+  display: grid; align-items: center;  flex: none;justify-content: center; text-align: center;
   padding: 0 var(--edzhome-brand-gap); white-space: nowrap;
   font-size: var(--edz-font-size-base); font-weight: var(--edz-font-weight-bold);
-  color: var(--edz-text-muted); opacity: .55;
+  color: var(--edz-text-muted); opacity: .75;
   transition: color var(--edz-transition), opacity var(--edz-transition);
 }
 .edzhome-brand .bi { font-size: 1.2em; line-height: 1; }
 .edzhome-brand:hover { color: var(--edz-color-dark); opacity: 1; }
 @media (min-width: 768px) { .edzhome-brand { font-size: var(--edz-font-size-lg); } }
+
+/* logos professional size*/
+li.edzhome-brand img {
+    height: 60px !important;    
+    width: auto !important;      
+    max-width: 150px;           
+    object-fit: contain;    
+    display: block;
+    margin: 0 auto;             
+}
 
 /* Reduced motion: static, wrapped, centered list (duplicate group hidden) */
 @media (prefers-reduced-motion: reduce) {
@@ -1308,11 +1398,16 @@ html, body {
 @media (min-width: 768px) {
   .edzhome-footer__bar { flex-direction: row; justify-content: space-between; text-align: left; }
 }
-
+/* CRM Features list runs in 2 columns on phones, so the full-width block isn't a long single list */
+@media (max-width: 575.98px) {
+  .edzhome-footer__links--cols { column-count: 2; column-gap: 1.25rem; }
+  .edzhome-footer__links--cols li { break-inside: avoid; }
+}
 @media (prefers-reduced-motion: reduce) {
   .edzhome-tcard, .edzhome-faq .accordion-item, .edzhome-faq__icon, .edzhome-social { transition: none; }
   .edzhome-social:hover, .edzhome-tcard:hover, .edzhome-tcard.edzhome-is-center { transform: none; }
-}
+} 
+
 
 
 /* ==========================================================================
@@ -1411,3 +1506,210 @@ ul.edzprivacy-list li {
 @media (max-width: 575.98px) {
   .edzrefund-list { padding-left: 1.15rem; font-size: .9375rem; }
 }
+
+/* Container for the buttons */
+.edzhome-herobtns-wrapper {
+  display: flex;
+  flex-wrap: wrap; /* Allows stacking on small screens */
+  gap: 16px;       /* Professional spacing between buttons */
+  margin-top: 24px;
+}
+
+/* Common style for both buttons to make them identical */
+.edzhome-herobtns-wrapper .btn {
+  flex: 1;            /* Forces buttons to take equal width */
+  min-width: 200px;   /* Prevents buttons from getting too small */
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px 32px; /* Uniform padding */
+  font-size: 18px;    /* Uniform font size */
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Mobile Responsive adjustment */
+@media (max-width: 576px) {
+  .edzhome-herobtns-wrapper .btn {
+    flex: 0 0 100%;    /* Buttons take full width on mobile */
+  }
+}
+
+
+
+
+
+
+/* ==========================================================================
+   EDZHI PRICING PAGE – HERO   (append to the shared style file)   prefix: edz-price-
+   Reuses .edzhome-btn / --primary / --outline from the home page CSS.
+   ========================================================================== */
+
+.edz-price-hero {
+  position: relative; isolation: isolate; overflow-x: clip;
+  padding: calc(4.75rem + var(--edz-spacing-8)) 0 clamp(3rem, 2rem + 4vw, 5rem);   /* top clears the fixed navbar */
+  background: var(--edz-bg-body);
+}
+.edz-price-hero::before {                                                           /* soft glow */
+  content: ""; position: absolute; z-index: -1; left: -15%; bottom: -30%; width: 55%; height: 90%; pointer-events: none;
+  background: radial-gradient(circle, rgba(var(--edz-color-primary-rgb), .22), transparent 65%);
+}
+
+/* ---------- Left ---------- */
+.edz-price-hero__label {
+  display: flex; align-items: center; gap: .6rem; margin: 0 0 var(--edz-spacing-5);
+  font-size: var(--edz-font-size-xs); font-weight: var(--edz-font-weight-bold); letter-spacing: .14em; text-transform: uppercase; color: var(--edz-text-eyebrow);
+}
+.edz-price-hero__dot { flex: none; width: .55rem; height: .55rem; border-radius: var(--edz-radius-circle); background: var(--edz-color-primary-hover); }
+.edz-price-hero__title {
+  margin: 0 0 var(--edz-spacing-5); font-size: var(--edz-font-size-6xl); font-weight: var(--edz-font-weight-extrabold);
+  line-height: 1.08; letter-spacing: var(--edz-letter-spacing-tight);
+}
+.edz-price-hero__text { max-width: 36rem; margin: 0 0 var(--edz-spacing-8); font-size: var(--edz-font-size-lg); line-height: var(--edz-line-height-relaxed); color: var(--edz-text-muted); }
+.edz-price-hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: var(--edz-spacing-8); }
+.edz-price-btn { padding: .85rem 1.6rem; font-size: var(--edz-font-size-base); }
+.edz-price-btn:hover .bi { transform: translateX(3px); }
+@media (max-width: 575.98px) { .edz-price-btn { flex: 1 1 100%; } }
+
+/* Feature strip: icon + bold text, thin vertical separators */
+.edz-price-feats { display: flex; flex-wrap: wrap; gap: 1rem 0; margin: 0; padding: 0; }
+.edz-price-feats li { display: flex; align-items: center; gap: .8rem; padding: 0 clamp(.9rem, .4rem + 2vw, 1.75rem); font-size: var(--edz-font-size-base); font-weight: var(--edz-font-weight-bold); line-height: 1.25; }
+.edz-price-feats li:first-child { padding-left: 0; }
+.edz-price-feats li + li { border-left: var(--edz-border-width-thin) solid rgba(var(--edz-color-dark-rgb), .18); }
+.edz-price-feats__icon {
+  display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; border-radius: .875rem;
+  background: var(--edz-bg-soft); color: var(--edz-color-dark); font-size: 1.35rem;
+}
+@media (max-width: 575.98px) {
+  .edz-price-feats { flex-direction: column; align-items: flex-start; }
+  .edz-price-feats li, .edz-price-feats li:first-child { padding: 0; border: 0; }
+}
+
+/* ---------- Right: backdrop ---------- */
+.edz-price-visual {
+  position: relative; isolation: isolate; max-width: 34rem; margin-inline: auto;
+  padding: clamp(1.75rem, 1rem + 3vw, 3rem) clamp(1rem, .5rem + 2.5vw, 2.25rem) clamp(2.75rem, 2rem + 3vw, 3.75rem);
+}
+.edz-price-visual__bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: 2rem; background: var(--edz-bg-soft); }
+.edz-price-visual__bg::before {                       /* black diagonal band */
+  content: ""; position: absolute; top: -20%; right: 8%; width: 32%; height: 150%;
+  background: var(--edz-color-dark); transform: skewX(-20deg); box-shadow: -16px 0 30px -12px rgba(var(--edz-color-dark-rgb), .4);
+}
+.edz-price-visual__bg::after {                        /* yellow diagonal band */
+  content: ""; position: absolute; top: -20%; right: -16%; width: 46%; height: 150%;
+  background: var(--edz-color-primary); transform: skewX(-20deg);
+}
+.edz-price-visual__bg span {                          /* layered circle, bottom-left */
+  position: absolute; left: -14%; bottom: -20%; width: 48%; aspect-ratio: 1; border-radius: var(--edz-radius-circle);
+  background: var(--edz-color-primary); box-shadow: 0 0 0 1rem rgba(var(--edz-color-primary-rgb), .28), 0 0 0 2rem rgba(var(--edz-color-primary-rgb), .14);
+}
+
+/* ---------- Right: dashboard card ---------- */
+.edz-price-card {
+  padding: clamp(1.1rem, .8rem + 1.2vw, 1.5rem); background: var(--edz-bg-white); border-radius: 1.5rem; transform: rotate(-2.5deg);
+  box-shadow: 0 30px 60px -28px rgba(var(--edz-color-dark-rgb), .5), 0 0 0 1px var(--edz-border-color-soft);
+}
+.edz-price-card__top { display: flex; align-items: center; justify-content: space-between; padding-bottom: .9rem; border-bottom: var(--edz-border-width-thin) solid var(--edz-border-color-soft); }
+.edz-price-card__brand { display: inline-flex; align-items: center; gap: .6rem; font-size: .75rem; font-weight: var(--edz-font-weight-bold); letter-spacing: .12em; text-transform: uppercase; }
+.edz-price-card__spark { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: .625rem; background: var(--edz-color-primary); font-size: 1rem; }
+.edz-price-card__dots { color: #b8b2a3; font-size: 1.25rem; }
+
+.edz-price-card__headrow { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin: 1.1rem 0; }
+.edz-price-card__title { flex: 1 1 11rem; margin: 0; font-size: clamp(1.45rem, 1.1rem + 1.2vw, 1.9rem); font-weight: var(--edz-font-weight-extrabold); line-height: 1.15; letter-spacing: var(--edz-letter-spacing-tight); }
+.edz-price-accent {
+  background: linear-gradient(90deg, var(--edz-color-primary-hover), var(--edz-text-eyebrow));
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+
+/* Business Growth mini card */
+.edz-price-growth {
+  flex: none; width: 7.25rem; padding: .6rem .7rem .55rem; text-align: center; background: var(--edz-bg-white);
+  border-radius: 1rem; transform: rotate(4deg); box-shadow: 0 14px 28px -14px rgba(var(--edz-color-dark-rgb), .45), 0 0 0 1px var(--edz-border-color-soft);
+}
+.edz-price-growth__chart { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: .22rem; height: 3.1rem; color: var(--edz-color-primary-hover); }
+.edz-price-growth__chart span { flex: 0 0 .5rem; height: var(--h); border-radius: .15rem .15rem 0 0; background: var(--edz-color-primary); }
+.edz-price-growth__chart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.edz-price-growth__text { display: block; margin-top: .35rem; font-size: .6875rem; font-weight: var(--edz-font-weight-extrabold); line-height: 1.2; }
+
+/* Workflow list */
+.edz-price-card__list { display: grid; gap: .6rem; margin: 0; padding: 0; }
+.edz-price-card__list li { display: flex; align-items: center; gap: .75rem; padding: .75rem .9rem; border-radius: .75rem; background: var(--edz-bg-body); font-size: var(--edz-font-size-sm); font-weight: var(--edz-font-weight-bold); }
+.edz-price-card__list li span { flex: 1; }
+.edz-price-card__ico { color: var(--edz-text-eyebrow); font-size: 1.15rem; }
+.edz-price-card__check { color: #1f9d55; font-size: 1.1rem; }
+
+/* Floating card overlapping the bottom-left of the dashboard (negative margin, no absolute positioning) */
+.edz-price-float {
+  position: relative; z-index: 2; display: flex; align-items: center; gap: .75rem; width: fit-content; max-width: 100%;
+  margin: -2.5rem 0 0 -.75rem; padding: .7rem 1rem .7rem .7rem; background: var(--edz-bg-white); border-radius: 1rem;
+  box-shadow: 0 18px 36px -18px rgba(var(--edz-color-dark-rgb), .5), 0 0 0 1px var(--edz-border-color-soft);
+}
+.edz-price-float strong { display: block; font-size: var(--edz-font-size-sm); font-weight: var(--edz-font-weight-bold); line-height: 1.25; }
+.edz-price-float small { display: block; font-size: var(--edz-font-size-xs); line-height: 1.3; color: var(--edz-text-muted); }
+.edz-price-float__icon { display: grid; place-items: center; flex: none; width: 2.6rem; height: 2.6rem; border-radius: .75rem; background: var(--edz-color-primary); font-size: 1.3rem; }
+
+@media (max-width: 575.98px) {
+  .edz-price-card { transform: rotate(-1.5deg); }
+  .edz-price-float { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .edz-price-btn .bi { transition: none; } }
+
+/* ==========================================================================
+   EDZHI PRICING PAGE – CTA BANNER + HOW BILLING WORKS + WHY EDZHI PRICING
+   (append to the shared style file)   prefix: edz-price-
+   Reuses .edzhome-btn / --primary / --outline and .edz-price-btn (from the hero CSS).
+   ========================================================================== */
+
+.edz-price-sec { padding-block: clamp(2.5rem, 1.75rem + 4vw, 4.5rem); }
+.edz-price-sec--surface { background: var(--edz-bg-surface); }
+.edz-price-sec--body { background: var(--edz-bg-body); }
+
+/* ---------- Shared section heading ---------- */
+.edz-price-head { max-width: 46rem; margin: 0 auto clamp(2rem, 1.5rem + 2.5vw, 3.25rem); text-align: center; }
+.edz-price-head__eyebrow { margin: 0 0 .6rem; font-size: var(--edz-font-size-xs); font-weight: var(--edz-font-weight-bold); letter-spacing: .16em; text-transform: uppercase; color: var(--edz-text-eyebrow); }
+.edz-price-head__title { margin: 0; font-size: clamp(1.875rem, 1.3rem + 2.4vw, 3rem); font-weight: var(--edz-font-weight-extrabold); line-height: 1.15; letter-spacing: var(--edz-letter-spacing-tight); }
+.edz-price-head__sub { max-width: 38rem; margin: var(--edz-spacing-4) auto 0; font-size: var(--edz-font-size-lg); line-height: var(--edz-line-height-relaxed); color: var(--edz-text-muted); }
+
+/* ---------- 1. CTA banner ---------- */
+.edz-price-cta {
+  padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); background: var(--edz-bg-soft);
+  border: var(--edz-border); border-radius: 1.75rem; box-shadow: 10px 10px 0 var(--edz-color-dark);
+}
+.edz-price-cta__title { margin: 0 0 .6rem; font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem); font-weight: var(--edz-font-weight-extrabold); line-height: 1.2; letter-spacing: var(--edz-letter-spacing-tight); }
+.edz-price-cta__text { max-width: 34rem; margin: 0; font-size: var(--edz-font-size-base); line-height: var(--edz-line-height-relaxed); color: var(--edz-text-muted); }
+.edz-price-cta__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+@media (min-width: 992px) { .edz-price-cta__actions { justify-content: flex-end; } }
+@media (max-width: 575.98px) {
+  .edz-price-cta { box-shadow: 6px 6px 0 var(--edz-color-dark); }
+  .edz-price-cta__actions .btn { flex: 1 1 100%; }
+}
+
+/* ---------- 2. How billing works ---------- */
+.edz-price-step {
+  display: flex; flex-direction: column; height: 100%; padding: clamp(1.25rem, 1rem + 1.2vw, 1.75rem);
+  background: var(--edz-bg-surface); border: var(--edz-border); border-radius: 1.5rem; box-shadow: 6px 6px 0 var(--edz-color-primary);
+  transition: transform var(--edz-transition), box-shadow var(--edz-transition);
+}
+.edz-price-step:hover { transform: translate(-2px, -2px); box-shadow: 9px 9px 0 var(--edz-color-primary); }
+.edz-price-step__num {
+  display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: 1.25rem; border-radius: var(--edz-radius-circle);
+  background: var(--edz-color-dark); color: var(--edz-color-primary); font-size: 1.1rem; font-weight: var(--edz-font-weight-extrabold);
+}
+.edz-price-step__title { margin: 0 0 .5rem; font-size: var(--edz-font-size-xl); font-weight: var(--edz-font-weight-extrabold); line-height: 1.25; }
+.edz-price-step__text { margin: 0; font-size: var(--edz-font-size-sm); line-height: var(--edz-line-height-relaxed); color: var(--edz-text-muted); }
+
+/* ---------- 3. Why Edzhi pricing ---------- */
+.edz-price-why {
+  height: 100%; padding: clamp(1.25rem, 1rem + 1.5vw, 2rem); background: var(--edz-bg-surface);
+  border: var(--edz-border); border-radius: 1.75rem; box-shadow: 6px 6px 0 var(--edz-color-dark);
+  transition: transform var(--edz-transition), box-shadow var(--edz-transition);
+}
+.edz-price-why:hover { transform: translate(-2px, -2px); box-shadow: 9px 9px 0 var(--edz-color-dark); }
+.edz-price-why__icon {
+  display: grid; place-items: center; width: 3.5rem; height: 3.5rem; margin-bottom: 1.25rem;
+  border: var(--edz-border); border-radius: 1rem; background: var(--edz-bg-soft); color: var(--edz-color-dark); font-size: 1.4rem;
+}
+.edz-price-why__title { margin: 0 0 .6rem; font-size: var(--edz-font-size-xl); font-weight: var(--edz-font-weight-extrabold); line-height: 1.25; letter-spacing: var(--edz-letter-spacing-tight); }
+.edz-price-why__text { margin: 0; font-size: var(--edz-font-size-sm); line-height: var(--edz-line-height-relaxed); color: var(--edz-text-muted); }
+
+@media (prefers-reduced-motion: reduce) { .edz-price-step, .edz-price-why { transition: none; } .edz-price-step:hover, .edz-price-why:hover { transform: none; } }

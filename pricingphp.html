@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+
+
+<head>
+
+    <meta charset="UTF-8">
+
+    @include('partials.theme-init')
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Institute Management Software for Coaching Centres | Edzhi</title>
+
+    <meta name="description"
+
+        content="Manage admissions, courses, batches, attendance, fees and certificates with Edzhi institute management software. Start your 10-day free trial today. Book a Demo." />
+
+
+
+    <!-- Poppins (weights 400–800) -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+
+        rel="stylesheet">
+
+    <!-- Bootstrap 5.3 + Bootstrap Icons -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Shared project stylesheet (:root variables + base + edzhome- styles) -->
+
+    <link href="{{ asset('edzhi/css/edzhi-tokens.css') }}" rel="stylesheet">
+
+    <link href="{{ asset('edzhi/css/edzhi.css') }}" rel="stylesheet">
+
+    {{-- design system tokens, platform scope (Edzhi yellow); the landing page is migrated later --}}
+
+    @include('partials.ds-styles', ['themeScope' => 'platform'])
+
+    <style>
+
+        .nav-logo {
+
+            font-size: 1.7rem;
+
+            font-weight: 900;
+
+            letter-spacing: -.03em;
+
+            color: var(--edz-color-dark);
+
+        }
+
+
+
+        .nav-logo span {
+
+            color: var(--edz-text-eyebrow);
+
+        }
+
+
+
+        .nav-logo em {
+
+            color: var(--edz-color-primary);
+
+            font-style: normal;
+
+        }
+
+    </style>
+
+
+
+    <meta name="google-site-verification" content="ym1kWHOfvp3St3DJA3aCx-UZJANEJIT_dud2-f9p3bs" />
+
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PM6Q2C59"></script>
+
+    <script>
+
+        window.dataLayer = window.dataLayer || [];
+
+
+
+        function gtag() {
+
+            dataLayer.push(arguments);
+
+        }
+
+        gtag('js', new Date());
+
+    </script>
+
+
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zg1asd2rnf");
+</script>
+
+
+
+</head>
+
+
+
+<body>
+
+    <!-- Navbar start -->
+
+    @include('partials.landing.header')
+
+    <!-- Navbar end -->
+
+    <main>
+
+        <!-- ====== PRICING PAGE · Hero start ====== -->
+        <section class="edz-price-hero" aria-labelledby="edzPriceHeroTitle">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+
+            <!-- Left: content -->
+            <div class="col-lg-7">
+                <p class="edz-price-hero__label"><span class="edz-price-hero__dot" aria-hidden="true"></span>Solutions / Edzhi pricing</p>
+                <h1 class="edz-price-hero__title" id="edzPriceHeroTitle">Simple plans for your institute</h1>
+                <p class="edz-price-hero__text">Compare EDZHI plans by student capacity and choose a starting point for your institute. Every plan begins with a 10-day free trial — no credit card, no auto-charge.</p>
+
+                <div class="edz-price-hero__actions">
+                <button type="button" class="btn edzhome-btn edzhome-btn--primary edz-price-btn" data-bs-toggle="modal" data-bs-target="#edzhomeBookModal">Book a demo <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+                <a class="btn edzhome-btn edzhome-btn--outline edz-price-btn" href="#plans">Explore plans <i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+                </div>
+
+                <!-- Feature strip -->
+                <ul class="edz-price-feats list-unstyled">
+                <li><span class="edz-price-feats__icon"><i class="bi bi-shield-check" aria-hidden="true"></i></span><span>No Hidden<br>Fees</span></li>
+                <li><span class="edz-price-feats__icon"><i class="bi bi-layers-fill" aria-hidden="true"></i></span><span>Flexible<br>Plans</span></li>
+                <li><span class="edz-price-feats__icon"><i class="bi bi-headset" aria-hidden="true"></i></span><span>Cancel<br>Anytime</span></li>
+                </ul>
+            </div>
+
+            <!-- Right: black + yellow backdrop with the dashboard card -->
+            <div class="col-lg-5">
+                <div class="edz-price-visual">
+                <div class="edz-price-visual__bg" aria-hidden="true"><span></span></div>
+
+                <div class="edz-price-card">
+                    <div class="edz-price-card__top">
+                    <span class="edz-price-card__brand"><span class="edz-price-card__spark"><i class="bi bi-stars" aria-hidden="true"></i></span>EDZHI Workflow</span>
+                    <i class="bi bi-three-dots edz-price-card__dots" aria-hidden="true"></i>
+                    </div>
+
+                    <div class="edz-price-card__headrow">
+                    <h2 class="edz-price-card__title">Your institute, <span class="edz-price-accent">in better view.</span></h2>
+
+                    <!-- Business Growth mini card (pure HTML/CSS) -->
+                    <div class="edz-price-growth" aria-hidden="true">
+                        <div class="edz-price-growth__chart">
+                        <span style="--h:28%"></span><span style="--h:42%"></span><span style="--h:58%"></span><span style="--h:76%"></span><span style="--h:96%"></span>
+                        <svg viewBox="0 0 100 56" focusable="false"><path d="M3 40 C 28 38, 56 28, 90 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M74 6 L92 6 L90 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span class="edz-price-growth__text">Business Growth</span>
+                    </div>
+                    </div>
+
+                    <ul class="edz-price-card__list list-unstyled">
+                    <li><i class="bi bi-people edz-price-card__ico" aria-hidden="true"></i><span>Student information</span><i class="bi bi-check-lg edz-price-card__check" aria-hidden="true"></i></li>
+                    <li><i class="bi bi-layers edz-price-card__ico" aria-hidden="true"></i><span>Connected workflows</span><i class="bi bi-check-lg edz-price-card__check" aria-hidden="true"></i></li>
+                    <li><i class="bi bi-building edz-price-card__ico" aria-hidden="true"></i><span>Institute operations</span><i class="bi bi-check-lg edz-price-card__check" aria-hidden="true"></i></li>
+                    </ul>
+                </div>
+
+                <!-- Floating card overlapping the bottom-left corner -->
+                <div class="edz-price-float">
+                    <span class="edz-price-float__icon"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i></span>
+                    <span><strong>One connected journey</strong><small>From enquiry to certification</small></span>
+                </div>
+                </div>
+            </div>
+
+            </div>
+        </div>
+        </section>
+        <!-- ====== PRICING PAGE · Hero end ====== -->
+
+         <!-- ====== PRICING PAGE · CTA banner start ====== -->
+        <section class="edz-price-sec edz-price-sec--surface" aria-labelledby="edzPriceCtaTitle">
+        <div class="container">
+            <div class="edz-price-cta">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-8">
+                <h2 class="edz-price-cta__title" id="edzPriceCtaTitle">Not sure which plan fits your institute?</h2>
+                <p class="edz-price-cta__text">Tell us your student count and how you run batches — we'll recommend the right plan in a 15-minute call, with zero obligation.</p>
+                </div>
+                <div class="col-lg-4">
+                <div class="edz-price-cta__actions">
+                    <!-- opens the Book a Demo modal (paste #edzhomeBookModal on this page) -->
+                    <button type="button" class="btn edzhome-btn edzhome-btn--primary edz-price-btn" data-bs-toggle="modal" data-bs-target="#edzhomeBookModal"><i class="bi bi-camera-video" aria-hidden="true"></i>Book a free consult</button>
+                    <!-- point this to your contact section / page -->
+                    <a class="btn edzhome-btn edzhome-btn--outline edz-price-btn" href="#contact">Talk to sales</a>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </section>
+        <!-- ====== PRICING PAGE · CTA banner end ====== -->
+
+        <!-- ====== PRICING PAGE · How billing works start ====== -->
+        <section class="edz-price-sec edz-price-sec--body" id="how-billing" aria-labelledby="edzPriceStepsTitle">
+        <div class="container">
+            <header class="edz-price-head">
+            <p class="edz-price-head__eyebrow">How billing works</p>
+            <h2 class="edz-price-head__title" id="edzPriceStepsTitle">From trial to live in four steps</h2>
+            </header>
+            <!-- 1 col phones · 2 tablets · 4 desktop; h-100 cards = equal heights -->
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-4">
+            <div class="col"><article class="edz-price-step">
+                <span class="edz-price-step__num" aria-hidden="true">1</span>
+                <h3 class="edz-price-step__title">Pick your plan</h3>
+                <p class="edz-price-step__text">Choose Starter, Growth, Pro or Custom based on your student count. Not sure? Start small — you can move up anytime.</p>
+            </article></div>
+            <div class="col"><article class="edz-price-step">
+                <span class="edz-price-step__num" aria-hidden="true">2</span>
+                <h3 class="edz-price-step__title">Start the free trial</h3>
+                <p class="edz-price-step__text">Get 10 days of full access with no credit card. Set up batches, add students and see your whole institute in edzhi.</p>
+            </article></div>
+            <div class="col"><article class="edz-price-step">
+                <span class="edz-price-step__num" aria-hidden="true">3</span>
+                <h3 class="edz-price-step__title">Pay only if you stay</h3>
+                <p class="edz-price-step__text">At the end of the trial, subscribe annually. Prices are per month billed annually, and GST is added clearly at checkout.</p>
+            </article></div>
+            <div class="col"><article class="edz-price-step">
+                <span class="edz-price-step__num" aria-hidden="true">4</span>
+                <h3 class="edz-price-step__title">Scale when ready</h3>
+                <p class="edz-price-step__text">More students, more trainers, more branches? Upgrade in a click — everything you&#x27;ve built carries over.</p>
+            </article></div>
+            </div>
+        </div>
+        </section>
+        <!-- ====== PRICING PAGE · How billing works end ====== -->
+
+        <!-- ====== PRICING PAGE · Why Edzhi pricing start ====== -->
+        <section class="edz-price-sec edz-price-sec--surface" aria-labelledby="edzPriceWhyTitle">
+        <div class="container">
+            <header class="edz-price-head">
+            <p class="edz-price-head__eyebrow">Why Edzhi pricing</p>
+            <h2 class="edz-price-head__title" id="edzPriceWhyTitle">Pricing built for institutes, not surprises</h2>
+            <p class="edz-price-head__sub">Everything is clear before you pay — what's included, what GST adds, and what happens when you grow.</p>
+            </header>
+            <!-- 1 col phones · 2 tablets · 3 desktop -->
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            <div class="col"><article class="edz-price-why">
+                <span class="edz-price-why__icon" aria-hidden="true"><i class="bi bi-eye"></i></span>
+                <h3 class="edz-price-why__title">Transparent, all-inclusive pricing</h3>
+                <p class="edz-price-why__text">Every feature listed on a plan is included in the price. GST is shown at checkout — no hidden costs, no surprise add-ons later.</p>
+            </article></div>
+            <div class="col"><article class="edz-price-why">
+                <span class="edz-price-why__icon" aria-hidden="true"><i class="bi bi-gift"></i></span>
+                <h3 class="edz-price-why__title">10-day free trial on every plan</h3>
+                <p class="edz-price-why__text">Test the exact plan you intend to buy — including Pro — with your real students and trainers. No credit card, no auto-charge.</p>
+            </article></div>
+            <div class="col"><article class="edz-price-why">
+                <span class="edz-price-why__icon" aria-hidden="true"><i class="bi bi-graph-up"></i></span>
+                <h3 class="edz-price-why__title">Grows as you grow</h3>
+                <p class="edz-price-why__text">Start with 100 students on Starter and scale to 5,000 on Pro. Your data, batches and history move with you when you upgrade.</p>
+            </article></div>
+            <div class="col"><article class="edz-price-why">
+                <span class="edz-price-why__icon" aria-hidden="true"><i class="bi bi-arrow-left-right"></i></span>
+                <h3 class="edz-price-why__title">Change plans anytime</h3>
+                <p class="edz-price-why__text">Upgrade mid-term and pay only the difference. Downgrade or cancel whenever you like — your data stays safe either way.</p>
+            </article></div>
+            <div class="col"><article class="edz-price-why">
+                <span class="edz-price-why__icon" aria-hidden="true"><i class="bi bi-headset"></i></span>
+                <h3 class="edz-price-why__title">Support on every plan</h3>
+                <p class="edz-price-why__text">Email and chat support from day one, a help centre with guides, and priority support plus a dedicated manager from Growth and Pro.</p>
+            </article></div>
+            <div class="col"><article class="edz-price-why">
+                <span class="edz-price-why__icon" aria-hidden="true"><i class="bi bi-shield-lock"></i></span>
+                <h3 class="edz-price-why__title">Secure cloud, zero setup cost</h3>
+                <p class="edz-price-why__text">Your data lives on secure cloud servers with admin access control. Setup takes 2 minutes — no installation, no IT team.</p>
+            </article></div>
+            </div>
+        </div>
+        </section>
+        <!-- ====== PRICING PAGE · Why Edzhi pricing end ====== -->
+
+        
+        <!-- ====== Pricing start ====== -->
+
+        <section class="edzhome-section edzhome-price" id="pricing" aria-labelledby="edzhomePriceTitle">
+
+            <div class="container">
+
+                <header class="edzhome-head text-center">
+
+                    <span class="edzhome-badge"><i class="bi bi-tag-fill" aria-hidden="true"></i>Pricing</span>
+
+                    <h2 class="edzhome-head__title" id="edzhomePriceTitle">Edzhi- <span
+
+                            class="edzhome-accent">Academy Management Software Pricing</span></h2>
+
+                    <p class="edzhome-head__sub">Pick the plan that fits your student count. Every plan of this
+
+                        institute management software starts with a 10-day free trial.</p>
+
+                </header>
+
+
+
+                <!-- Plans from the plans table (plan rework): 1 col phones · 2 tablets · 4 desktop. Each card is a flex
+
+                     column so the button sits at the bottom. Prices are base prices: GST is added. -->
+
+                @php
+
+                    $planIcons = [
+
+                        'starter' => 'bi-people-fill',
+
+                        'growth' => 'bi-bar-chart-fill',
+
+                        'pro' => 'bi-gem',
+
+                        'custom' => 'bi-buildings-fill',
+
+                    ];
+
+                    $planTones = ['starter' => 'starter', 'growth' => 'growth', 'pro' => 'pro', 'custom' => 'max'];
+
+                    $limitText = fn($plan, $key) => \App\Support\PlanCatalog::formatLimit($key, $plan->limit($key)) .
+
+                        ' ' .
+
+                        ($key === 'storage_mb' ? 'storage' : $limitCatalog[$key]['short']);
+
+                @endphp
+
+                <div class="row g-3 g-xl-4">
+
+                    @foreach ($plans as $plan)
+
+                        <div class="col-md-6 col-lg-3">
+
+                            <article class="edzhome-plan edzhome-plan--{{ $planTones[$plan->slug] ?? 'starter' }}">
+
+                                @if ($plan->slug === 'growth')
+
+                                    <span class="edzhome-plan__badge"><i class="bi bi-crown-fill"
+
+                                            aria-hidden="true"></i>{{ __('trial.most_popular') }}</span>
+
+                                @endif
+
+                                <header class="edzhome-plan__head">
+
+                                    <span class="edzhome-icobox edzhome-icobox--lg"><i
+
+                                            class="bi {{ $planIcons[$plan->slug] ?? 'bi-stars' }}"
+
+                                            aria-hidden="true"></i></span>
+
+                                    <div>
+
+                                        <h3 class="edzhome-plan__name">{{ $plan->name }}</h3>
+
+                                        <p class="edzhome-plan__for">{{ $plan->description }}</p>
+
+                                    </div>
+
+                                </header>
+
+                                <div class="edzhome-plan__price">
+
+                                    @if ($plan->is_custom || $plan->price_monthly === null)
+
+                                        <strong>Custom</strong><span>pricing on request</span>
+
+                                    @else
+
+                                        <strong>₹{{ number_format((float) $plan->price_monthly) }}</strong><span>per
+
+                                            month
+
+                                            {{ __('trial.plus_gst') }}</span>
+
+                                    @endif
+
+                                </div>
+
+                                @php
+
+                                    // Card lines = the plan's marketing points (display only); no points = the old limit lines.
+
+                                    $points = collect((array) ($plan->marketing_points ?? []))
+
+                                        ->map(fn($p) => trim((string) $p))
+
+                                        ->filter()
+
+                                        ->values();
+
+                                @endphp
+
+                                <ul class="edzhome-plan__list">
+
+                                    @if ($points->isNotEmpty())
+
+                                        @foreach ($points as $point)
+
+                                            <li><span class="edzhome-check"><i class="bi bi-check-lg"
+
+                                                        aria-hidden="true"></i></span><span>{{ $point }}</span>
+
+                                            </li>
+
+                                        @endforeach
+
+                                    @else
+
+                                        @foreach ($cardLimits as $key)
+
+                                            <li><span class="edzhome-check"><i class="bi bi-check-lg"
+
+                                                        aria-hidden="true"></i></span><span>{{ $limitText($plan, $key) }}</span>
+
+                                            </li>
+
+                                        @endforeach
+
+                                    @endif
+
+                                </ul>
+
+                                @if ($plan->is_custom)
+
+                                    <a class="btn edzhome-btn edzhome-plan__btn"
+
+                                        href="#contact">{{ __('trial.contact_us') }} <i class="bi bi-arrow-right"
+
+                                            aria-hidden="true"></i></a>
+
+                                @else
+
+                                    <a class="btn edzhome-btn edzhome-plan__btn"
+
+                                        href="{{ route('signup') }}">{{ __('trial.signup.cta', ['days' => $trialDays]) }}
+
+                                        <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+
+                                @endif
+
+                            </article>
+
+                        </div>
+
+                    @endforeach
+
+                </div>
+
+
+
+                <!-- Plan comparison: every limit and feature from the plans table; "Coming soon" = not built yet -->
+
+                {{-- <div class="edzhome-cmp mt-4 mt-lg-5">
+
+                    <div class="table-responsive edzhome-cmp__scroll" tabindex="0" role="region"
+
+                        aria-label="Plan comparison table, scrollable">
+
+                        <table class="table align-middle mb-0 edzhome-cmp__table">
+
+                            <caption class="visually-hidden">Limits and features of each plan</caption>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">Plan</th>
+
+                                    @foreach ($plans as $plan)
+
+                                        <th scope="col"
+
+                                            class="{{ $plan->slug === 'growth' ? 'edzhome-cmp__us' : '' }}">
+
+                                            {{ $plan->name }}</th>
+
+                                    @endforeach
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr class="edzhome-cmp__group">
+
+                                    <th scope="colgroup" colspan="{{ $plans->count() + 1 }}"><span
+
+                                            class="edzhome-cmp__label">Price</span></th>
+
+                                </tr>
+
+                                <tr>
+
+                                    <th scope="row"><span class="edzhome-cmp__label">Per month</span></th>
+
+                                    @foreach ($plans as $plan)
+
+                                        <td class="{{ $plan->slug === 'growth' ? 'edzhome-cmp__us' : '' }}">
+
+                                            @if ($plan->is_custom || $plan->price_monthly === null)
+
+                                                <span class="edzhome-cmp__text">{{ __('trial.contact_us') }}</span>
+
+                                            @else
+
+                                                <span
+
+                                                    class="edzhome-cmp__price">₹{{ number_format((float) $plan->price_monthly) }}</span>
+
+                                                <span class="edzhome-cmp__text">{{ __('trial.plus_gst') }}</span>
+
+                                            @endif
+
+                                        </td>
+
+                                    @endforeach
+
+                                </tr>
+
+                            </tbody>
+
+                            <tbody>
+
+                                <tr class="edzhome-cmp__group">
+
+                                    <th scope="colgroup" colspan="{{ $plans->count() + 1 }}"><span
+
+                                            class="edzhome-cmp__label">Limits</span></th>
+
+                                </tr>
+
+                                @foreach ($limitCatalog as $key => $limit)
+
+                                    <tr>
+
+                                        <th scope="row"><span
+
+                                                class="edzhome-cmp__label">{{ $limit['label'] }}</span></th>
+
+                                        @foreach ($plans as $plan)
+
+                                            <td class="{{ $plan->slug === 'growth' ? 'edzhome-cmp__us' : '' }}">
+
+                                                @if ($plan->limit($key) === 0)
+
+                                                    <i class="bi bi-x-lg edzhome-cmp__no"
+
+                                                        aria-hidden="true"></i><span
+
+                                                        class="visually-hidden">None</span>
+
+                                                @else
+
+                                                    <span
+
+                                                        class="edzhome-cmp__text">{{ \App\Support\PlanCatalog::formatLimit($key, $plan->limit($key)) }}</span>
+
+                                                @endif
+
+                                            </td>
+
+                                        @endforeach
+
+                                    </tr>
+
+                                @endforeach
+
+                            </tbody>
+
+                            <tbody>
+
+                                <tr class="edzhome-cmp__group">
+
+                                    <th scope="colgroup" colspan="{{ $plans->count() + 1 }}"><span
+
+                                            class="edzhome-cmp__label">Features</span></th>
+
+                                </tr>
+
+                                @foreach ($featureCatalog as $key => $feature)
+
+                                    <tr>
+
+                                        <th scope="row"><span
+
+                                                class="edzhome-cmp__label">{{ $feature['label'] }}</span>
+
+                                            @unless ($feature['available'])
+
+                                                <span class="edzhome-soon">{{ __('trial.coming_soon') }}</span>
+
+                                            @endunless
+
+                                        </th>
+
+                                        @foreach ($plans as $plan)
+
+                                            <td class="{{ $plan->slug === 'growth' ? 'edzhome-cmp__us' : '' }}">
+
+                                                @if (\App\Support\PlanCatalog::featureMap($plan->features)[$key] ?? false)
+
+                                                    <i class="bi bi-check-lg edzhome-cmp__yes"
+
+                                                        aria-hidden="true"></i><span
+
+                                                        class="visually-hidden">Yes</span>
+
+                                                @else
+
+                                                    <i class="bi bi-x-lg edzhome-cmp__no"
+
+                                                        aria-hidden="true"></i><span
+
+                                                        class="visually-hidden">No</span>
+
+                                                @endif
+
+                                            </td>
+
+                                        @endforeach
+
+                                    </tr>
+
+                                @endforeach
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div> --}}
+
+
+
+                <!-- Benefits bar -->
+
+                <div class="edzhome-benefits">
+
+                    <div class="row row-cols-2 row-cols-lg-4 g-3 g-lg-0">
+
+                        <div class="col">
+
+                            <div class="edzhome-benefit"><i class="bi bi-calendar-check"
+
+                                    aria-hidden="true"></i><span>{{ __('trial.signup.trust_trial', ['days' => $trialDays]) }}</span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col">
+
+                            <div class="edzhome-benefit"><i class="bi bi-credit-card-2-front"
+
+                                    aria-hidden="true"></i><span>{{ __('trial.signup.trust_card') }}</span></div>
+
+                        </div>
+
+                        <div class="col">
+
+                            <div class="edzhome-benefit"><i class="bi bi-lightning-charge-fill"
+
+                                    aria-hidden="true"></i><span>{{ __('trial.signup.trust_setup') }}</span></div>
+
+                        </div>
+
+                        <div class="col">
+
+                            <div class="edzhome-benefit"><i class="bi bi-arrow-up-circle"
+
+                                    aria-hidden="true"></i><span>Upgrade any time</span></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="edzhome-price__note">Prices are per month and exclude GST. GST is added at checkout.</p>
+
+            </div>
+
+        </section>
+
+        <!-- ====== Pricing end ====== -->
+
+                <!-- ====== Compare plans start ====== -->
+
+        <section class="edzhome-section edzhome-pcmpsec" id="compare-plans" aria-labelledby="edzhomePcmpTitle">
+
+            <div class="container">
+
+                <header class="edzhome-head text-center">
+
+                    <span class="edzhome-badge"><i class="bi bi-table" aria-hidden="true"></i>Compare plans</span>
+
+                    <h2 class="edzhome-head__title" id="edzhomePcmpTitle">Compare the four plans</h2>
+
+                </header>
+
+
+
+                <!-- Scrolls sideways on small screens (feature column stays pinned) -->
+
+                <div class="edzhome-pcmp" tabindex="0" role="region"
+
+                    aria-label="Plan comparison table, scrollable">
+
+                    <table class="edzhome-pcmp__table">
+
+                        <caption class="visually-hidden">Comparison of the Starter, Growth, Pro and Max plans
+
+                        </caption>
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col"><span class="visually-hidden">Feature</span></th>
+
+                                <th scope="col"><span
+
+                                        class="edzhome-pcmp__plan edzhome-pcmp__plan--starter"><strong>Starter</strong><small>₹999
+
+                                            / month</small></span></th>
+
+                                <th scope="col"><span
+
+                                        class="edzhome-pcmp__plan edzhome-pcmp__plan--growth"><strong>Growth</strong><small>₹2,999
+
+                                            / month</small></span></th>
+
+                                <th scope="col"><span
+
+                                        class="edzhome-pcmp__plan edzhome-pcmp__plan--pro"><strong>Pro</strong><small>₹4,999
+
+                                            / month</small></span></th>
+
+                                <th scope="col"><span
+
+                                        class="edzhome-pcmp__plan edzhome-pcmp__plan--max"><strong>Max</strong><small>Custom</small></span>
+
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <th scope="row">Students</th>
+
+                                <td><strong>100</strong></td>
+
+                                <td><strong>500</strong></td>
+
+                                <td><strong>5,000</strong></td>
+
+                                <td><strong>Custom</strong></td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th scope="row">Operators and counselors</th>
+
+                                <td><strong>1 and 1</strong></td>
+
+                                <td><strong>3 and 3</strong></td>
+
+                                <td><strong>25 and 25</strong></td>
+
+                                <td><strong>Custom</strong></td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th scope="row">Trainers</th>
+
+                                <td><strong>5</strong></td>
+
+                                <td><strong>10</strong></td>
+
+                                <td><strong>30</strong></td>
+
+                                <td><strong>Custom</strong></td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th scope="row">Everything common to all plans</th>
+
+                                <td><span class="edzhome-pcmp__yes"><i class="bi bi-check-lg"
+
+                                            aria-hidden="true"></i></span><span
+
+                                        class="visually-hidden">Included</span></td>
+
+                                <td><span class="edzhome-pcmp__yes"><i class="bi bi-check-lg"
+
+                                            aria-hidden="true"></i></span><span
+
+                                        class="visually-hidden">Included</span></td>
+
+                                <td><span class="edzhome-pcmp__yes"><i class="bi bi-check-lg"
+
+                                            aria-hidden="true"></i></span><span
+
+                                        class="visually-hidden">Included</span></td>
+
+                                <td><span class="edzhome-pcmp__yes"><i class="bi bi-check-lg"
+
+                                            aria-hidden="true"></i></span><span
+
+                                        class="visually-hidden">Included</span></td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th scope="row">SMS, email, WhatsApp (credit top-ups)</th>
+
+                                <td><i class="bi bi-dash edzhome-pcmp__no" aria-hidden="true"></i><span
+
+                                        class="visually-hidden">Not included</span></td>
+
+                                <td><span class="edzhome-pcmp__yes"><i class="bi bi-check-lg"
+
+                                            aria-hidden="true"></i></span><span
+
+                                        class="visually-hidden">Included</span></td>
+
+                                <td><span class="edzhome-pcmp__yes"><i class="bi bi-check-lg"
+
+                                            aria-hidden="true"></i></span><span
+
+                                        class="visually-hidden">Included</span></td>
+
+                                <td><span class="edzhome-pcmp__yes"><i class="bi bi-check-lg"
+
+                                            aria-hidden="true"></i></span><span
+
+                                        class="visually-hidden">Included</span></td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th scope="row">Video lectures (LMS)</th>
+
+                                <td><i class="bi bi-dash edzhome-pcmp__no" aria-hidden="true"></i><span
+
+                                        class="visually-hidden">Not included</span></td>
+
+                                <td><span class="edzhome-pcmp__yes"><i class="bi bi-check-lg"
+
+                                            aria-hidden="true"></i></span><span
+
+                                        class="visually-hidden">Included</span></td>
+
+                                <td><span class="edzhome-pcmp__yes"><i class="bi bi-check-lg"
+
+                                            aria-hidden="true"></i></span><span
+
+                                        class="visually-hidden">Included</span></td>
+
+                                <td><span class="edzhome-pcmp__yes"><i class="bi bi-check-lg"
+
+                                            aria-hidden="true"></i></span><span
+
+                                        class="visually-hidden">Included</span></td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th scope="row">Automated certificates, country based pricing, analytics</th>
+
+                                <td><i class="bi bi-dash edzhome-pcmp__no" aria-hidden="true"></i><span
+
+                                        class="visually-hidden">Not included</span></td>
+
+                                <td><span class="edzhome-pcmp__yes"><i class="bi bi-check-lg"
+
+                                            aria-hidden="true"></i></span><span
+
+                                        class="visually-hidden">Included</span></td>
+
+                                <td><span class="edzhome-pcmp__yes"><i class="bi bi-check-lg"
+
+                                            aria-hidden="true"></i></span><span
+
+                                        class="visually-hidden">Included</span></td>
+
+                                <td><span class="edzhome-pcmp__yes"><i class="bi bi-check-lg"
+
+                                            aria-hidden="true"></i></span><span
+
+                                        class="visually-hidden">Included</span></td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th scope="row">Priority support</th>
+
+                                <td><i class="bi bi-dash edzhome-pcmp__no" aria-hidden="true"></i><span
+
+                                        class="visually-hidden">Not included</span></td>
+
+                                <td><span class="edzhome-pcmp__yes"><i class="bi bi-check-lg"
+
+                                            aria-hidden="true"></i></span><span
+
+                                        class="visually-hidden">Included</span></td>
+
+                                <td><span class="edzhome-pcmp__yes"><i class="bi bi-check-lg"
+
+                                            aria-hidden="true"></i></span><span
+
+                                        class="visually-hidden">Included</span></td>
+
+                                <td><span class="edzhome-pcmp__yes"><i class="bi bi-check-lg"
+
+                                            aria-hidden="true"></i></span><span
+
+                                        class="visually-hidden">Included</span></td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th scope="row">Examinations</th>
+
+                                <td><i class="bi bi-dash edzhome-pcmp__no" aria-hidden="true"></i><span
+
+                                        class="visually-hidden">Not included</span></td>
+
+                                <td><i class="bi bi-dash edzhome-pcmp__no" aria-hidden="true"></i><span
+
+                                        class="visually-hidden">Not included</span></td>
+
+                                <td><span class="edzhome-pcmp__yes"><i class="bi bi-check-lg"
+
+                                            aria-hidden="true"></i></span><span
+
+                                        class="visually-hidden">Included</span></td>
+
+                                <td><span class="edzhome-pcmp__yes"><i class="bi bi-check-lg"
+
+                                            aria-hidden="true"></i></span><span
+
+                                        class="visually-hidden">Included</span></td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th scope="row">EMock tests (coming soon)</th>
+
+                                <td><i class="bi bi-dash edzhome-pcmp__no" aria-hidden="true"></i><span
+
+                                        class="visually-hidden">Not included</span></td>
+
+                                <td><i class="bi bi-dash edzhome-pcmp__no" aria-hidden="true"></i><span
+
+                                        class="visually-hidden">Not included</span></td>
+
+                                <td><span class="edzhome-pcmp__yes"><i class="bi bi-check-lg"
+
+                                            aria-hidden="true"></i></span><span
+
+                                        class="visually-hidden">Included</span></td>
+
+                                <td><span class="edzhome-pcmp__yes"><i class="bi bi-check-lg"
+
+                                            aria-hidden="true"></i></span><span
+
+                                        class="visually-hidden">Included</span></td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th scope="row">Profit and loss, stock and assets, staff attendance</th>
+
+                                <td><i class="bi bi-dash edzhome-pcmp__no" aria-hidden="true"></i><span
+
+                                        class="visually-hidden">Not included</span></td>
+
+                                <td><i class="bi bi-dash edzhome-pcmp__no" aria-hidden="true"></i><span
+
+                                        class="visually-hidden">Not included</span></td>
+
+                                <td><span class="edzhome-pcmp__yes"><i class="bi bi-check-lg"
+
+                                            aria-hidden="true"></i></span><span
+
+                                        class="visually-hidden">Included</span></td>
+
+                                <td><span class="edzhome-pcmp__yes"><i class="bi bi-check-lg"
+
+                                            aria-hidden="true"></i></span><span
+
+                                        class="visually-hidden">Included</span></td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th scope="row">Dedicated account manager, super admin controls</th>
+
+                                <td><i class="bi bi-dash edzhome-pcmp__no" aria-hidden="true"></i><span
+
+                                        class="visually-hidden">Not included</span></td>
+
+                                <td><i class="bi bi-dash edzhome-pcmp__no" aria-hidden="true"></i><span
+
+                                        class="visually-hidden">Not included</span></td>
+
+                                <td><span class="edzhome-pcmp__yes"><i class="bi bi-check-lg"
+
+                                            aria-hidden="true"></i></span><span
+
+                                        class="visually-hidden">Included</span></td>
+
+                                <td><span class="edzhome-pcmp__yes"><i class="bi bi-check-lg"
+
+                                            aria-hidden="true"></i></span><span
+
+                                        class="visually-hidden">Included</span></td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th scope="row">Custom solutions</th>
+
+                                <td><i class="bi bi-dash edzhome-pcmp__no" aria-hidden="true"></i><span
+
+                                        class="visually-hidden">Not included</span></td>
+
+                                <td><i class="bi bi-dash edzhome-pcmp__no" aria-hidden="true"></i><span
+
+                                        class="visually-hidden">Not included</span></td>
+
+                                <td><i class="bi bi-dash edzhome-pcmp__no" aria-hidden="true"></i><span
+
+                                        class="visually-hidden">Not included</span></td>
+
+                                <td><span class="edzhome-pcmp__yes"><i class="bi bi-check-lg"
+
+                                            aria-hidden="true"></i></span><span
+
+                                        class="visually-hidden">Included</span></td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+
+                <p class="edzhome-pcmp__note">10-day free trial on every plan. Prices are per month, billed annually,
+
+                    plus taxes.</p>
+
+            </div>
+
+        </section>
+
+        <!-- ====== Compare plans end ====== -->
+
+         <!-- ====== Contact / Enquiry start (paste BEFORE the <footer>, after </main> content) ====== -->
+
+        <section class="edzhome-section edzhome-contact" id="contact" aria-labelledby="edzhomeContactTitle">
+
+            <div class="container">
+
+                <div class="row g-5 align-items-center">
+
+
+
+                    <!-- Left: message -->
+
+                    <div class="col-lg-5">
+
+                        <span class="edzhome-badge"><i class="bi bi-envelope-fill" aria-hidden="true"></i>Get in
+
+                            touch</span>
+
+                        <h2 class="edzhome-contact__title" id="edzhomeContactTitle">
+
+                            Bring Your Whole Institute Together <span class="edzhome-accent">on edzhi</span>
+
+                        </h2>
+
+                        <span class="edzhome-contact__rule" aria-hidden="true"></span>
+
+                        <p class="edzhome-contact__lead">Share a few details about your institute. Our team will reply
+
+                            to set up a live demo of edzhi, the coaching management software built for institutes, or
+
+                            answer your questions.</p>
+
+
+
+                        <ul class="edzhome-contact__points list-unstyled">
+
+                            <li><span class="edzhome-icobox edzhome-tint-1"><i class="bi bi-sliders"
+
+                                        aria-hidden="true"></i></span><span>Live demo on your own courses</span></li>
+
+                            <li><span class="edzhome-icobox edzhome-tint-1"><i class="bi bi-calendar-check"
+
+                                        aria-hidden="true"></i></span><span>10 days free on every plan</span></li>
+
+                            <li><span class="edzhome-icobox edzhome-tint-1"><i class="bi bi-lightning-charge"
+
+                                        aria-hidden="true"></i></span><span>Plans from ₹999 a month</span></li>
+
+                        </ul>
+
+                    </div>
+
+
+
+                    <!-- Right: form card -->
+
+                    <div class="col-lg-7">
+
+                        <div class="edzhome-contact__card">
+
+                            <h3 class="edzhome-contact__formtitle">Send an Enquiry</h3>
+
+
+
+                            <!-- Sent with fetch (public/edzhi/js/edzhi.js) to ContactEnquiryController: saved for the super
+
+                                 admin (Contact enquiries) and emailed to support. "novalidate": edzhi.js checks the fields
+
+                                 with the same messages as the server (lang/en/contact_enquiry.php), the server checks again. -->
+
+                            <form class="edzhome-contact__form" id="edzhomeContactForm"
+
+                                action="{{ route('contact-enquiry.store') }}" method="post" novalidate
+
+                                data-messages="{{ json_encode(__('contact_enquiry.validation') + ['failed' => __('contact_enquiry.failed'), 'offline' => __('contact_enquiry.offline'), 'expired' => __('contact_enquiry.expired'), 'sent' => __('contact_enquiry.sent')]) }}">
+
+                                @csrf
+
+                                {{-- honeypot: hidden from people, bots fill it (the enquiry is then dropped) --}}
+
+                                <div class="edzhome-book__hp" aria-hidden="true">
+
+                                    <label for="edzhomeContactWebsite">Website</label>
+
+                                    <input type="text" id="edzhomeContactWebsite" name="website" tabindex="-1"
+
+                                        autocomplete="off">
+
+                                </div>
+
+                                <div class="row g-3 g-md-3">
+
+
+
+                                    <div class="col-md-6 edzhome-contact__field">
+
+                                        <label class="form-label" for="edzhomeName">Full Name <span
+
+                                                class="edzhome-req" aria-hidden="true">*</span></label>
+
+                                        <div class="input-group edzhome-input">
+
+                                            <span class="input-group-text"><i class="bi bi-person"
+
+                                                    aria-hidden="true"></i></span>
+
+                                            <input class="form-control" type="text" id="edzhomeName"
+
+                                                name="name" placeholder="Enter your name" autocomplete="name"
+
+                                                maxlength="100" aria-required="true" aria-describedby="edzhomeNameErr">
+
+                                        </div>
+
+                                        <div class="edzhome-contact__err" id="edzhomeNameErr" hidden></div>
+
+                                    </div>
+
+
+
+                                    <div class="col-md-6 edzhome-contact__field">
+
+                                        <label class="form-label" for="edzhomePhone">Phone Number <span
+
+                                                class="edzhome-req" aria-hidden="true">*</span></label>
+
+                                        <div class="input-group edzhome-input">
+
+                                            <span class="input-group-text"><i class="bi bi-telephone"
+
+                                                    aria-hidden="true"></i></span>
+
+                                            <input class="form-control" type="tel" id="edzhomePhone"
+
+                                                name="phone" placeholder="10-digit mobile number"
+
+                                                autocomplete="tel-national" inputmode="numeric" maxlength="14"
+
+                                                aria-required="true" aria-describedby="edzhomePhoneErr">
+
+                                        </div>
+
+                                        <div class="edzhome-contact__err" id="edzhomePhoneErr" hidden></div>
+
+                                    </div>
+
+
+
+                                    <div class="col-md-6 edzhome-contact__field">
+
+                                        <label class="form-label" for="edzhomeBrand">Brand Name <span
+
+                                                class="edzhome-req" aria-hidden="true">*</span></label>
+
+                                        <div class="input-group edzhome-input">
+
+                                            <span class="input-group-text"><i class="bi bi-tag"
+
+                                                    aria-hidden="true"></i></span>
+
+                                            <input class="form-control" type="text" id="edzhomeBrand"
+
+                                                name="brand" placeholder="Enter your brand name"
+
+                                                autocomplete="organization" maxlength="150" aria-required="true"
+
+                                                aria-describedby="edzhomeBrandErr">
+
+                                        </div>
+
+                                        <div class="edzhome-contact__err" id="edzhomeBrandErr" hidden></div>
+
+                                    </div>
+
+
+
+                                    <div class="col-md-6 edzhome-contact__field">
+
+                                        <label class="form-label" for="edzhomeEmail">Email Address <span
+
+                                                class="edzhome-req" aria-hidden="true">*</span></label>
+
+                                        <div class="input-group edzhome-input">
+
+                                            <span class="input-group-text"><i class="bi bi-envelope"
+
+                                                    aria-hidden="true"></i></span>
+
+                                            <input class="form-control" type="email" id="edzhomeEmail"
+
+                                                name="email" placeholder="Enter your email address"
+
+                                                autocomplete="email" maxlength="150" aria-required="true"
+
+                                                aria-describedby="edzhomeEmailErr">
+
+                                        </div>
+
+                                        <div class="edzhome-contact__err" id="edzhomeEmailErr" hidden></div>
+
+                                    </div>
+
+
+
+                                    <div class="col-12 edzhome-contact__field">
+
+                                        <label class="form-label" for="edzhomeMessage">Your Message <span
+
+                                                class="edzhome-req" aria-hidden="true">*</span></label>
+
+                                        <div class="input-group edzhome-input edzhome-input--area">
+
+                                            <span class="input-group-text"><i class="bi bi-chat-left-text"
+
+                                                    aria-hidden="true"></i></span>
+
+                                            <textarea class="form-control" id="edzhomeMessage" name="message" rows="4" maxlength="2000"
+
+                                                placeholder="Tell us about your requirements, goals, or any question…" aria-required="true"
+
+                                                aria-describedby="edzhomeMessageErr"></textarea>
+
+                                        </div>
+
+                                        <div class="edzhome-contact__err" id="edzhomeMessageErr" hidden></div>
+
+                                    </div>
+
+
+
+                                    <div class="col-12">
+
+                                        <div class="edzhome-book__status" id="edzhomeContactStatus" role="status"
+
+                                            aria-live="polite" hidden></div>
+
+                                        <button class="btn edzhome-btn edzhome-btn--dark edzhome-contact__submit"
+
+                                            type="submit">
+
+                                            Enquire Now <i class="bi bi-arrow-right" aria-hidden="true"></i>
+
+                                        </button>
+
+                                        <p class="edzhome-contact__note"><i class="bi bi-lock-fill"
+
+                                                aria-hidden="true"></i>Your details stay confidential. We’ll use your
+
+                                            details only to reply to this enquiry.</p>
+
+                                    </div>
+
+
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ====== Contact / Enquiry end ====== -->
+
+    </main>
+
+     <!-- ====== Footer start (place after </main>) ====== -->
+
+    @include('partials.landing.footer')
+
+    <!-- ====== Footer end ====== -->
+
+
+
+    <!-- Book a demo modal start -->
+
+    <div class="modal fade edzhome-book" id="edzhomeBookModal" tabindex="-1" aria-labelledby="edzhomeBookTitle"
+
+        aria-describedby="edzhomeBookSub" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
+
+
+                <div class="modal-body">
+
+                    <!-- Heading -->
+
+                    <span class="edzhome-book__icon" aria-hidden="true"><i
+
+                            class="bi bi-calendar-check"></i></span>
+
+                    <h2 class="edzhome-book__title" id="edzhomeBookTitle">Book a Free Demo</h2>
+
+                    <p class="edzhome-book__sub" id="edzhomeBookSub">Discover how Edzhi can help transform your
+
+                        institution's learning and management experience. Fill out the form and our team will get in
+
+                        touch to help your institution grow with Edzhi!</p>
+
+
+
+                    <!-- Sent with fetch (public/edzhi/js/edzhi.js) to DemoRequestController, which emails the super admins.
+
+                Browser validation (required + 10-digit Indian mobile pattern) runs first; the server checks again. -->
+
+                    <form class="edzhome-book__form" id="edzhomeBookForm"
+
+                        action="{{ route('demo-request.store') }}" method="post">
+
+                        @csrf
+
+                        {{-- honeypot: hidden from people, bots fill it (the request is then dropped) --}}
+
+                        <div class="edzhome-book__hp" aria-hidden="true">
+
+                            <label for="edzhomeBookWebsite">Website</label>
+
+                            <input type="text" id="edzhomeBookWebsite" name="website" tabindex="-1"
+
+                                autocomplete="off">
+
+                        </div>
+
+                        {{-- set by edzhi.js from the opening button's data-demo-source --}}
+
+                        <input type="hidden" name="coming_from_page" id="edzhomeBookSource" value="Home-Page">
+
+                        <div class="row g-3">
+
+
+
+                            <div class="col-12 edzhome-book__field">
+
+                                <label class="form-label" for="edzhomeBookInstitute">Institute Name <span
+
+                                        class="edzhome-book__req" aria-hidden="true">*</span></label>
+
+                                <div class="input-group edzhome-book__input">
+
+                                    <span class="input-group-text"><i class="bi bi-building"
+
+                                            aria-hidden="true"></i></span>
+
+                                    <input class="form-control" type="text" id="edzhomeBookInstitute"
+
+                                        name="institute" placeholder="Enter your institute name"
+
+                                        autocomplete="organization" required
+
+                                        aria-describedby="edzhomeBookInstituteErr">
+
+                                </div>
+
+                                <div class="edzhome-book__err edzhome-book__err--required"
+
+                                    id="edzhomeBookInstituteErr">Please enter your institute name.</div>
+
+                            </div>
+
+
+
+                            <div class="col-sm-6 edzhome-book__field">
+
+                                <label class="form-label" for="edzhomeBookName">Full Name <span
+
+                                        class="edzhome-book__req" aria-hidden="true">*</span></label>
+
+                                <div class="input-group edzhome-book__input">
+
+                                    <span class="input-group-text"><i class="bi bi-person"
+
+                                            aria-hidden="true"></i></span>
+
+                                    <input class="form-control" type="text" id="edzhomeBookName"
+
+                                        name="name" placeholder="Enter your full name" autocomplete="name"
+
+                                        required aria-describedby="edzhomeBookNameErr">
+
+                                </div>
+
+                                <div class="edzhome-book__err edzhome-book__err--required" id="edzhomeBookNameErr">
+
+                                    Please enter your full name.</div>
+
+                            </div>
+
+
+
+                            <div class="col-sm-6 edzhome-book__field">
+
+                                <label class="form-label" for="edzhomeBookMobile">Mobile Number <span
+
+                                        class="edzhome-book__req" aria-hidden="true">*</span></label>
+
+                                <div class="input-group edzhome-book__input">
+
+                                    <span class="input-group-text"><i class="bi bi-telephone"
+
+                                            aria-hidden="true"></i></span>
+
+                                    <input class="form-control" type="tel" id="edzhomeBookMobile"
+
+                                        name="mobile" placeholder="10-digit mobile number"
+
+                                        autocomplete="tel-national" inputmode="numeric" maxlength="10"
+
+                                        pattern="[6-9][0-9]{9}"
+
+                                        title="Enter a valid 10-digit Indian mobile number (starts with 6, 7, 8 or 9)"
+
+                                        required aria-describedby="edzhomeBookMobileErr">
+
+                                </div>
+
+                                <div class="edzhome-book__err edzhome-book__err--required"
+
+                                    id="edzhomeBookMobileErr">Please enter your mobile number.</div>
+
+                                <div class="edzhome-book__err edzhome-book__err--format">Enter a valid 10-digit Indian
+
+                                    mobile number.</div>
+
+                            </div>
+
+
+
+                            <div class="col-12 edzhome-book__field">
+
+                                <label class="form-label" for="edzhomeBookMessage">Message <span
+
+                                        class="edzhome-book__opt">(Optional)</span></label>
+
+                                <div class="input-group edzhome-book__input edzhome-book__input--area">
+
+                                    <span class="input-group-text"><i class="bi bi-chat-left-text"
+
+                                            aria-hidden="true"></i></span>
+
+                                    <textarea class="form-control" id="edzhomeBookMessage" name="message" rows="2"
+
+                                        placeholder="Anything you'd like us to know? (optional)"></textarea>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="col-12">
+
+                                <div class="edzhome-book__status" id="edzhomeBookStatus" role="status"
+
+                                    aria-live="polite" hidden></div>
+
+                                <button type="submit"
+
+                                    class="btn edzhome-btn edzhome-btn--primary edzhome-book__submit">
+
+                                    <i class="bi bi-calendar-check" aria-hidden="true"></i> Request a Free Demo
+
+                                </button>
+
+                                <p class="edzhome-book__note"><i class="bi bi-lock-fill"
+
+                                        aria-hidden="true"></i>Your information is safe with us. We'll only use it to
+
+                                    contact you about your demo.</p>
+
+                            </div>
+
+
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Book a demo modal end -->
+
+
+
+    {{-- AI assistant (only while live: Super admin -> AI assistant) --}}
+
+    @include('partials.landing.assistant')
+
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="{{ asset('edzhi/js/edzhi.js') }}" defer></script>
+
+</body>
+
+
+
+</html>
+
