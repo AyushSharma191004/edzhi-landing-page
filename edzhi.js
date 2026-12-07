@@ -210,6 +210,61 @@
    classes are removed so the element goes back to its normal CSS (hover etc.).
    Add or remove selectors in SEL to change what animates.
    ========================================================================== */
+// (function () {
+//   'use strict';
+
+//   if (!('IntersectionObserver' in window) ||
+//       (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) { return; }
+
+//   var SEL = [
+//     /* hero (staggered on load) */
+//     '.edzhome-hero__title', '.edzhome-hero__text', '.edzhome-hero .edzhome-btn--primary', '.edzhome-proof', '.edzhome-demo',
+//     /* section headings */
+//     '.edzhome-head', '.edzhome-eyebrow', '.edzhome-title', '.edzhome-trust__title',
+//     /* rows, cards, lists */
+//     '.edzhome-marquee', '.edzhome-steps > li', '.edzhome-funnel > li',
+//     '.edzhome-section .row > [class*="col"]', '.edzhome-footer .row > [class*="col"]',
+//     /* single blocks */
+//     '.edzhome-int__cta', '.edzhome-benefits', '.edzhome-price__note', '.edzhome-cmp',
+//     '.edzhome-tscroll', '.edzhome-rating', '.edzhome-footer__bar'
+//   ].join(',');
+
+//   var items = [], seen = new Map();
+
+//   Array.prototype.forEach.call(document.querySelectorAll(SEL), function (el) {
+//     // skip tab-pane content (Bootstrap already fades it) and anything inside an element that is revealed itself
+//     if (el.closest('.tab-pane') || (el.parentElement && el.parentElement.closest('.edzhome-rv'))) { return; }
+//     var p = el.parentElement, i = seen.get(p) || 0;
+//     seen.set(p, i + 1);
+//     el.style.setProperty('--edzhome-rv-d', (i % 4) * 90 + 'ms');    // left-to-right stagger
+//     el.classList.add('edzhome-rv');
+//     items.push(el);
+//   });
+
+//   var io = new IntersectionObserver(function (entries) {
+//     entries.forEach(function (e) {
+//       if (!e.isIntersecting) { return; }
+//       var el = e.target;
+//       io.unobserve(el);
+//       el.classList.add('edzhome-in');
+//       var d = parseInt(el.style.getPropertyValue('--edzhome-rv-d'), 10) || 0;
+//       window.setTimeout(function () {                                   // hand the element back to its own CSS
+//         el.classList.remove('edzhome-rv', 'edzhome-in');
+//         el.style.removeProperty('--edzhome-rv-d');
+//       }, 700 + d + 150);
+//     });
+//   }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+
+//   items.forEach(function (el) { io.observe(el); });
+// })();
+
+/* ==========================================================================
+   EDZHI – SCROLL REVEAL  (REPLACES the old scroll-reveal block at the end of edzhi.js)
+   One shared IntersectionObserver for every page (home, pricing, ...).
+   Each element reveals once, then the helper classes are removed so it returns to its own CSS.
+   To animate something new, add its selector to SEL. Selectors that do not exist on a page are ignored.
+   CSS needed (already in your stylesheet): .edzhome-rv / .edzhome-in
+   ========================================================================== */
 (function () {
   'use strict';
 
@@ -217,16 +272,27 @@
       (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) { return; }
 
   var SEL = [
+    /* ---------- HOME PAGE ---------- */
     /* hero (staggered on load) */
     '.edzhome-hero__title', '.edzhome-hero__text', '.edzhome-hero .edzhome-btn--primary', '.edzhome-proof', '.edzhome-demo',
     /* section headings */
     '.edzhome-head', '.edzhome-eyebrow', '.edzhome-title', '.edzhome-trust__title',
     /* rows, cards, lists */
     '.edzhome-marquee', '.edzhome-steps > li', '.edzhome-funnel > li',
-    '.edzhome-section .row > [class*="col"]', '.edzhome-footer .row > [class*="col"]',
+    '.edzhome-section .row > [class*="col"]',
     /* single blocks */
     '.edzhome-int__cta', '.edzhome-benefits', '.edzhome-price__note', '.edzhome-cmp',
-    '.edzhome-tscroll', '.edzhome-rating', '.edzhome-footer__bar'
+    '.edzhome-tscroll', '.edzhome-rating',
+
+    /* ---------- PRICING PAGE (edz-price-) ---------- */
+    /* hero */
+    '.edz-price-hero__label', '.edz-price-hero__title', '.edz-price-hero__text', '.edz-price-hero__actions',
+    '.edz-price-feats', '.edz-price-visual',
+    /* sections */
+    '.edz-price-head', '.edz-price-cta', '.edz-price-sec .row > [class*="col"]',
+
+    /* ---------- SHARED (footer is on every page) ---------- */
+    '.edzhome-footer .row > [class*="col"]', '.edzhome-footer__bar'
   ].join(',');
 
   var items = [], seen = new Map();
@@ -236,7 +302,9 @@
     if (el.closest('.tab-pane') || (el.parentElement && el.parentElement.closest('.edzhome-rv'))) { return; }
     var p = el.parentElement, i = seen.get(p) || 0;
     seen.set(p, i + 1);
-    el.style.setProperty('--edzhome-rv-d', (i % 4) * 90 + 'ms');    // left-to-right stagger
+    // grids / lists: left-to-right stagger that repeats per row; stacked blocks: one after another
+    var grid = p && (p.classList.contains('row') || p.tagName === 'UL' || p.tagName === 'OL');
+    el.style.setProperty('--edzhome-rv-d', (grid ? i % 4 : Math.min(i, 5)) * 90 + 'ms');
     el.classList.add('edzhome-rv');
     items.push(el);
   });
