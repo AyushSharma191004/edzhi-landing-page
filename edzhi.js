@@ -22,11 +22,12 @@
   /* ---------- 2. Mobile menu: close after a link is tapped ---------- */
   var menu = document.getElementById('edzhomeNav');
   if (menu && window.bootstrap) {
-    menu.addEventListener('click', function (e) {
-      if (e.target.closest('a') && menu.classList.contains('show')) {
-        window.bootstrap.Collapse.getOrCreateInstance(menu).hide();
-      }
-    });
+      menu.addEventListener('click', function (e) {
+        var a = e.target.closest('a');
+        if (a && !a.matches('[data-bs-toggle="dropdown"]') && menu.classList.contains('show')) {
+          window.bootstrap.Collapse.getOrCreateInstance(menu).hide();
+        }
+      });
   }
 
   /* ---------- 3. Hero video (runs only when the <video> is uncommented) ---------- */

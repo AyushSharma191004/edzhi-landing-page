@@ -85,8 +85,103 @@
           >
             <!-- Center navigation -->
             <ul class="navbar-nav edzhome-navbar__menu">
-              <li class="nav-item">
-                <a class="nav-link" href="#features">Features</a>
+              <!-- ==========================================================================
+                  Replace the existing Features <li> in the navbar menu with this one.
+                  Everything else in the navbar stays the same.
+                  Bootstrap's dropdown handles: click to toggle, click outside, Esc, keyboard and ARIA.
+                  ========================================================================== -->
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="edzhomeFeatMenuToggle" role="button"
+                  data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" aria-controls="edzhomeFeatMenu">
+                  Features <span class="edzhome-navbar__chev" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
+                </a>
+
+                <!-- Mega menu start -->
+                <div class="dropdown-menu edzhome-mega" id="edzhomeFeatMenu" aria-labelledby="edzhomeFeatMenuToggle">
+                  <div class="row g-3 g-lg-4">
+
+                    <!-- Left: promo card -->
+                    <div class="col-lg-4 col-xl-3">
+                      <div class="edzhome-mega__promo">
+                        <p class="edzhome-mega__label">Explore Edzhi</p>
+                        <p class="edzhome-mega__heading">Everything your institute needs, connected.</p>
+                        <a class="edzhome-mega__all" href="#features">View all features <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                        <span class="edzhome-mega__promoimg"><img src="./img.png" alt="" loading="lazy"></span>
+                      </div>
+                    </div>
+
+                    <!-- Right: categories (add more items / columns freely). Items: 2 per row up to 767px, 1 per row on very narrow phones and on desktop -->
+                    <div class="col-lg-8 col-xl-9">
+                      <div class="row g-3 g-lg-4">
+                          <div class="col-md-4">
+                            <h3 class="edzhome-mega__title">Leads &amp; Admissions</h3>
+                            <ul class="edzhome-mega__list row row-cols-2 row-cols-md-1 g-2 g-md-1 list-unstyled">
+                                <li><a class="dropdown-item edzhome-mega__item" href="#">
+                                  <span class="edzhome-mega__thumb"><img src="./img.png" alt="" loading="lazy"></span>
+                                  <span class="edzhome-mega__text"><strong>Lead Generation</strong><small>Organise prospective student enquiries</small></span>
+                                </a></li>
+                                <li><a class="dropdown-item edzhome-mega__item" href="#">
+                                  <span class="edzhome-mega__thumb"><img src="./img.png" alt="" loading="lazy"></span>
+                                  <span class="edzhome-mega__text"><strong>Lead Distribution</strong><small>Coordinate enquiry ownership</small></span>
+                                </a></li>
+                                <li><a class="dropdown-item edzhome-mega__item" href="#">
+                                  <span class="edzhome-mega__thumb"><img src="./img.png" alt="" loading="lazy"></span>
+                                  <span class="edzhome-mega__text"><strong>Admission &amp; Deal Pipeline</strong><small>Follow admission progress</small></span>
+                                </a></li>
+                                <li><a class="dropdown-item edzhome-mega__item" href="#">
+                                  <span class="edzhome-mega__thumb"><img src="./img.png" alt="" loading="lazy"></span>
+                                  <span class="edzhome-mega__text"><strong>Counselor Management</strong><small>Connect counselling workflows</small></span>
+                                </a></li>
+                            </ul>
+                          </div>
+                          <div class="col-md-4">
+                            <h3 class="edzhome-mega__title">Institute Operations</h3>
+                            <ul class="edzhome-mega__list row row-cols-2 row-cols-md-1 g-2 g-md-1 list-unstyled">
+                                <li><a class="dropdown-item edzhome-mega__item" href="#">
+                                  <span class="edzhome-mega__thumb"><img src="./img.png" alt="" loading="lazy"></span>
+                                  <span class="edzhome-mega__text"><strong>360° Profiles &amp; Access</strong><small>Organise student information</small></span>
+                                </a></li>
+                                <li><a class="dropdown-item edzhome-mega__item" href="#">
+                                  <span class="edzhome-mega__thumb"><img src="./img.png" alt="" loading="lazy"></span>
+                                  <span class="edzhome-mega__text"><strong>Community &amp; Announcements</strong><small>Keep your community informed</small></span>
+                                </a></li>
+                                <li><a class="dropdown-item edzhome-mega__item" href="#">
+                                  <span class="edzhome-mega__thumb"><img src="./img.png" alt="" loading="lazy"></span>
+                                  <span class="edzhome-mega__text"><strong>Fee Management</strong><small>Organise fee records</small></span>
+                                </a></li>
+                                <li><a class="dropdown-item edzhome-mega__item" href="#">
+                                  <span class="edzhome-mega__thumb"><img src="./img.png" alt="" loading="lazy"></span>
+                                  <span class="edzhome-mega__text"><strong>Payments</strong><small>Connect payment activity</small></span>
+                                </a></li>
+                            </ul>
+                          </div>
+                          <div class="col-md-4">
+                            <h3 class="edzhome-mega__title">Learning &amp; Delivery</h3>
+                            <ul class="edzhome-mega__list row row-cols-2 row-cols-md-1 g-2 g-md-1 list-unstyled">
+                                <li><a class="dropdown-item edzhome-mega__item" href="#">
+                                  <span class="edzhome-mega__thumb"><img src="./img.png" alt="" loading="lazy"></span>
+                                  <span class="edzhome-mega__text"><strong>Batch Management</strong><small>Coordinate batches and learners</small></span>
+                                </a></li>
+                                <li><a class="dropdown-item edzhome-mega__item" href="#">
+                                  <span class="edzhome-mega__thumb"><img src="./img.png" alt="" loading="lazy"></span>
+                                  <span class="edzhome-mega__text"><strong>Course Management</strong><small>Organise courses and delivery</small></span>
+                                </a></li>
+                                <li><a class="dropdown-item edzhome-mega__item" href="#">
+                                  <span class="edzhome-mega__thumb"><img src="./img.png" alt="" loading="lazy"></span>
+                                  <span class="edzhome-mega__text"><strong>Assignments</strong><small>Connect learning activities</small></span>
+                                </a></li>
+                                <li><a class="dropdown-item edzhome-mega__item" href="#">
+                                  <span class="edzhome-mega__thumb"><img src="./img.png" alt="" loading="lazy"></span>
+                                  <span class="edzhome-mega__text"><strong>Certification</strong><small>Include course completion</small></span>
+                                </a></li>
+                            </ul>
+                          </div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+                <!-- Mega menu end -->
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="#industries">Industries</a>
