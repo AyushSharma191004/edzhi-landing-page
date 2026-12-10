@@ -326,3 +326,45 @@
 
   items.forEach(function (el) { io.observe(el); });
 })();
+
+
+
+/* ==========================================================================
+   Not need but if you want to add MEGA MENU HOVER functionality
+   EDZHI HOME – MEGA MENU HOVER   (append to edzhome.js, after the navbar code)
+   Desktop with a mouse (>= 992px, hover + fine pointer): open on hover, close when the
+   pointer leaves both the Features link and the panel. It drives Bootstrap's own dropdown,
+   so Esc, keyboard, click-outside, aria-expanded and the open styling stay in sync.
+   Touch / small screens: nothing here runs – click-to-toggle stays as is.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var toggle = document.getElementById('edzhomeFeatMenuToggle');
+  if (!toggle || !window.bootstrap) { return; }
+
+  var item = toggle.closest('.dropdown');
+  var mq = window.matchMedia('(min-width: 992px) and (hover: hover) and (pointer: fine)');
+  var timer = 0;
+  var dropdown = function () { return window.bootstrap.Dropdown.getOrCreateInstance(toggle); };
+
+  function open() {
+    if (!mq.matches) { return; }
+    window.clearTimeout(timer);
+    dropdown().show();
+  }
+  function close() {
+    if (!mq.matches) { return; }
+    window.clearTimeout(timer);
+    timer = window.setTimeout(function () { dropdown().hide(); }, 140);   // grace period = no flicker
+  }
+
+  item.addEventListener('mouseenter', open);
+  item.addEventListener('mouseleave', close);
+
+  // A mouse click while it is hover-open must not toggle it shut.
+  // Keyboard Enter/Space (click with detail 0) still toggles through Bootstrap.
+  toggle.addEventListener('click', function (e) {
+    if (mq.matches && e.detail > 0) { e.preventDefault(); e.stopPropagation(); open(); }
+  }, true);
+})();

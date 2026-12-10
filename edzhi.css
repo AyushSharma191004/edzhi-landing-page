@@ -366,6 +366,7 @@ html, body {
   .edzhome-mega, .edzhome-navbar__chev, .edzhome-navbar__chev .bi, .edzhome-mega__thumb img, .edzhome-mega__all .bi { transition: none; }
 }
 
+
 /* ---------- Hero ---------- */
 .edzhome-hero {
   --edzhome-accent: var(--edz-color-primary);   /* theme colour for the 2 accent lines */

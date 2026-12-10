@@ -1,0 +1,322 @@
+/* ==========================================================================
+   EDZHI LEAD GENERATION PAGE – HERO + EVERYDAY CHALLENGE
+   (append to the shared style file)   prefix: edz-lead-
+   Reuses .edzhome-btn / --primary / --outline from the home page CSS.
+   ========================================================================== */
+
+/* ---------- Shared ---------- */
+.edz-lead-eyebrow {
+  display: flex; align-items: center; gap: .6rem; margin: 0 0 var(--edz-spacing-5);
+  font-size: var(--edz-font-size-xs); font-weight: var(--edz-font-weight-bold); letter-spacing: .14em; text-transform: uppercase; color: var(--edz-text-eyebrow);
+}
+.edz-lead-eyebrow--dot::before { content: ""; flex: none; width: .55rem; height: .55rem; border-radius: var(--edz-radius-circle); background: var(--edz-color-primary-hover); }
+.edz-lead-btn { padding: .85rem 1.6rem; font-size: var(--edz-font-size-base); }
+.edz-lead-btn:hover .bi { transform: translateX(4px); }      /* arrow nudges right on hover */
+
+/* ==========================================================================
+   1. HERO
+   ========================================================================== */
+.edz-lead-hero {
+  position: relative; isolation: isolate; overflow-x: clip; background: var(--edz-bg-body);
+  padding: calc(4.75rem + var(--edz-spacing-8)) 0 clamp(3rem, 2rem + 4vw, 5rem);              /* top clears the fixed navbar */
+}
+.edz-lead-hero::before {
+  content: ""; position: absolute; z-index: -1; top: -10%; right: -10%; width: 55%; height: 90%; pointer-events: none;
+  background: radial-gradient(circle, rgba(var(--edz-color-primary-rgb), .24), transparent 65%);
+}
+.edz-lead-hero__title {
+  margin: 0 0 var(--edz-spacing-5); font-size: var(--edz-font-size-6xl); font-weight: var(--edz-font-weight-extrabold);
+  line-height: 1.08; letter-spacing: var(--edz-letter-spacing-tight);
+}
+.edz-lead-hero__text { max-width: 36rem; margin: 0 0 var(--edz-spacing-8); font-size: var(--edz-font-size-lg); line-height: var(--edz-line-height-relaxed); color: var(--edz-text-muted); }
+.edz-lead-hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: var(--edz-spacing-6); }
+@media (max-width: 575.98px) { .edz-lead-hero__actions .btn { flex: 1 1 100%; } }
+
+.edz-lead-points { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 0; padding: 0; font-size: var(--edz-font-size-sm); color: var(--edz-text-muted); }
+.edz-lead-points li { display: flex; align-items: center; gap: .45rem; }
+.edz-lead-points .bi { color: #1f9d55; font-size: 1.1rem; }
+
+/* Dashboard card */
+.edz-lead-visual { max-width: 40rem; margin-inline: auto; }
+.edz-lead-shot {
+  margin: 0; overflow: hidden; background: var(--edz-bg-white);
+  border: var(--edz-border-width-thin) solid var(--edz-border-color-soft); border-radius: 1.5rem;
+  box-shadow: 0 30px 60px -30px rgba(var(--edz-color-dark-rgb), .35), 12px 12px 0 var(--edz-bg-soft);
+}
+/* Image wrapper: fixed ratio + cover, so any backend image size fits (never stretched) */
+.edz-lead-shot__media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--edz-bg-body); }
+.edz-lead-shot__media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.edz-lead-shot__caption { display: flex; align-items: center; gap: .5rem; padding: .85rem 1.1rem; border-top: var(--edz-border-width-thin) solid var(--edz-border-color-soft); font-size: var(--edz-font-size-sm); color: var(--edz-text-muted); }
+.edz-lead-shot__caption .bi { color: var(--edz-text-eyebrow); }
+
+/* Floating card overlapping the bottom-left (negative margin, no absolute positioning) */
+.edz-lead-float {
+  position: relative; z-index: 2; display: flex; align-items: center; gap: .85rem; width: fit-content; max-width: 100%;
+  margin: -2.75rem 0 0 -1rem; padding: .8rem 1.25rem .8rem .8rem; background: var(--edz-bg-white); border-radius: 1rem;
+  box-shadow: 0 18px 36px -18px rgba(var(--edz-color-dark-rgb), .5), 0 0 0 1px var(--edz-border-color-soft);
+}
+.edz-lead-float strong { display: block; font-size: var(--edz-font-size-sm); font-weight: var(--edz-font-weight-bold); line-height: 1.25; }
+.edz-lead-float small { display: block; font-size: var(--edz-font-size-xs); line-height: 1.3; color: var(--edz-text-muted); }
+.edz-lead-float__icon { display: grid; place-items: center; flex: none; width: 2.9rem; height: 2.9rem; border-radius: .75rem; background: var(--edz-bg-soft); font-size: 1.5rem; }
+@media (max-width: 575.98px) { .edz-lead-shot { box-shadow: 0 24px 48px -28px rgba(var(--edz-color-dark-rgb), .35), 8px 8px 0 var(--edz-bg-soft); } .edz-lead-float { margin-left: 0; } }
+
+/* ==========================================================================
+   2. EVERYDAY CHALLENGE
+   ========================================================================== */
+.edz-lead-challenge { padding-block: clamp(2.5rem, 1.75rem + 4vw, 4.5rem); background: var(--edz-bg-surface); }
+.edz-lead-head { margin-bottom: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem); }
+.edz-lead-head__title { max-width: 52rem; margin: 0 0 var(--edz-spacing-4); font-size: clamp(1.875rem, 1.25rem + 2.8vw, 3.5rem); font-weight: var(--edz-font-weight-extrabold); line-height: 1.1; letter-spacing: var(--edz-letter-spacing-tight); }
+.edz-lead-head__text { max-width: 50rem; margin: 0; font-size: var(--edz-font-size-lg); line-height: var(--edz-line-height-relaxed); color: var(--edz-text-muted); }
+
+.edz-lead-card {
+  height: 100%; padding: clamp(1.25rem, 1rem + 1vw, 1.75rem); background: var(--edz-bg-white);
+  border: var(--edz-border-width-thin) solid #ece5d2; border-radius: 1.25rem;
+  transition: border-color var(--edz-transition), transform var(--edz-transition), box-shadow var(--edz-transition);
+}
+.edz-lead-card:hover { border-color: var(--edz-color-primary); transform: translateY(-3px); box-shadow: 0 16px 30px -20px rgba(var(--edz-color-dark-rgb), .35); }
+.edz-lead-card__icon {
+  display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: 1.5rem; border-radius: .875rem;
+  background: var(--edz-bg-soft); color: var(--edz-text-eyebrow); font-size: 1.35rem;
+}
+.edz-lead-card__title { margin: 0 0 .6rem; font-size: clamp(1.15rem, 1.05rem + .5vw, 1.4rem); font-weight: var(--edz-font-weight-extrabold); line-height: 1.25; letter-spacing: var(--edz-letter-spacing-tight); }
+.edz-lead-card__text { margin: 0; font-size: var(--edz-font-size-sm); line-height: var(--edz-line-height-relaxed); color: var(--edz-text-muted); }
+
+/* CTA strip */
+.edz-lead-cta {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; margin-top: var(--edz-spacing-5);
+  padding: clamp(1.1rem, .9rem + 1vw, 1.5rem) clamp(1.1rem, .8rem + 1.6vw, 1.75rem); background: var(--edz-bg-body); border-radius: 1rem;
+}
+.edz-lead-cta__text { margin: 0; font-size: var(--edz-font-size-base); line-height: 1.6; color: var(--edz-text-muted); }
+@media (min-width: 768px) { .edz-lead-cta { flex-direction: row; align-items: center; justify-content: space-between; gap: 2rem; } .edz-lead-cta .btn { flex: none; } }
+@media (max-width: 575.98px) { .edz-lead-cta .btn { width: 100%; } }
+
+@media (prefers-reduced-motion: reduce) { .edz-lead-card, .edz-lead-btn .bi { transition: none; } .edz-lead-card:hover { transform: none; } }
+
+/* ==========================================================================
+   EDZHI LEAD GENERATION PAGE – APPROACH + PRODUCT IN ACTION
+   (append to the shared style file, after edz-lead-hero-challenge.css)   prefix: edz-lead-
+   Reuses .edz-lead-eyebrow, .edz-lead-head__title/__text and .edz-lead-btn from that file.
+   ========================================================================== */
+
+.edz-lead-split { padding-block: clamp(3rem, 2rem + 4vw, 5rem); }
+.edz-lead-split--body { background: var(--edz-bg-body); }
+.edz-lead-split--surface { background: var(--edz-bg-surface); }
+.edz-lead-split .edz-lead-head__text { margin-bottom: var(--edz-spacing-6); }
+
+/* Check list (vertical) */
+.edz-lead-checks { display: grid; gap: .65rem; margin: 0 0 var(--edz-spacing-8); padding: 0; }
+.edz-lead-checks li { display: flex; align-items: flex-start; gap: .65rem; font-size: var(--edz-font-size-base); line-height: 1.5; color: var(--edz-color-dark-hover); }
+.edz-lead-checks .bi { flex: none; margin-top: .1rem; color: var(--edz-text-eyebrow); font-size: 1.15rem; }
+
+/* Figure: white rounded card, image in a fixed-ratio wrapper + caption bar */
+.edz-lead-fig {
+  margin: 0; overflow: hidden; max-width: 40rem; margin-inline: auto; background: var(--edz-bg-white);
+  border: var(--edz-border-width-thin) solid var(--edz-border-color-soft); border-radius: 1.5rem;
+  box-shadow: 0 30px 60px -32px rgba(var(--edz-color-dark-rgb), .3);
+}
+@media (min-width: 992px) { .edz-lead-fig { margin-inline: 0 0; max-width: none; } }
+.edz-lead-fig__media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--edz-bg-soft); }
+.edz-lead-fig__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.edz-lead-fig__media--top img { object-position: top left; }            /* UI screenshots: keep the top-left (menu + header) in view */
+.edz-lead-fig:hover .edz-lead-fig__media img { transform: scale(1.03); }
+.edz-lead-fig__caption { padding: .85rem 1.1rem; border-top: var(--edz-border-width-thin) solid var(--edz-border-color-soft); font-size: var(--edz-font-size-sm); line-height: 1.4; color: var(--edz-text-muted); }
+
+@media (max-width: 575.98px) { .edz-lead-split .btn { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .edz-lead-fig__media img { transition: none; } .edz-lead-fig:hover .edz-lead-fig__media img { transform: none; } }
+
+/* ==========================================================================
+   EDZHI LEAD GENERATION PAGE – WHAT CAN YOUR TEAM MANAGE
+   (append to the shared style file, after edz-lead-hero-challenge.css)   prefix: edz-lead-
+   Reuses .edz-lead-eyebrow, .edz-lead-head*, .edz-lead-btn from that file.
+   ========================================================================== */
+
+.edz-lead-manage { padding-block: clamp(3rem, 2rem + 4vw, 5rem); background: var(--edz-bg-body); }
+
+/* Each feature = one row, separated by a thin line */
+.edz-lead-feat { padding-block: clamp(1.75rem, 1.2rem + 2.5vw, 3.25rem); border-top: var(--edz-border-width-thin) solid rgba(var(--edz-color-dark-rgb), .14); }
+.edz-lead-feat:first-of-type { margin-top: clamp(.5rem, .2rem + 1vw, 1.25rem); }
+
+.edz-lead-feat__num {
+  display: inline-block; margin-bottom: 1rem; padding: .3rem .8rem; border-radius: var(--edz-radius-full);
+  background: var(--edz-color-dark); color: var(--edz-color-primary); font-size: .8125rem; font-weight: var(--edz-font-weight-extrabold); letter-spacing: .12em;
+}
+.edz-lead-feat__title { margin: 0 0 .75rem; font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem); font-weight: var(--edz-font-weight-extrabold); line-height: 1.15; letter-spacing: var(--edz-letter-spacing-tight); }
+.edz-lead-feat__text { max-width: 30rem; margin: 0; font-size: var(--edz-font-size-base); line-height: var(--edz-line-height-relaxed); color: var(--edz-text-muted); }
+.edz-lead-feat__link {
+  display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.25rem; padding-bottom: .15rem;
+  font-size: var(--edz-font-size-sm); font-weight: var(--edz-font-weight-bold); color: var(--edz-color-dark); text-decoration: none;
+  background: linear-gradient(var(--edz-color-primary-hover), var(--edz-color-primary-hover)) left bottom / 100% 2px no-repeat;     /* underline in brand yellow */
+  transition: background-size var(--edz-transition), color var(--edz-transition);
+}
+.edz-lead-feat__link .bi { transition: transform var(--edz-transition); }
+.edz-lead-feat__link:hover { color: var(--edz-text-eyebrow); }
+.edz-lead-feat__link:hover .bi { transform: translateX(4px); }
+
+/* Image card: dark outline + yellow offset shadow, image in a fixed-ratio wrapper */
+.edz-lead-featfig {
+  margin: 0; overflow: hidden; background: var(--edz-bg-white); border: var(--edz-border); border-radius: 1.5rem;
+  box-shadow: 8px 8px 0 var(--edz-color-primary);
+  transition: transform var(--edz-transition), box-shadow var(--edz-transition);
+}
+.edz-lead-featfig:hover { transform: translate(-2px, -2px); box-shadow: 11px 11px 0 var(--edz-color-primary); }
+.edz-lead-featfig__media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--edz-bg-soft); }
+.edz-lead-featfig__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.edz-lead-featfig__caption { padding: .8rem 1.1rem; border-top: var(--edz-border-width-thin) solid var(--edz-border-color-soft); font-size: var(--edz-font-size-xs); line-height: 1.4; color: var(--edz-text-muted); }
+
+.edz-lead-manage__cta { margin-top: clamp(1.5rem, 1rem + 2vw, 2.75rem); padding-top: clamp(1.75rem, 1.2rem + 2.5vw, 3rem); border-top: var(--edz-border-width-thin) solid rgba(var(--edz-color-dark-rgb), .14); }
+
+@media (max-width: 575.98px) {
+  .edz-lead-featfig { box-shadow: 5px 5px 0 var(--edz-color-primary); }
+  .edz-lead-manage__cta .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .edz-lead-featfig, .edz-lead-feat__link, .edz-lead-feat__link .bi { transition: none; } .edz-lead-featfig:hover { transform: none; } }
+
+/* ==========================================================================
+   EDZHI LEAD GENERATION PAGE – WORKFLOW OVERVIEW + TEAM DASHBOARD
+   (append after edz-lead-hero-challenge.css and edz-lead-manage.css)   prefix: edz-lead-
+   Reuses .edz-lead-eyebrow, .edz-lead-head*, .edz-lead-btn and the .edz-lead-featfig image frame.
+   ========================================================================== */
+
+.edz-lead-flow { padding-block: clamp(3rem, 2rem + 4vw, 5rem); }
+.edz-lead-flow--surface { background: var(--edz-bg-surface); }
+.edz-lead-flow--body { background: var(--edz-bg-body); }
+
+/* ---------- Workflow step cards ---------- */
+.edz-lead-step {
+  height: 100%; padding: clamp(1.1rem, .9rem + 1vw, 1.5rem); background: var(--edz-bg-white);
+  border: var(--edz-border-width-thin) solid #ece5d2; border-radius: 1.25rem;
+  transition: border-color var(--edz-transition), transform var(--edz-transition), box-shadow var(--edz-transition);
+}
+.edz-lead-step:hover { border-color: var(--edz-color-primary); transform: translateY(-3px); box-shadow: 0 16px 30px -20px rgba(var(--edz-color-dark-rgb), .35); }
+.edz-lead-step__top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1.1rem; }
+.edz-lead-step__icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .75rem; background: var(--edz-bg-soft); color: var(--edz-text-eyebrow); font-size: 1.25rem; }
+.edz-lead-step__num { font-size: .8125rem; font-weight: var(--edz-font-weight-extrabold); letter-spacing: .08em; color: rgba(var(--edz-color-dark-rgb), .3); }
+.edz-lead-step__title { margin: 0 0 .5rem; font-size: var(--edz-font-size-lg); font-weight: var(--edz-font-weight-extrabold); line-height: 1.25; letter-spacing: var(--edz-letter-spacing-tight); }
+.edz-lead-step__text { margin: 0; font-size: var(--edz-font-size-sm); line-height: var(--edz-line-height-relaxed); color: var(--edz-text-muted); }
+
+/* ---------- Wide diagram frame (modifier of .edz-lead-featfig) ---------- */
+.edz-lead-flow__diagram { margin-top: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem); }
+.edz-lead-featfig--wide .edz-lead-featfig__media { aspect-ratio: 2 / 1; }
+@media (max-width: 767.98px) { .edz-lead-featfig--wide .edz-lead-featfig__media { aspect-ratio: 16 / 10; } }
+.edz-lead-featfig__media--top img { object-position: top left; }       /* UI screenshots: keep menu + header in view (also defined in the manage CSS) */
+.edz-lead-flow__cta { margin-top: clamp(1.75rem, 1.3rem + 2vw, 2.75rem); }
+@media (max-width: 575.98px) { .edz-lead-flow__cta .btn { width: 100%; } }
+
+/* ---------- Role items ---------- */
+.edz-lead-roles { display: grid; gap: .5rem; margin: 0; padding: 0; }
+.edz-lead-roles li {
+  display: flex; align-items: flex-start; gap: 1rem; padding: .9rem 1rem; border-radius: 1rem;
+  transition: background-color var(--edz-transition);
+}
+.edz-lead-roles li:hover { background: rgba(var(--edz-color-primary-rgb), .14); }
+.edz-lead-roles__icon { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: .75rem; background: var(--edz-bg-soft); color: var(--edz-text-eyebrow); font-size: 1.15rem; }
+.edz-lead-roles strong { display: block; font-size: var(--edz-font-size-base); font-weight: var(--edz-font-weight-extrabold); line-height: 1.3; }
+.edz-lead-roles small { display: block; margin-top: .25rem; font-size: var(--edz-font-size-sm); line-height: 1.6; color: var(--edz-text-muted); }
+
+@media (prefers-reduced-motion: reduce) { .edz-lead-step, .edz-lead-roles li { transition: none; } .edz-lead-step:hover { transform: none; } }
+
+/* ==========================================================================
+   EDZHI LEAD GENERATION PAGE – WHO CAN USE IT + CONNECTED FEATURES + PLANS
+   (append after the earlier Lead page CSS)   prefix: edz-lead-
+   Reuses: .edz-lead-flow(+--surface/--body/__cta), .edz-lead-eyebrow, .edz-lead-head*, .edz-lead-btn,
+   .edz-lead-feat__link (manage CSS) and .edz-lead-fig (approach CSS).
+   ========================================================================== */
+
+/* ---------- 1. Who can use it: image cards ---------- */
+.edz-lead-who {
+  display: flex; flex-direction: column; height: 100%; overflow: hidden; background: var(--edz-bg-white);
+  border: var(--edz-border-width-thin) solid #ece5d2; border-radius: 1.25rem;
+  transition: border-color var(--edz-transition), transform var(--edz-transition), box-shadow var(--edz-transition);
+}
+.edz-lead-who:hover { border-color: var(--edz-color-primary); transform: translateY(-3px); box-shadow: 0 18px 32px -22px rgba(var(--edz-color-dark-rgb), .4); }
+.edz-lead-who__media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--edz-bg-soft); }           /* fixed ratio: any backend image fits */
+.edz-lead-who__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.edz-lead-who:hover .edz-lead-who__media img { transform: scale(1.05); }
+.edz-lead-who__body { display: flex; flex: 1; flex-direction: column; padding: 1.25rem 1.25rem 1.35rem; }
+.edz-lead-who__title { margin: 0 0 .5rem; font-size: var(--edz-font-size-lg); font-weight: var(--edz-font-weight-extrabold); line-height: 1.25; letter-spacing: var(--edz-letter-spacing-tight); }
+.edz-lead-who__text { margin: 0 0 1.1rem; font-size: var(--edz-font-size-sm); line-height: var(--edz-line-height-relaxed); color: var(--edz-text-muted); }
+.edz-lead-who__link { align-self: flex-start; margin-top: auto; }                                           /* links always sit on the card bottom */
+
+/* ---------- 2. Connected features: whole-card links ---------- */
+.edz-lead-more__card {
+  display: flex; flex-direction: column; height: 100%; padding: clamp(1.1rem, .9rem + 1vw, 1.5rem); color: var(--edz-color-dark); text-decoration: none;
+  background: var(--edz-bg-white); border: var(--edz-border-width-thin) solid #ece5d2; border-radius: 1.25rem;
+  transition: border-color var(--edz-transition), transform var(--edz-transition), box-shadow var(--edz-transition);
+}
+.edz-lead-more__card:hover, .edz-lead-more__card:focus-visible { color: var(--edz-color-dark); border-color: var(--edz-color-primary); transform: translateY(-3px); box-shadow: 0 16px 30px -20px rgba(var(--edz-color-dark-rgb), .35); }
+.edz-lead-more__card:focus-visible { outline: 3px solid var(--edz-color-primary); outline-offset: 2px; }
+.edz-lead-more__icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-bottom: 2.5rem; border-radius: .75rem; background: var(--edz-bg-soft); color: var(--edz-text-eyebrow); font-size: 1.25rem; }
+.edz-lead-more__title { margin: 0 0 .4rem; font-size: var(--edz-font-size-base); font-weight: var(--edz-font-weight-extrabold); line-height: 1.3; }
+.edz-lead-more__text { margin: 0 0 1.25rem; font-size: var(--edz-font-size-sm); line-height: 1.6; color: var(--edz-text-muted); }
+.edz-lead-more__arrow { align-self: flex-end; margin-top: auto; color: var(--edz-text-eyebrow); transition: transform var(--edz-transition); }
+.edz-lead-more__card:hover .edz-lead-more__arrow { transform: translateX(4px); }
+
+/* ---------- 3. Plans & feature availability ---------- */
+.edz-lead-plan__link { margin-top: 0; }
+.edz-lead-plan__cta { margin-top: var(--edz-spacing-6); }
+@media (max-width: 575.98px) { .edz-lead-plan__cta .btn { width: 100%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .edz-lead-who, .edz-lead-who__media img, .edz-lead-more__card, .edz-lead-more__arrow { transition: none; }
+  .edz-lead-who:hover, .edz-lead-more__card:hover { transform: none; }
+}
+
+
+/* ==========================================================================
+   EDZHI LEAD GENERATION PAGE – PRODUCT CLARITY + FAQS + BOTTOM CTA
+   (append after the earlier Lead page CSS)   prefix: edz-lead-
+   Reuses: .edz-lead-flow(+modifiers), .edz-lead-eyebrow, .edz-lead-head*, .edz-lead-btn,
+   .edz-lead-checks and .edz-lead-fig (approach CSS).
+   ========================================================================== */
+
+/* ---------- 1. Product clarity: floating info card overlapping the image bottom-right ---------- */
+.edz-lead-clarity__float {
+  position: relative; z-index: 2; display: flex; align-items: center; gap: .6rem; width: fit-content; max-width: calc(100% - 1rem);
+  margin: -1.5rem 1rem 0 auto; padding: .75rem 1.15rem; background: var(--edz-bg-white); border-radius: 1rem;
+  box-shadow: 0 16px 32px -16px rgba(var(--edz-color-dark-rgb), .5), 0 0 0 1px var(--edz-border-color-soft);
+  font-size: var(--edz-font-size-sm); line-height: 1.3;
+}
+.edz-lead-clarity__float .bi { flex: none; color: var(--edz-text-eyebrow); font-size: 1.15rem; }
+.edz-lead-clarity__float strong { font-weight: var(--edz-font-weight-bold); }
+@media (max-width: 991.98px) { .edz-lead-clarity__float { margin-right: auto; margin-left: 1rem; } }
+@media (max-width: 575.98px) { .edz-lead-flow .btn { width: 100%; } }
+
+/* ---------- 2. FAQ accordion (Bootstrap, restyled through its variables) ---------- */
+.edz-lead-faq {
+  --bs-accordion-bg: transparent; --bs-accordion-border-width: 0; --bs-accordion-btn-bg: transparent;
+  --bs-accordion-active-bg: transparent; --bs-accordion-btn-color: var(--edz-color-dark); --bs-accordion-active-color: var(--edz-color-dark);
+  --bs-accordion-btn-padding-x: 0; --bs-accordion-btn-padding-y: 1.15rem; --bs-accordion-btn-focus-box-shadow: none;
+}
+.edz-lead-faq .accordion-item { background: transparent; border-bottom: var(--edz-border-width-thin) solid rgba(var(--edz-color-dark-rgb), .18); }
+.edz-lead-faq .accordion-item:first-child { border-top: var(--edz-border-width-thin) solid rgba(var(--edz-color-dark-rgb), .18); }
+.edz-lead-faq .accordion-button {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-shadow: none;
+  font-size: var(--edz-font-size-base); font-weight: var(--edz-font-weight-extrabold); line-height: 1.35; text-align: left;
+}
+.edz-lead-faq .accordion-button::after { display: none; }                         /* replace Bootstrap's arrow */
+.edz-lead-faq .accordion-button:hover { color: var(--edz-text-eyebrow); }
+.edz-lead-faq .accordion-button:focus-visible { outline: 3px solid var(--edz-color-primary); outline-offset: 2px; }
+.edz-lead-faq__chev { flex: none; font-size: .9rem; transition: transform var(--edz-transition); }
+.edz-lead-faq .accordion-button:not(.collapsed) .edz-lead-faq__chev { transform: rotate(90deg); }   /* right → down */
+.edz-lead-faq .accordion-body { padding: 0 2rem 1.25rem 0; font-size: var(--edz-font-size-sm); line-height: var(--edz-line-height-relaxed); color: var(--edz-text-muted); }
+
+/* ---------- 3. Bottom CTA ---------- */
+.edz-lead-end { padding-block: clamp(2rem, 1.5rem + 3vw, 4rem) clamp(3rem, 2rem + 4vw, 5rem); background: var(--edz-bg-surface); }
+.edz-lead-end__box {
+  position: relative; isolation: isolate; overflow: hidden; text-align: center; color: var(--edz-text-on-dark);
+  padding: clamp(2rem, 1.4rem + 3vw, 4rem) clamp(1.25rem, .8rem + 3vw, 3rem); background: var(--edz-color-dark); border-radius: 1.5rem;
+}
+.edz-lead-end__box::before {                                                      /* soft yellow glow */
+  content: ""; position: absolute; z-index: -1; top: -40%; right: -10%; width: 55%; height: 120%; pointer-events: none;
+  background: radial-gradient(circle, rgba(var(--edz-color-primary-rgb), .2), transparent 65%);
+}
+.edz-lead-end__icon { display: inline-grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: 1rem; border-radius: .875rem; background: var(--edz-color-primary); color: var(--edz-color-dark); font-size: 1.35rem; }
+.edz-lead-end__eyebrow { margin: 0 0 .75rem; font-size: var(--edz-font-size-xs); font-weight: var(--edz-font-weight-bold); letter-spacing: .16em; text-transform: uppercase; color: var(--edz-color-primary); }
+.edz-lead-end__title { max-width: 40rem; margin: 0 auto var(--edz-spacing-4); font-size: clamp(2rem, 1.3rem + 3vw, 3.5rem); font-weight: var(--edz-font-weight-extrabold); line-height: 1.1; letter-spacing: var(--edz-letter-spacing-tight); color: var(--edz-text-on-dark); }
+.edz-lead-end__text { max-width: 38rem; margin: 0 auto var(--edz-spacing-8); font-size: var(--edz-font-size-base); line-height: var(--edz-line-height-relaxed); color: var(--edz-text-on-dark-muted); }
+.edz-lead-end__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+.edz-lead-end__ghost { color: var(--edz-text-on-dark); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .35); background: transparent; }
+.edz-lead-end__ghost:hover { color: var(--edz-text-on-dark); background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1.5px var(--edz-text-on-dark); transform: translateY(-2px); }
+@media (max-width: 575.98px) { .edz-lead-end__actions .btn { flex: 1 1 100%; } }
+
+@media (prefers-reduced-motion: reduce) { .edz-lead-faq__chev { transition: none; } }
