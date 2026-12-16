@@ -1,0 +1,224 @@
+/* ==========================================================================
+   EDZHI FEATURES PAGE – HERO (compact)   (REPLACES the previous hero CSS)   prefix: edz-feature-
+   Only global dependency: .edzhome-btn / .edzhome-btn--primary (home page button styles).
+   ========================================================================== */
+
+.edz-feature-hero {
+  position: relative; isolation: isolate; overflow-x: clip; background: var(--edz-bg-body);
+  padding: calc(4.75rem + var(--edz-spacing-5)) 0 clamp(2rem, 1.5rem + 2vw, 3rem);               /* top clears the fixed navbar */
+}
+.edz-feature-hero::before {                                                                      /* soft glow */
+  content: ""; position: absolute; z-index: -1; top: -15%; right: -10%; width: 55%; height: 90%; pointer-events: none;
+  background: radial-gradient(circle, rgba(var(--edz-color-primary-rgb), .22), transparent 65%);
+}
+.edz-feature-hero .row { --bs-gutter-y: 1.75rem; --bs-gutter-x: clamp(1.5rem, 1rem + 2.5vw, 3rem); }
+/* The intro section that follows no longer sits under the navbar, so it needs normal top spacing */
+.edz-feature-hero + .edz-feature-intro { padding-top: clamp(2.5rem, 1.75rem + 4vw, 4.5rem); }
+
+/* ---------- Text ---------- */
+.edz-feature-hero__label { margin: 0 0 .85rem; font-size: var(--edz-font-size-xs); font-weight: var(--edz-font-weight-bold); letter-spacing: .14em; text-transform: uppercase; color: var(--edz-text-eyebrow); }
+.edz-feature-hero__title { margin: 0 0 1rem; font-size: clamp(1.875rem, 1.3rem + 2.3vw, 3.25rem); font-weight: var(--edz-font-weight-extrabold); line-height: 1.1; letter-spacing: var(--edz-letter-spacing-tight); }
+.edz-feature-hero__text { max-width: 34rem; margin: 0 0 1.25rem; font-size: var(--edz-font-size-base); line-height: 1.7; color: var(--edz-text-muted); }
+.edz-feature-hero__checks { display: grid; gap: .45rem; margin: 0 0 1.5rem; padding: 0; }
+.edz-feature-hero__checks li { display: flex; align-items: flex-start; gap: .6rem; font-size: var(--edz-font-size-sm); line-height: 1.45; color: var(--edz-color-dark-hover); }
+.edz-feature-hero__checks .bi { flex: none; margin-top: .05rem; color: var(--edz-text-eyebrow); font-size: 1.05rem; }
+.edz-feature-hero__btn { padding: .75rem 1.4rem; font-size: var(--edz-font-size-base); }
+.edz-feature-hero__btn:hover .bi { transform: translateX(4px); }
+@media (max-width: 575.98px) { .edz-feature-hero__btn { width: 100%; } }
+
+/* ---------- Visual: main card + smaller card overlapping its bottom-right (negative margin, no absolute positioning) ---------- */
+.edz-feature-hero__visual { max-width: 36rem; margin-inline: auto; }
+.edz-feature-shot {
+  margin: 0; overflow: hidden; background: var(--edz-bg-white); border: var(--edz-border-width-thin) solid #e4d9ba; border-radius: 1.1rem;
+  box-shadow: 0 24px 48px -30px rgba(var(--edz-color-dark-rgb), .35);
+}
+.edz-feature-shot__media { aspect-ratio: 16 / 9; overflow: hidden; background: var(--edz-bg-soft); }       /* fixed ratio: any backend image fits */
+.edz-feature-shot__media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .6s ease; }
+.edz-feature-shot:hover .edz-feature-shot__media img { transform: scale(1.03); }
+.edz-feature-shot__caption { padding: .55rem .9rem; border-top: var(--edz-border-width-thin) solid var(--edz-border-color-soft); font-size: .6875rem; line-height: 1.4; color: var(--edz-text-muted); }
+
+.edz-feature-shot--sm {
+  position: relative; z-index: 2; width: 52%; margin: -3rem -.75rem 0 auto;
+  box-shadow: 0 20px 40px -22px rgba(var(--edz-color-dark-rgb), .5);
+}
+@media (max-width: 991.98px) { .edz-feature-shot--sm { margin-right: 0; } }
+@media (max-width: 575.98px) { .edz-feature-shot--sm { width: 64%; margin-top: -2.25rem; } }
+
+@media (prefers-reduced-motion: reduce) { .edz-feature-shot__media img { transition: none; } .edz-feature-shot:hover .edz-feature-shot__media img { transform: none; } }
+/* ==========================================================================
+   EDZHI FEATURES PAGE – CONNECTED OPERATING VIEW + HOW THE AREAS CONNECT
+   (append to the shared style file)   prefix: edz-feature-
+   ========================================================================== */
+
+/* ---------- Shared text ---------- */
+.edz-feature-eyebrow { margin: 0 0 var(--edz-spacing-4); font-size: var(--edz-font-size-xs); font-weight: var(--edz-font-weight-bold); letter-spacing: .14em; text-transform: uppercase; color: var(--edz-text-eyebrow); }
+.edz-feature-title { margin: 0; font-size: clamp(2rem, 1.3rem + 3vw, 3.5rem); font-weight: var(--edz-font-weight-extrabold); line-height: 1.1; letter-spacing: var(--edz-letter-spacing-tight); }
+.edz-feature-text { margin: 0 0 var(--edz-spacing-4); font-size: var(--edz-font-size-base); line-height: var(--edz-line-height-relaxed); color: var(--edz-text-muted); }
+.edz-feature-text:last-child { margin-bottom: 0; }
+
+/* ---------- 1. Connected operating view ---------- */
+.edz-feature-intro {
+  padding: calc(4.75rem + var(--edz-spacing-10)) 0 clamp(2.5rem, 1.75rem + 4vw, 4.5rem);        /* top clears the fixed navbar */
+  background: var(--edz-bg-surface);
+}
+.edz-feature-intro .edz-feature-title { max-width: 14ch; }
+
+/* ---------- 2. How the areas connect ---------- */
+.edz-feature-flow { padding-block: clamp(3rem, 2rem + 4vw, 5rem); background: var(--edz-bg-body); }
+.edz-feature-head { margin-bottom: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem); }
+.edz-feature-title--h2 { max-width: 20ch; margin-bottom: var(--edz-spacing-4); }
+.edz-feature-head .edz-feature-text { max-width: 40rem; }
+
+.edz-feature-step { position: relative; }
+.edz-feature-card {
+  display: flex; flex-direction: column; height: 100%; padding: clamp(1.1rem, .9rem + 1vw, 1.5rem);
+  background: var(--edz-bg-white); border: 2px solid #ece5d2; border-radius: 1.25rem;
+  transition: border-color var(--edz-transition), transform var(--edz-transition), box-shadow var(--edz-transition);
+}
+.edz-feature-card:hover { border-color: var(--edz-color-primary); transform: translateY(-3px); box-shadow: 0 16px 30px -20px rgba(var(--edz-color-dark-rgb), .35); }
+.edz-feature-card__num { margin-bottom: .9rem; font-size: .75rem; font-weight: var(--edz-font-weight-extrabold); letter-spacing: .08em; color: var(--edz-text-eyebrow); }
+.edz-feature-card__icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-bottom: 1.25rem; border-radius: .75rem; background: var(--edz-bg-soft); color: var(--edz-text-eyebrow); font-size: 1.25rem; }
+.edz-feature-card__title { margin: 0 0 .35rem; font-size: var(--edz-font-size-lg); font-weight: var(--edz-font-weight-extrabold); line-height: 1.25; letter-spacing: var(--edz-letter-spacing-tight); }
+.edz-feature-card__text { margin: 0; margin-top: auto; font-size: .75rem; line-height: 1.5; color: var(--edz-text-muted); }
+
+/* Arrows between the cards (only when all 5 sit in one row) */
+.edz-feature-step__arrow { display: none; }
+@media (min-width: 1200px) {
+  .edz-feature-step__arrow {
+    display: block; position: absolute; top: 50%; right: 0; z-index: 1; transform: translate(50%, -50%);
+    font-size: .8rem; color: var(--edz-text-eyebrow);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) { .edz-feature-card { transition: none; } .edz-feature-card:hover { transform: none; } }
+
+/* ==========================================================================
+   EDZHI FEATURES PAGE – FEATURE COLLECTIONS 01 / 02 / 03
+   (append to the shared style file)   prefix: edz-feature-
+   ========================================================================== */
+
+.edz-feature-coll { padding-block: clamp(2.5rem, 1.75rem + 4vw, 4.5rem); }
+.edz-feature-coll--surface { background: var(--edz-bg-surface); }
+.edz-feature-coll--body { background: var(--edz-bg-body); }
+
+/* ---------- Collection header ---------- */
+.edz-feature-coll__head { display: flex; flex-direction: column; gap: 1rem; margin-bottom: clamp(1.5rem, 1.1rem + 1.5vw, 2.5rem); }
+@media (min-width: 768px) { .edz-feature-coll__head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 2rem; } }
+.edz-feature-coll__label { margin: 0 0 .6rem; font-size: var(--edz-font-size-xs); font-weight: var(--edz-font-weight-bold); letter-spacing: .14em; text-transform: uppercase; color: var(--edz-text-eyebrow); }
+.edz-feature-coll__title { margin: 0 0 .6rem; font-size: clamp(1.875rem, 1.3rem + 2.2vw, 3rem); font-weight: var(--edz-font-weight-extrabold); line-height: 1.1; letter-spacing: var(--edz-letter-spacing-tight); }
+.edz-feature-coll__sub { max-width: 40rem; margin: 0; font-size: var(--edz-font-size-base); line-height: 1.6; color: var(--edz-text-muted); }
+.edz-feature-coll__count {
+  flex: none; align-self: flex-start; padding: .45rem 1rem; border: 2px solid #e4d9ba; border-radius: var(--edz-radius-full);
+  font-size: var(--edz-font-size-xs); font-weight: var(--edz-font-weight-extrabold); letter-spacing: .1em; text-transform: uppercase; color: var(--edz-text-eyebrow); background: var(--edz-bg-white);
+}
+
+/* ---------- Feature card ---------- */
+.edz-feature-fc {
+  position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; background: var(--edz-bg-white);
+  border: var(--edz-border-width-thin) solid #ece5d2; border-radius: 1.25rem; box-shadow: 0 10px 24px -18px rgba(var(--edz-color-dark-rgb), .28);
+  transition: border-color var(--edz-transition), transform var(--edz-transition), box-shadow var(--edz-transition);
+}
+.edz-feature-fc:hover { border-color: var(--edz-color-primary); transform: translateY(-4px); box-shadow: 0 22px 36px -22px rgba(var(--edz-color-dark-rgb), .4); }
+.edz-feature-fc:focus-within { outline: 3px solid var(--edz-color-primary); outline-offset: 2px; }
+
+/* Image wrapper: fixed ratio + cover, so any backend image fits (never stretched or overflowing) */
+.edz-feature-fc__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--edz-bg-soft); }
+.edz-feature-fc__media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .5s ease; }
+.edz-feature-fc:hover .edz-feature-fc__media img { transform: scale(1.05); }
+.edz-feature-fc__tag {
+  position: absolute; left: .65rem; bottom: .65rem; max-width: calc(100% - 1.3rem); padding: .25rem .65rem; border-radius: .5rem;
+  background: rgba(255, 255, 255, .92); font-size: .6875rem; font-weight: var(--edz-font-weight-bold); line-height: 1.3; color: var(--edz-color-dark);
+  box-shadow: 0 6px 14px -8px rgba(var(--edz-color-dark-rgb), .5);
+}
+
+.edz-feature-fc__body { display: flex; flex: 1; flex-direction: column; padding: 1rem 1.15rem 1.15rem; }
+.edz-feature-fc__meta { display: flex; align-items: center; gap: .6rem; margin-bottom: .9rem; }
+.edz-feature-fc__icon { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: .6rem; background: var(--edz-bg-soft); color: var(--edz-text-eyebrow); font-size: 1rem; }
+.edz-feature-fc__kicker { font-size: .625rem; font-weight: var(--edz-font-weight-extrabold); letter-spacing: .12em; text-transform: uppercase; color: var(--edz-text-eyebrow); }
+.edz-feature-fc__num { margin-left: auto; font-size: .6875rem; font-weight: var(--edz-font-weight-extrabold); letter-spacing: .06em; color: rgba(var(--edz-color-dark-rgb), .32); }
+.edz-feature-fc__title { margin: 0 0 .5rem; font-size: var(--edz-font-size-lg); font-weight: var(--edz-font-weight-extrabold); line-height: 1.25; letter-spacing: var(--edz-letter-spacing-tight); }
+.edz-feature-fc__text { margin: 0 0 1rem; font-size: var(--edz-font-size-sm); line-height: 1.6; color: var(--edz-text-muted); }
+.edz-feature-fc__link {
+  display: inline-flex; align-items: center; gap: .4rem; align-self: flex-start; margin-top: auto;
+  font-size: .8125rem; font-weight: var(--edz-font-weight-bold); color: var(--edz-color-dark); text-decoration: none;
+}
+.edz-feature-fc__link .bi { color: var(--edz-color-primary-hover); transition: transform var(--edz-transition); }
+.edz-feature-fc:hover .edz-feature-fc__link .bi { transform: translateX(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .edz-feature-fc, .edz-feature-fc__media img, .edz-feature-fc__link .bi { transition: none; }
+  .edz-feature-fc:hover { transform: none; }
+}
+
+/* ==========================================================================
+   EDZHI FEATURES PAGE – WHO EDZHI IS FOR + PLANS & AVAILABILITY + TRUST CTA
+   (append to the shared style file)   prefix: edz-feature-
+   Only global dependency: .edzhome-btn / .edzhome-btn--primary (home page button styles).
+   ========================================================================== */
+
+/* ---------- Shared text ---------- */
+.edz-feature-label { margin: 0 0 var(--edz-spacing-4); font-size: var(--edz-font-size-xs); font-weight: var(--edz-font-weight-bold); letter-spacing: .14em; text-transform: uppercase; color: var(--edz-text-eyebrow); }
+.edz-feature-h2 { margin: 0 0 var(--edz-spacing-4); font-size: clamp(1.875rem, 1.3rem + 2.4vw, 3.25rem); font-weight: var(--edz-font-weight-extrabold); line-height: 1.1; letter-spacing: var(--edz-letter-spacing-tight); }
+.edz-feature-lead { max-width: 40rem; margin: 0 0 var(--edz-spacing-5); font-size: var(--edz-font-size-base); line-height: var(--edz-line-height-relaxed); color: var(--edz-text-muted); }
+.edz-feature-link {
+  display: inline-flex; align-items: center; gap: .5rem; padding-bottom: .15rem; font-size: var(--edz-font-size-sm); font-weight: var(--edz-font-weight-bold); color: var(--edz-color-dark); text-decoration: none;
+  background: linear-gradient(var(--edz-color-primary-hover), var(--edz-color-primary-hover)) left bottom / 100% 2px no-repeat;
+  transition: color var(--edz-transition);
+}
+.edz-feature-link .bi { transition: transform var(--edz-transition); }
+.edz-feature-link:hover { color: var(--edz-text-eyebrow); }
+.edz-feature-link:hover .bi { transform: translateX(4px); }
+.edz-feature-btn { padding: .85rem 1.6rem; font-size: var(--edz-font-size-base); }
+.edz-feature-btn:hover .bi { transform: translateX(4px); }
+
+/* ---------- 1. Who EDZHI is for ---------- */
+.edz-feature-who { padding-block: clamp(3rem, 2rem + 4vw, 5rem) clamp(2.5rem, 2rem + 3vw, 4rem); background: var(--edz-bg-body); }
+.edz-feature-who__head { margin-bottom: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem); }
+.edz-feature-who__head .edz-feature-h2 { max-width: 16ch; }
+
+.edz-feature-type {
+  display: flex; flex-direction: column; height: 100%; padding: clamp(1.1rem, .9rem + 1vw, 1.5rem); color: var(--edz-color-dark); text-decoration: none;
+  background: var(--edz-bg-white); border: 2px solid #ece5d2; border-radius: 1.25rem;
+  transition: border-color var(--edz-transition), transform var(--edz-transition), box-shadow var(--edz-transition);
+}
+.edz-feature-type:hover, .edz-feature-type:focus-visible { color: var(--edz-color-dark); border-color: var(--edz-color-primary); transform: translateY(-3px); box-shadow: 0 16px 30px -20px rgba(var(--edz-color-dark-rgb), .35); }
+.edz-feature-type:focus-visible { outline: 3px solid var(--edz-color-primary); outline-offset: 2px; }
+.edz-feature-type__icon { display: grid; place-items: center; align-self: flex-start; width: 2.5rem; height: 2.5rem; margin-bottom: 1.25rem; border-radius: .75rem; background: var(--edz-bg-soft); color: var(--edz-text-eyebrow); font-size: 1.2rem; }
+.edz-feature-type__title { margin: 0 0 .35rem; font-size: var(--edz-font-size-lg); font-weight: var(--edz-font-weight-extrabold); line-height: 1.25; letter-spacing: var(--edz-letter-spacing-tight); }
+.edz-feature-type__text { margin: 0; margin-top: auto; font-size: .8125rem; line-height: 1.5; color: var(--edz-text-muted); }
+.edz-feature-type__text .bi { margin-left: .3rem; color: var(--edz-text-eyebrow); transition: transform var(--edz-transition); }
+.edz-feature-type:hover .edz-feature-type__text .bi { transform: translateX(4px); }
+
+.edz-feature-who__all { margin: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem) 0 0; text-align: center; }
+
+/* ---------- 2. Plans & feature availability ---------- */
+.edz-feature-plan { padding-block: clamp(3rem, 2rem + 4vw, 5rem); background: var(--edz-bg-surface); }
+/* Image frame: white bordered card; fixed-ratio wrapper so any backend image fits */
+.edz-feature-fig {
+  margin: 0; overflow: hidden; background: var(--edz-bg-white); border: 2px solid #ece5d2; border-radius: 1.5rem;
+  box-shadow: 0 30px 60px -32px rgba(var(--edz-color-dark-rgb), .3);
+}
+.edz-feature-fig__media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--edz-bg-soft); }
+.edz-feature-fig__media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .6s ease; }
+.edz-feature-fig:hover .edz-feature-fig__media img { transform: scale(1.03); }
+.edz-feature-fig__caption { padding: .8rem 1.1rem; border-top: var(--edz-border-width-thin) solid var(--edz-border-color-soft); font-size: var(--edz-font-size-xs); line-height: 1.4; color: var(--edz-text-muted); }
+
+/* ---------- 3. Product clarity & trust CTA ---------- */
+.edz-feature-trust { padding-block: clamp(1.5rem, 1rem + 2vw, 3rem) clamp(3rem, 2rem + 4vw, 5rem); background: var(--edz-bg-body); }
+.edz-feature-trust__box {
+  padding: clamp(1.5rem, 1rem + 2.5vw, 2.75rem) clamp(1.25rem, .8rem + 2.5vw, 2.75rem); background: var(--edz-color-dark); color: var(--edz-text-on-dark); border-radius: 1.5rem;
+}
+.edz-feature-trust__content { display: flex; align-items: flex-start; gap: 1.25rem; }
+.edz-feature-trust__icon { display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; border-radius: .875rem; background: var(--edz-color-primary); color: var(--edz-color-dark); font-size: 1.4rem; }
+.edz-feature-trust__label { margin: 0 0 .5rem; font-size: var(--edz-font-size-xs); font-weight: var(--edz-font-weight-bold); letter-spacing: .14em; text-transform: uppercase; color: var(--edz-color-primary); }
+.edz-feature-trust__title { margin: 0 0 .6rem; font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem); font-weight: var(--edz-font-weight-extrabold); line-height: 1.15; letter-spacing: var(--edz-letter-spacing-tight); color: var(--edz-text-on-dark); }
+.edz-feature-trust__text { max-width: 44rem; margin: 0; font-size: var(--edz-font-size-sm); line-height: 1.65; color: var(--edz-text-on-dark-muted); }
+
+@media (max-width: 575.98px) {
+  .edz-feature-trust__content { flex-direction: column; gap: 1rem; }
+  .edz-feature-trust__box .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .edz-feature-type, .edz-feature-fig__media img, .edz-feature-link .bi, .edz-feature-type__text .bi { transition: none; }
+  .edz-feature-type:hover { transform: none; }
+}

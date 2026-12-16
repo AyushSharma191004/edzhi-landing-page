@@ -159,7 +159,7 @@
   transition: transform var(--edz-transition), box-shadow var(--edz-transition);
 }
 .edz-lead-featfig:hover { transform: translate(-2px, -2px); box-shadow: 11px 11px 0 var(--edz-color-primary); }
-.edz-lead-featfig__media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--edz-bg-soft); }
+.edz-lead-featfig__media { aspect-ratio: 16 / 7; overflow: hidden; background: var(--edz-bg-soft); }
 .edz-lead-featfig__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .edz-lead-featfig__caption { padding: .8rem 1.1rem; border-top: var(--edz-border-width-thin) solid var(--edz-border-color-soft); font-size: var(--edz-font-size-xs); line-height: 1.4; color: var(--edz-text-muted); }
 
@@ -196,7 +196,7 @@
 
 /* ---------- Wide diagram frame (modifier of .edz-lead-featfig) ---------- */
 .edz-lead-flow__diagram { margin-top: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem); }
-.edz-lead-featfig--wide .edz-lead-featfig__media { aspect-ratio: 2 / 1; }
+.edz-lead-featfig--wide .edz-lead-featfig__media { aspect-ratio: 2.5 / 1; }
 @media (max-width: 767.98px) { .edz-lead-featfig--wide .edz-lead-featfig__media { aspect-ratio: 16 / 10; } }
 .edz-lead-featfig__media--top img { object-position: top left; }       /* UI screenshots: keep menu + header in view (also defined in the manage CSS) */
 .edz-lead-flow__cta { margin-top: clamp(1.75rem, 1.3rem + 2vw, 2.75rem); }

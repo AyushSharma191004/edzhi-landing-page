@@ -292,6 +292,16 @@
     /* sections */
     '.edz-price-head', '.edz-price-cta', '.edz-price-sec .row > [class*="col"]',
 
+    /* ---------- LEAD GENERATION PAGE (edz-lead-) ---------- */
+    /* hero: stacked one after another */
+    '.edz-lead-hero .edz-lead-eyebrow', '.edz-lead-hero__title', '.edz-lead-hero__text', '.edz-lead-hero__actions',
+    '.edz-lead-points', '.edz-lead-visual',
+    /* section headers, card grids and two-column rows (cols reveal left to right) */
+    '.edz-lead-head', '.edz-lead-challenge .row > [class*="col"]', '.edz-lead-cta',
+    '.edz-lead-split .row > [class*="col"]', '.edz-lead-feat .row > [class*="col"]',
+    '.edz-lead-flow .row > [class*="col"]', '.edz-lead-flow__diagram', '.edz-lead-flow__cta',
+    '.edz-lead-manage__cta', '.edz-lead-end__box',
+
     /* ---------- SHARED (footer is on every page) ---------- */
     '.edzhome-footer .row > [class*="col"]', '.edzhome-footer__bar'
   ].join(',');
