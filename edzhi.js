@@ -347,34 +347,90 @@
    so Esc, keyboard, click-outside, aria-expanded and the open styling stay in sync.
    Touch / small screens: nothing here runs – click-to-toggle stays as is.
    ========================================================================== */
+// (function () {
+//   'use strict';
+
+//   var toggle = document.getElementById('edzhomeFeatMenuToggle');
+//   if (!toggle || !window.bootstrap) { return; }
+
+//   var item = toggle.closest('.dropdown');
+//   var mq = window.matchMedia('(min-width: 992px) and (hover: hover) and (pointer: fine)');
+//   var timer = 0;
+//   var dropdown = function () { return window.bootstrap.Dropdown.getOrCreateInstance(toggle); };
+
+//   function open() {
+//     if (!mq.matches) { return; }
+//     window.clearTimeout(timer);
+//     dropdown().show();
+//   }
+//   function close() {
+//     if (!mq.matches) { return; }
+//     window.clearTimeout(timer);
+//     timer = window.setTimeout(function () { dropdown().hide(); }, 140);   // grace period = no flicker
+//   }
+
+//   item.addEventListener('mouseenter', open);
+//   item.addEventListener('mouseleave', close);
+
+//   // A mouse click while it is hover-open must not toggle it shut.
+//   // Keyboard Enter/Space (click with detail 0) still toggles through Bootstrap.
+//   toggle.addEventListener('click', function (e) {
+//     if (mq.matches && e.detail > 0) { e.preventDefault(); e.stopPropagation(); open(); }
+//   }, true);
+// })();
+
+
+
 (function () {
   'use strict';
 
   var toggle = document.getElementById('edzhomeFeatMenuToggle');
-  if (!toggle || !window.bootstrap) { return; }
+
+  if (!toggle || !window.bootstrap) return;
 
   var item = toggle.closest('.dropdown');
-  var mq = window.matchMedia('(min-width: 992px) and (hover: hover) and (pointer: fine)');
+
+  if (!item) return;
+
+  var mq = window.matchMedia(
+    '(min-width: 992px) and (hover: hover) and (pointer: fine)'
+  );
+
   var timer = 0;
-  var dropdown = function () { return window.bootstrap.Dropdown.getOrCreateInstance(toggle); };
+
+  var dropdown = function () {
+    return window.bootstrap.Dropdown.getOrCreateInstance(toggle);
+  };
 
   function open() {
-    if (!mq.matches) { return; }
+    if (!mq.matches) return;
+
     window.clearTimeout(timer);
     dropdown().show();
   }
+
   function close() {
-    if (!mq.matches) { return; }
+    if (!mq.matches) return;
+
     window.clearTimeout(timer);
-    timer = window.setTimeout(function () { dropdown().hide(); }, 140);   // grace period = no flicker
+
+    timer = window.setTimeout(function () {
+      dropdown().hide();
+    }, 140);
   }
 
+  // Desktop hover functionality
   item.addEventListener('mouseenter', open);
   item.addEventListener('mouseleave', close);
 
-  // A mouse click while it is hover-open must not toggle it shut.
-  // Keyboard Enter/Space (click with detail 0) still toggles through Bootstrap.
+  // Desktop click: navigate to feature.html
   toggle.addEventListener('click', function (e) {
-    if (mq.matches && e.detail > 0) { e.preventDefault(); e.stopPropagation(); open(); }
+    if (mq.matches) {
+      e.preventDefault();
+      e.stopPropagation();
+
+      window.location.href = toggle.href;
+    }
   }, true);
+
 })();
