@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EDZHICRM – All-in-One CRM for Growing Businesses</title>
+
+    <!-- Poppins (weights 400–800) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap 5.3 + Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <!-- Shared project stylesheet (:root variables + base + edzhome- styles) -->
+    <link href="./edzhi.css" rel="stylesheet" />
+    <link href="./leadgeneration.css" rel="stylesheet" />
+
+    <style>
+      .nav-logo {
+        font-size: 1.7rem;
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        color: var(--edz-color-dark);
+      }
+      .nav-logo span {
+        color: var(--edz-text-eyebrow);
+      }
+      .nav-logo em {
+        color: var(--edz-color-primary);
+        font-style: normal;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar start -->
+    <header class="edzhome-header fixed-top" data-edzhome-header>
+      <nav
+        class="navbar navbar-expand-lg edzhome-navbar"
+        aria-label="Main navigation"
+      >
+        <div class="container">
+          <!-- Brand: logo sits in a fixed wrapper so any backend logo keeps the layout -->
+          <a
+            class="navbar-brand edzhome-navbar__brand"
+            href="/"
+            aria-label="EDZHICRM home"
+          >
+            <span class="edzhome-navbar__logo"
+              ><img src="./edzhi (2).svg" alt="EDZHICRM"
+            /></span>
+            <!-- <div class="nav-logo">EDZHI<span>C</span><em>R</em>M</div> -->
+          </a>
+
+          <!-- Mobile toggler (icon swaps via aria-expanded, no JS) -->
+          <button
+            class="navbar-toggler edzhome-navbar__toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#edzhomeNav"
+            aria-controls="edzhomeNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <i
+              class="bi bi-list edzhome-navbar__icon-open"
+              aria-hidden="true"
+            ></i>
+            <i
+              class="bi bi-x-lg edzhome-navbar__icon-close"
+              aria-hidden="true"
+            ></i>
+          </button>
+
+          <div
+            class="collapse navbar-collapse edzhome-navbar__collapse"
+            id="edzhomeNav"
+          >
+            <!-- Center navigation -->
+            <ul class="navbar-nav edzhome-navbar__menu">
+              <!-- ==========================================================================
+                  Replace the existing Features <li> in the navbar menu with this one.
+                  Everything else in the navbar stays the same.
+                  Bootstrap's dropdown handles: click to toggle, click outside, Esc, keyboard and ARIA.
+                  ========================================================================== -->
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="edzhomeFeatMenuToggle" role="button"
+                  data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" aria-controls="edzhomeFeatMenu">
+                  Features <span class="edzhome-navbar__chev" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
+                </a>
+
+                <!-- Mega menu start -->
+                <div class="dropdown-menu edzhome-mega" id="edzhomeFeatMenu" aria-labelledby="edzhomeFeatMenuToggle">
+                  <div class="row g-3 g-lg-4">
+
+                    <!-- Left: promo card -->
+                    <div class="col-lg-4 col-xl-3">
+                      <div class="edzhome-mega__promo">
+                        <p class="edzhome-mega__label">Explore Edzhi</p>
+                        <p class="edzhome-mega__heading">Everything your institute needs, connected.</p>
+                        <a class="edzhome-mega__all" href="#features">View all features <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                        <span class="edzhome-mega__promoimg"><img src="./img.png" alt="" loading="lazy"></span>
+                      </div>
+                    </div>
+
+                    <!-- Right: categories (add more items / columns freely). Items: 2 per row up to 767px, 1 per row on very narrow phones and on desktop -->
+                    <div class="col-lg-8 col-xl-9">
+                      <div class="row g-3 g-lg-4">
+                          <div class="col-md-4">
+                            <h3 class="edzhome-mega__title">Leads &amp; Admissions</h3>
+                            <ul class="edzhome-mega__list row row-cols-2 row-cols-md-1 g-2 g-md-1 list-unstyled">
+                                <li><a class="dropdown-item edzhome-mega__item" href="#">
+                                  <span class="edzhome-mega__thumb"><img src="./img.png" alt="" loading="lazy"></span>
+                                  <span class="edzhome-mega__text"><strong>Lead Generation</strong><small>Organise prospective student enquiries</small></span>
+                                </a></li>
+                                <li><a class="dropdown-item edzhome-mega__item" href="#">
+                                  <span class="edzhome-mega__thumb"><img src="./img.png" alt="" loading="lazy"></span>
+                                  <span class="edzhome-mega__text"><strong>Lead Distribution</strong><small>Coordinate enquiry ownership</small></span>
+                                </a></li>
+                                <li><a class="dropdown-item edzhome-mega__item" href="#">
+                                  <span class="edzhome-mega__thumb"><img src="./img.png" alt="" loading="lazy"></span>
+                                  <span class="edzhome-mega__text"><strong>Admission &amp; Deal Pipeline</strong><small>Follow admission progress</small></span>
+                                </a></li>
+                                <li><a class="dropdown-item edzhome-mega__item" href="#">
+                                  <span class="edzhome-mega__thumb"><img src="./img.png" alt="" loading="lazy"></span>
+                                  <span class="edzhome-mega__text"><strong>Counselor Management</strong><small>Connect counselling workflows</small></span>
+                                </a></li>
+                            </ul>
+                          </div>
+                          <div class="col-md-4">
+                            <h3 class="edzhome-mega__title">Institute Operations</h3>
+                            <ul class="edzhome-mega__list row row-cols-2 row-cols-md-1 g-2 g-md-1 list-unstyled">
+                                <li><a class="dropdown-item edzhome-mega__item" href="#">
+                                  <span class="edzhome-mega__thumb"><img src="./img.png" alt="" loading="lazy"></span>
+                                  <span class="edzhome-mega__text"><strong>360° Profiles &amp; Access</strong><small>Organise student information</small></span>
+                                </a></li>
+                                <li><a class="dropdown-item edzhome-mega__item" href="#">
+                                  <span class="edzhome-mega__thumb"><img src="./img.png" alt="" loading="lazy"></span>
+                                  <span class="edzhome-mega__text"><strong>Community &amp; Announcements</strong><small>Keep your community informed</small></span>
+                                </a></li>
+                                <li><a class="dropdown-item edzhome-mega__item" href="#">
+                                  <span class="edzhome-mega__thumb"><img src="./img.png" alt="" loading="lazy"></span>
+                                  <span class="edzhome-mega__text"><strong>Fee Management</strong><small>Organise fee records</small></span>
+                                </a></li>
+                                <li><a class="dropdown-item edzhome-mega__item" href="#">
+                                  <span class="edzhome-mega__thumb"><img src="./img.png" alt="" loading="lazy"></span>
+                                  <span class="edzhome-mega__text"><strong>Payments</strong><small>Connect payment activity</small></span>
+                                </a></li>
+                            </ul>
+                          </div>
+                          <div class="col-md-4">
+                            <h3 class="edzhome-mega__title">Learning &amp; Delivery</h3>
+                            <ul class="edzhome-mega__list row row-cols-2 row-cols-md-1 g-2 g-md-1 list-unstyled">
+                                <li><a class="dropdown-item edzhome-mega__item" href="#">
+                                  <span class="edzhome-mega__thumb"><img src="./img.png" alt="" loading="lazy"></span>
+                                  <span class="edzhome-mega__text"><strong>Batch Management</strong><small>Coordinate batches and learners</small></span>
+                                </a></li>
+                                <li><a class="dropdown-item edzhome-mega__item" href="#">
+                                  <span class="edzhome-mega__thumb"><img src="./img.png" alt="" loading="lazy"></span>
+                                  <span class="edzhome-mega__text"><strong>Course Management</strong><small>Organise courses and delivery</small></span>
+                                </a></li>
+                                <li><a class="dropdown-item edzhome-mega__item" href="#">
+                                  <span class="edzhome-mega__thumb"><img src="./img.png" alt="" loading="lazy"></span>
+                                  <span class="edzhome-mega__text"><strong>Assignments</strong><small>Connect learning activities</small></span>
+                                </a></li>
+                                <li><a class="dropdown-item edzhome-mega__item" href="#">
+                                  <span class="edzhome-mega__thumb"><img src="./img.png" alt="" loading="lazy"></span>
+                                  <span class="edzhome-mega__text"><strong>Certification</strong><small>Include course completion</small></span>
+                                </a></li>
+                            </ul>
+                          </div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+                <!-- Mega menu end -->
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#industries">Industries</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="./pricing.html">Pricing</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#compare">Compare</a>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+            </ul>
+            <!-- Right actions -->
+            <div class="edzhome-navbar__actions">
+              <a class="edzhome-navbar__login" href="#login">Log In</a>
+              <a class="btn edzhome-btn edzhome-btn--dark" href="#trial">
+                <i class="bi bi-rocket-takeoff-fill" aria-hidden="true"></i>
+                Free Trial
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <!-- Navbar end -->
+
+    <main>
+    <!-- ====== LEAD GENERATION PAGE · Hero start ====== -->
+    <section class="edz-lead-hero" aria-labelledby="edzLeadHeroTitle">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+
+        <!-- Left: content -->
+        <div class="col-lg-6">
+            <p class="edz-lead-eyebrow edz-lead-eyebrow--dot">EDZHI FEATURE · COMMUNITY</p>
+            <h1 class="edz-lead-hero__title" id="edzLeadHeroTitle">Community Management Software <span class="edzhome-hero__line edzhome-hero__accent"> for Institutes </span> </h1>
+            <p class="edz-lead-hero__text">Give students one place to discuss, learn and connect, with your announcements, online classes and mail on the same platform.</p>
+
+            <div class="edz-lead-hero__actions">
+            <button type="button" class="btn edzhome-btn edzhome-btn--primary edz-lead-btn" data-bs-toggle="modal" data-bs-target="#edzhomeBookModal">Book a live demo <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="btn edzhome-btn edzhome-btn--outline edz-lead-btn" href="#features">Explore all features <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+
+            <ul class="edz-lead-points list-unstyled">
+            <li><i class="bi bi-check2" aria-hidden="true"></i>Announcements in every plan</li>
+            <li><i class="bi bi-check2" aria-hidden="true"></i>10-day free trial on every plan</li>
+            </ul>
+        </div>
+
+        <!-- Right: dashboard preview -->
+        <div class="col-lg-6">
+            <div class="edz-lead-visual">
+            <figure class="edz-lead-shot">
+                <!-- Image wrapper: fixed 16:10 box, so any backend image size fits without distorting or breaking the layout -->
+                <div class="edz-lead-shot__media">
+                <img src="./img.png" alt="EDZHI lead and enquiry management dashboard" loading="eager">
+                </div>
+                <figcaption class="edz-lead-shot__caption"><i class="bi bi-grid-1x2" aria-hidden="true"></i>Enquiry management</figcaption>
+            </figure>
+
+            <!-- Floating card overlapping the bottom-left of the dashboard -->
+            <div class="edz-lead-float">
+                <span class="edz-lead-float__icon"><i class="bi bi-bullseye" aria-hidden="true"></i></span>
+                <span><strong>Announcement sent</strong><small>Batch A has been informed.</small></span>
+            </div>
+            </div>
+        </div>
+
+        </div>
+    </div>
+    </section>
+    <!-- ====== LEAD GENERATION PAGE · Hero end ====== -->
+
+    <!-- ====== LEAD GENERATION PAGE · Everyday challenge start ====== -->
+    <section class="edz-lead-challenge" aria-labelledby="edzLeadChallengeTitle">
+    <div class="container">
+        <header class="edz-lead-head">
+        <p class="edz-lead-eyebrow">WHERE STUDENT CONVERSATIONS GO</p>
+        <h2 class="edz-lead-head__title" id="edzLeadChallengeTitle">Is student engagement at your institute stuck in WhatsApp groups?</h2>
+        <p class="edz-lead-head__text">Doubts, notices and timetables are all in different places. Students miss updates, and your team keeps sending the same message again.</p>
+        </header>
+
+        <!-- 1 col phones · 2 tablets/laptops · 4 from 1200px. h-100 = equal heights -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3">
+        <div class="col"><article class="edz-lead-card">
+            <span class="edz-lead-card__icon" aria-hidden="true"><i class="bi bi-chat"></i></span>
+            <h3 class="edz-lead-card__title">Messages that get hidden </h3>
+            <p class="edz-lead-card__text">A fee reminder or a timetable change scrolls past between forwards and good-morning posts.</p>
+        </article></div>
+        <div class="col"><article class="edz-lead-card">
+            <span class="edz-lead-card__icon" aria-hidden="true"><i class="bi bi-clock"></i></span>
+            <h3 class="edz-lead-card__title">Doubts with no home</h3>
+            <p class="edz-lead-card__text">Students ask in private, so other learners never see the answers.</p>
+        </article></div>
+        <div class="col"><article class="edz-lead-card">
+            <span class="edz-lead-card__icon" aria-hidden="true"><i class="bi bi-people"></i></span>
+            <h3 class="edz-lead-card__title">The same notice, again and again</h3>
+            <p class="edz-lead-card__text">Your team posts one announcement in every group by hand, batch after batch.</p>
+        </article></div>
+        <div class="col"><article class="edz-lead-card">
+            <span class="edz-lead-card__icon" aria-hidden="true"><i class="bi bi-graph-up-arrow"></i></span>
+            <h3 class="edz-lead-card__title">Students you cannot reach</h3>
+            <p class="edz-lead-card__text">Anyone outside the right group simply never hears the news.</p>
+        </article></div>
+        </div>
+
+        <!-- CTA strip -->
+        <div class="edz-lead-cta">
+        <p class="edz-lead-cta__text">Give every student one place to learn, ask and hear from you.</p>
+        <!-- point to the next section of this page -->
+        <a class="btn edzhome-btn edzhome-btn--primary edz-lead-btn" href="#how-edzhi-helps"> See how edzhi helps <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+    </div>
+    </section>
+    <!-- ====== LEAD GENERATION PAGE · Everyday challenge end ====== -->
+
+    <!-- ====== LEAD GENERATION PAGE · The EDZHI approach start ====== -->
+    <section class="edz-lead-split edz-lead-split--body" aria-labelledby="edzLeadApproachTitle">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+
+          <!-- Left: content (comes first on phones) -->
+          <div class="col-lg-6">
+            <p class="edz-lead-eyebrow">HOW EDZHI HELPS</p>
+            <h2 class="edz-lead-head__title" id="edzLeadApproachTitle">Student engagement software that keeps learners in touch with each other and with you</h2>
+            <p class="edz-lead-head__text">Community in edzhi is a hub where students and peers discuss, learn and connect. It works as student community management software alongside announcements, eClass for online classes and mail, so your institute and your students talk on one platform.</p>
+
+            <ul class="edz-lead-checks list-unstyled">
+              <li><i class="bi bi-check2" aria-hidden="true"></i>A community hub for students and peers</li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i>Announcements to any course, batch, role or student</li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i>Online classes and mail on the same platform</li>
+            </ul>
+
+            <!-- point to the workflow / features page -->
+            <a class="btn edzhome-btn edzhome-btn--primary edz-lead-btn" href="#features">See the workflow<i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </div>
+
+          <!-- Right: image (fixed-ratio wrapper: any backend image size fits, never stretched) -->
+          <div class="col-lg-6">
+            <figure class="edz-lead-fig">
+              <div class="edz-lead-fig__media"><img src="./img.png" alt="A connected institute workflow, from enquiry to certification" loading="lazy"></div>
+              <figcaption class="edz-lead-fig__caption">The community hub, announcements and mail in edzhi</figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- ====== LEAD GENERATION PAGE · The EDZHI approach end ====== -->
+
+
+    <!-- ====== LEAD GENERATION PAGE · What can your team manage start ====== -->
+    <section class="edz-lead-manage" aria-labelledby="edzLeadManageTitle">
+      <div class="container">
+        <header class="edz-lead-head">
+          <p class="edz-lead-eyebrow">WHAT IT DOES</p>
+          <h2 class="edz-lead-head__title" id="edzLeadManageTitle">What can your students and staff do in the community?</h2>
+          <p class="edz-lead-head__text">Here is what the institute communication software in edzhi covers, day to day.</p>
+        </header>
+
+        <!-- 4 features: text/image alternate on desktop (even rows reversed), always text-then-image on phones -->
+        <article class="edz-lead-feat">
+          <div class="row g-4 g-lg-5 align-items-center">
+            <div class="col-lg-5">
+              <span class="edz-lead-feat__num">01</span>
+              <h3 class="edz-lead-feat__title"> Let students talk to each other.</h3>
+              <p class="edz-lead-feat__text">The community hub gives students and peers a place to discuss, learn and connect, inside the same platform as their courses and batches.</p>
+              <a class="edz-lead-feat__link" href="#"> Explore Course <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+
+            </div>
+            <div class="col-lg-7">
+              <figure class="edz-lead-featfig">
+                <div class="edz-lead-featfig__media"><img src="./img.png" alt="Lead information shown in the EDZHI product" loading="lazy"></div>
+                <figcaption class="edz-lead-featfig__caption">The community hub in edzhi</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+        <article class="edz-lead-feat">
+          <div class="row g-4 g-lg-5 align-items-center flex-lg-row-reverse">
+            <div class="col-lg-5">
+              <span class="edz-lead-feat__num">02</span>
+              <h3 class="edz-lead-feat__title">Find any lead and see where it stands.</h3>
+              <p class="edz-lead-feat__text">Search by name, phone or email and filter by status, source or date. Cards show total leads, demo leads, closed won and your conversion rate.</p>
+              <a class="edz-lead-feat__link" href="#">Explore Access Control<i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+
+            </div>
+            <div class="col-lg-7">
+              <figure class="edz-lead-featfig">
+                <div class="edz-lead-featfig__media"><img src="./img.png" alt="A connected view of institute information in EDZHI" loading="lazy"></div>
+                <figcaption class="edz-lead-featfig__caption">Search, filters and conversion cards</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+        <article class="edz-lead-feat">
+          <div class="row g-4 g-lg-5 align-items-center">
+            <div class="col-lg-5">
+              <span class="edz-lead-feat__num">03</span>
+              <h3 class="edz-lead-feat__title">Never lose a follow-up</h3>
+              <p class="edz-lead-feat__text">Assign each lead to a counsellor, then log every follow-up with a note and the next follow-up date. The history keeps every earlier call.</p>
+            <a class="edz-lead-feat__link" href="#">Explore Lead Distribution <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="col-lg-7">
+              <figure class="edz-lead-featfig">
+                <div class="edz-lead-featfig__media"><img src="./img.png" alt="The wider lead workflow in EDZHI" loading="lazy"></div>
+                <figcaption class="edz-lead-featfig__caption">Every lead has an owner and a next step</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+        <article class="edz-lead-feat">
+          <div class="row g-4 g-lg-5 align-items-center flex-lg-row-reverse">
+            <div class="col-lg-5">
+              <span class="edz-lead-feat__num">04</span>
+              <h3 class="edz-lead-feat__title">Keep reminders and mail together.</h3>
+              <p class="edz-lead-feat__text">A fee reminder goes out when an instalment is due, and mail keeps your communication in one place.</p>
+            <a class="edz-lead-feat__link" href="#"> Explore Fee<i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="col-lg-7">
+              <figure class="edz-lead-featfig">
+                <div class="edz-lead-featfig__media"><img src="./img.png" alt="The wider journey beyond the first enquiry" loading="lazy"></div>
+                <figcaption class="edz-lead-featfig__caption">Image caption: Reminders and mail in one place</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <div class="text-center edz-lead-manage__cta">
+          <!-- opens the Book a Demo modal (paste #edzhomeBookModal on this page) -->
+          <button type="button" class="btn edzhome-btn edzhome-btn--primary edz-lead-btn" data-bs-toggle="modal" data-bs-target="#edzhomeBookModal">Book a live demo <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </section>
+    <!-- ====== LEAD GENERATION PAGE · What can your team manage end ====== -->
+
+    <!-- ====== LEAD GENERATION PAGE · Workflow overview start ====== -->
+    <section class="edz-lead-flow edz-lead-flow--surface" id="how-edzhi-helps" aria-labelledby="edzLeadFlowTitle">
+      <div class="container">
+        <header class="edz-lead-head">
+          <p class="edz-lead-eyebrow">THE WORKFLOW IN FOUR STEPS</p>
+          <h2 class="edz-lead-head__title" id="edzLeadFlowTitle">Student group management software that reaches the right batch, course or role</h2>
+          <p class="edz-lead-head__text">Using edzhi as student group management software takes four steps.</p>
+        </header>
+
+        <!-- 1 col phones · 2 tablets · 4 from 1200px; h-100 = equal heights -->
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3">
+          <div class="col"><article class="edz-lead-step">
+            <div class="edz-lead-step__top"><span class="edz-lead-step__icon" aria-hidden="true"><i class="bi bi-bullseye"></i></span><span class="edz-lead-step__num">01</span></div>
+            <h3 class="edz-lead-step__title">Choose the group</h3>
+            <p class="edz-lead-step__text">Pick everyone, a course, a batch, a role or one student.</p>
+          </article></div>
+          <div class="col"><article class="edz-lead-step">
+            <div class="edz-lead-step__top"><span class="edz-lead-step__icon" aria-hidden="true"><i class="bi bi-clipboard-check"></i></span><span class="edz-lead-step__num">02</span></div>
+            <h3 class="edz-lead-step__title">Write the message </h3>
+            <p class="edz-lead-step__text"> Start from a template or type your own.</p>
+          </article></div>
+          <div class="col"><article class="edz-lead-step">
+            <div class="edz-lead-step__top"><span class="edz-lead-step__icon" aria-hidden="true"><i class="bi bi-people"></i></span><span class="edz-lead-step__num">03</span></div>
+            <h3 class="edz-lead-step__title">Send or schedule it</h3>
+            <p class="edz-lead-step__text">Send it now, or set it to go out later.</p>
+          </article></div>
+          <div class="col"><article class="edz-lead-step">
+            <div class="edz-lead-step__top"><span class="edz-lead-step__icon" aria-hidden="true"><i class="bi bi-card-checklist"></i></span><span class="edz-lead-step__num">04</span></div>
+            <h3 class="edz-lead-step__title">Check the result </h3>
+            <p class="edz-lead-step__text">Filter past announcements and review their status.</p>
+          </article></div>
+        </div>
+
+        <!-- Workflow diagram (same framed image style as the previous section) -->
+        <figure class="edz-lead-featfig edz-lead-featfig--wide edz-lead-flow__diagram">
+          <div class="edz-lead-featfig__media"><img src="./img.png" alt="EDZHI institute workflow from enquiry to certification" loading="lazy"></div>
+          <figcaption class="edz-lead-featfig__caption">EDZHI's wider institute journey: enquiries, counselling, enrolment, learning and certification</figcaption>
+        </figure>
+
+        <div class="text-center edz-lead-flow__cta">
+          <!-- opens the Book a Demo modal (paste #edzhomeBookModal on this page) -->
+          <button type="button" class="btn edzhome-btn edzhome-btn--primary edz-lead-btn" data-bs-toggle="modal" data-bs-target="#edzhomeBookModal">See this workflow in a demo <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </section>
+    <!-- ====== LEAD GENERATION PAGE · Workflow overview end ====== -->
+
+    <!-- ====== LEAD GENERATION PAGE · Team dashboard start ====== -->
+    <section class="edz-lead-flow edz-lead-flow--body" aria-labelledby="edzLeadTeamTitle">
+      <div class="container">
+        <header class="edz-lead-head">
+          <p class="edz-lead-eyebrow">MADE FOR THE WHOLE TEAM</p>
+          <h2 class="edz-lead-head__title" id="edzLeadTeamTitle">What each role gets in the community</h2>
+          <p class="edz-lead-head__text">Student engagement software only works when every role has a part to play.</p>
+        </header>
+
+        <div class="row g-4 g-lg-5 align-items-center">
+          <!-- Left: dashboard screenshot -->
+          <div class="col-lg-7">
+            <figure class="edz-lead-featfig">
+              <div class="edz-lead-featfig__media edz-lead-featfig__media--top"><img src="./img.png" alt="EDZHI institute overview dashboard" loading="lazy"></div>
+              <figcaption class="edz-lead-featfig__caption">Product dashboard visual</figcaption>
+            </figure>
+          </div>
+
+          <!-- Right: role items -->
+          <div class="col-lg-5">
+            <ul class="edz-lead-roles list-unstyled">
+              <li>
+                <span class="edz-lead-roles__icon" aria-hidden="true"><i class="bi bi-journal-text"></i></span>
+                <span><strong>For students</strong><small>Talk with peers and get announcements and fee reminders on the Android or iOS app.</small></span>
+              </li>
+              <li>
+                <span class="edz-lead-roles__icon" aria-hidden="true"><i class="bi bi-people"></i></span>
+                <span><strong>For trainers</strong><small>Take online classes through Eclass and receive announcements meant for the trainer role.</small></span>
+              </li>
+              <li>
+                <span class="edz-lead-roles__icon" aria-hidden="true"><i class="bi bi-chat-left-text"></i></span>
+                <span><strong>For admins</strong><small>Decide who can view, create or export announcement records, and review their status.</small></span>
+              </li>
+              <li>
+                <span class="edz-lead-roles__icon" aria-hidden="true"><i class="bi bi-clipboard-data"></i></span>
+                <span><strong>For institute owners</strong><small>Check past announcements and their status without asking the team.</small></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="text-center edz-lead-flow__cta">
+          <button type="button" class="btn edzhome-btn edzhome-btn--primary edz-lead-btn" data-bs-toggle="modal" data-bs-target="#edzhomeBookModal"> Book a live demo <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </section>
+    <!-- ====== LEAD GENERATION PAGE · Team dashboard end ====== -->
+
+    
+    <!-- ====== LEAD GENERATION PAGE · See the product in action start ====== -->
+    <section class="edz-lead-split edz-lead-split--surface" aria-labelledby="edzLeadProductTitle">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+
+          <div class="col-lg-6">
+            <p class="edz-lead-eyebrow">SEE IT LIVE</p>
+            <h2 class="edz-lead-head__title" id="edzLeadProductTitle">See the student community management software in a live demo</h2>
+            <p class="edz-lead-head__text">A demo walks you through the community hub, announcements, Eclass and mail the way your students would use them. Bring the messages you send every week, and we will show where each one fits in edzhi.</p>
+
+            <ul class="edz-lead-checks list-unstyled">
+              <li><i class="bi bi-check2" aria-hidden="true"></i>The community hub and announcements on real screens</li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i>Your weekly messages, mapped to edzhi</li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i>Which plan includes what</li>
+            </ul>
+
+            <!-- opens the Book a Demo modal (paste #edzhomeBookModal on this page) -->
+            <button type="button" class="btn edzhome-btn edzhome-btn--primary edz-lead-btn" data-bs-toggle="modal" data-bs-target="#edzhomeBookModal">Book a live demo<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+          </div>
+
+          <div class="col-lg-6">
+            <figure class="edz-lead-fig">
+              <div class="edz-lead-fig__media edz-lead-fig__media--top"><img src="./img.png" alt="EDZHI lead management dashboard showing leads and enquiries" loading="lazy"></div>
+              <figcaption class="edz-lead-fig__caption">Community and announcements in edzhi</figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- ====== LEAD GENERATION PAGE · See the product in action end ====== -->
+
+    <!-- ====== LEAD GENERATION PAGE · Who can use it start ====== -->
+    <section class="edz-lead-flow edz-lead-flow--surface" aria-labelledby="edzLeadWhoTitle">
+      <div class="container">
+        <header class="edz-lead-head">
+          <p class="edz-lead-eyebrow">WHO IT IS FOR</p>
+          <h2 class="edz-lead-head__title" id="edzLeadWhoTitle">Community management software for coaching institutes, training centres and academies</h2>
+          <p class="edz-lead-head__text">Community management software for institutes suits any place where students learn in batches and need to hear from you often.</p>
+        </header>
+
+        <!-- 1 col phones · 2 tablets · 4 from 1200px; h-100 + pinned links = equal heights -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3">
+          <div class="col"><article class="edz-lead-who">
+            <div class="edz-lead-who__media"><img src="./img.png" alt="Coaching institutes" loading="lazy"></div>
+            <div class="edz-lead-who__body">
+              <h3 class="edz-lead-who__title">Coaching institutes</h3>
+              <p class="edz-lead-who__text">Keep every batch informed without forwarding the same notice again. </p>
+              <a class="edz-lead-feat__link edz-lead-who__link" href="#">Explore solution <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article></div>
+          <div class="col"><article class="edz-lead-who">
+            <div class="edz-lead-who__media"><img src="./img.png" alt="Coaching centres" loading="lazy"></div>
+            <div class="edz-lead-who__body">
+              <h3 class="edz-lead-who__title">Coaching centres</h3>
+              <p class="edz-lead-who__text">Send fee reminders and timetable changes to the right students.</p>
+              <a class="edz-lead-feat__link edz-lead-who__link" href="#">Explore solution <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article></div>
+          <div class="col"><article class="edz-lead-who">
+            <div class="edz-lead-who__media"><img src="./img.png" alt="Training institutes" loading="lazy"></div>
+            <div class="edz-lead-who__body">
+              <h3 class="edz-lead-who__title">Training institutes</h3>
+              <p class="edz-lead-who__text"> Run online sessions and share updates with each course.</p>
+              <a class="edz-lead-feat__link edz-lead-who__link" href="#">Explore solution <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article></div>
+          <div class="col"><article class="edz-lead-who">
+            <div class="edz-lead-who__media"><img src="./img.png" alt="Academies" loading="lazy"></div>
+            <div class="edz-lead-who__body">
+              <h3 class="edz-lead-who__title">Academies</h3>
+              <p class="edz-lead-who__text">Give learners across batches one place to connect. </p>
+              <a class="edz-lead-feat__link edz-lead-who__link" href="#">Explore solution <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article></div>
+        </div>
+
+        <div class="text-center edz-lead-flow__cta">
+          <a class="btn edzhome-btn edzhome-btn--primary edz-lead-btn" href="#"> Book a live demo<i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+    <!-- ====== LEAD GENERATION PAGE · Who can use it end ====== -->
+
+    <!-- ====== LEAD GENERATION PAGE · Connected features start ====== -->
+    <section class="edz-lead-flow edz-lead-flow--body" aria-labelledby="edzLeadMoreTitle">
+      <div class="container">
+        <header class="edz-lead-head">
+          <p class="edz-lead-eyebrow">CONNECTED FEATURES</p>
+          <h2 class="edz-lead-head__title" id="edzLeadMoreTitle">EInstitute communication software connected to batches, fees and classes</h2>
+          <p class="edz-lead-head__text">A message matters most when it is tied to a real record. These parts of edzhi supply them.</p>
+        </header>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3">
+          <div class="col"><a class="edz-lead-more__card" href="#">
+            <span class="edz-lead-more__icon" aria-hidden="true"><i class="bi bi-people"></i></span>
+            <h3 class="edz-lead-more__title">Batches</h3>
+            <p class="edz-lead-more__text">Message a batch as soon as its schedule changes.</p>
+            <i class="bi bi-arrow-right edz-lead-more__arrow" aria-hidden="true"></i>
+          </a></div>
+          <div class="col"><a class="edz-lead-more__card" href="#">
+            <span class="edz-lead-more__icon" aria-hidden="true"><i class="bi bi-diagram-2"></i></span>
+            <h3 class="edz-lead-more__title">Fee </h3>
+            <p class="edz-lead-more__text">Instalment reminders go out through the same channels.</p>
+            <i class="bi bi-arrow-right edz-lead-more__arrow" aria-hidden="true"></i>
+          </a></div>
+          <div class="col"><a class="edz-lead-more__card" href="#">
+            <span class="edz-lead-more__icon" aria-hidden="true"><i class="bi bi-shield-check"></i></span>
+            <h3 class="edz-lead-more__title">Assignments </h3>
+            <p class="edz-lead-more__text">Homework, marks and feedback live on the same platform.</p>
+            <i class="bi bi-arrow-right edz-lead-more__arrow" aria-hidden="true"></i>
+          </a></div>
+          <div class="col"><a class="edz-lead-more__card" href="#">
+            <span class="edz-lead-more__icon" aria-hidden="true"><i class="bi bi-chat"></i></span>
+            <h3 class="edz-lead-more__title">Student app</h3>
+            <p class="edz-lead-more__text">Timetable, material, fees and certificates reach students in one app.</p>
+            <i class="bi bi-arrow-right edz-lead-more__arrow" aria-hidden="true"></i>
+          </a></div>
+        </div>
+
+        <div class="text-center edz-lead-flow__cta">
+          <a class="btn edzhome-btn edzhome-btn--primary edz-lead-btn" href="#features">Explore all features <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+    <!-- ====== LEAD GENERATION PAGE · Connected features end ====== -->
+
+    <!-- ====== LEAD GENERATION PAGE · Plans & feature availability start ====== -->
+    <section class="edz-lead-flow edz-lead-flow--surface" aria-labelledby="edzLeadPlanTitle">
+      <div class="container">
+        <div class="row g-4 g-lg-5 align-items-center">
+
+          <div class="col-lg-5">
+            <p class="edz-lead-eyebrow">Plans</p>
+            <h2 class="edz-lead-head__title" id="edzLeadPlanTitle">Which plan includes announcements and the community?</h2>
+            <p class="edz-lead-head__text">Announcements come with every edzhi plan, from Starter at ₹999 a month to Max. SMS, email and WhatsApp messaging start on Growth, on credits you top up. For the community hub, Eclass and mail, ask us which plan includes them and we will confirm before you decide. Prices are billed annually, plus taxes.</p>
+            <a class="edz-lead-feat__link edz-lead-plan__link" href="./pricing.html">See pricing <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <div class="edz-lead-plan__cta">
+              <!-- opens the Book a Demo modal (paste #edzhomeBookModal on this page) -->
+              <button type="button" class="btn edzhome-btn edzhome-btn--primary edz-lead-btn" data-bs-toggle="modal" data-bs-target="#edzhomeBookModal">Ask about your plan<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <figure class="edz-lead-fig">
+              <div class="edz-lead-fig__media edz-lead-fig__media--top"><img src="./img.png" alt="EDZHI product dashboard" loading="lazy"></div>
+              <figcaption class="edz-lead-fig__caption">Compare plans with the edzhi team</figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- ====== LEAD GENERATION PAGE · Plans & feature availability end ====== -->
+
+    <!-- ====== LEAD GENERATION PAGE · Product clarity & support start ====== -->
+    <section class="edz-lead-flow edz-lead-flow--body" aria-labelledby="edzLeadClarityTitle">
+      <div class="container">
+        <div class="row g-4 g-lg-5 align-items-center">
+
+          <!-- Text (first on phones) -->
+          <div class="col-lg-6 order-lg-2">
+            <p class="edz-lead-eyebrow">BEFORE YOU DECIDE</p>
+            <h2 class="edz-lead-head__title" id="edzLeadClarityTitle">Try it with one batch first</h2>
+            <p class="edz-lead-head__text">Add a batch, send an announcement and see how your students receive it. Every plan starts with a 10-day free trial, and our team can answer questions about messaging and plans.</p>
+            <ul class="edz-lead-checks list-unstyled">
+              <li><i class="bi bi-check2" aria-hidden="true"></i>10-day free trial on every plan</li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i>Email and chat support on every plan</li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i>Priority support from the Growth plan</li>
+            </ul>
+            <!-- opens the Book a Demo modal (paste #edzhomeBookModal on this page) -->
+            <button type="button" class="btn edzhome-btn edzhome-btn--primary edz-lead-btn" data-bs-toggle="modal" data-bs-target="#edzhomeBookModal">Talk to the EDZHI team <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+          </div>
+
+          <!-- Image + overlapping info card -->
+          <div class="col-lg-6 order-lg-1">
+            <figure class="edz-lead-fig">
+              <div class="edz-lead-fig__media"><img src="./img.png" alt="A product-led view of connected institute operations" loading="lazy"></div>
+              <figcaption class="edz-lead-fig__caption"> Detailed Product Insights</figcaption>
+            </figure>
+            <div class="edz-lead-clarity__float">
+              <i class="bi bi-shield-check" aria-hidden="true"></i><strong> 10-day free trial. On every plan.</strong>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- ====== LEAD GENERATION PAGE · Product clarity & support end ====== -->
+
+    <!-- ====== LEAD GENERATION PAGE · FAQs start ====== -->
+    <section class="edz-lead-flow edz-lead-flow--surface" aria-labelledby="edzLeadFaqTitle">
+      <div class="container">
+        <div class="row g-4 g-lg-5">
+
+          <div class="col-lg-5">
+            <p class="edz-lead-eyebrow">Common questions</p>
+            <h2 class="edz-lead-head__title" id="edzLeadFaqTitle">Questions institutes ask about the student community</h2>
+            <p class="edz-lead-head__text">Short answers to what institute teams ask before they choose.</p>
+            <button type="button" class="btn edzhome-btn edzhome-btn--primary edz-lead-btn" data-bs-toggle="modal" data-bs-target="#edzhomeBookModal">Ask us a question <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+          </div>
+
+          <!-- Bootstrap accordion (one open at a time, first open by default) -->
+          <div class="col-lg-7">
+            <div class="accordion accordion-flush edz-lead-faq" id="edzLeadFaqList">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#edzLeadFaq1" aria-expanded="true" aria-controls="edzLeadFaq1">
+                    <span>What is community management software for institutes?</span><i class="bi bi-chevron-right edz-lead-faq__chev" aria-hidden="true"></i>
+                  </button>
+                </h3>
+                <div id="edzLeadFaq1" class="accordion-collapse collapse show" data-bs-parent="#edzLeadFaqList">
+                  <div class="accordion-body">Community management software for institutes gives students, trainers and staff a shared place to talk, learn and hear from the institute. In edzhi, the community is a hub where students and peers discuss, learn and connect, alongside announcements, Eclass for online classes and mail, all on one platform.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#edzLeadFaq2" aria-expanded="false" aria-controls="edzLeadFaq2">
+                    <span>What is student community management software in edzhi?</span><i class="bi bi-chevron-right edz-lead-faq__chev" aria-hidden="true"></i>
+                  </button>
+                </h3>
+                <div id="edzLeadFaq2" class="accordion-collapse collapse" data-bs-parent="#edzLeadFaqList">
+                  <div class="accordion-body">It is the part of edzhi where students and peers discuss, learn and connect with each other. Your announcements, online classes and mail sit on the same platform, so students do not need separate chat groups to follow what is happening at your institute.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#edzLeadFaq3" aria-expanded="false" aria-controls="edzLeadFaq3">
+                    <span>How does edzhi work as student engagement software?</span><i class="bi bi-chevron-right edz-lead-faq__chev" aria-hidden="true"></i>
+                  </button>
+                </h3>
+                <div id="edzLeadFaq3" class="accordion-collapse collapse" data-bs-parent="#edzLeadFaqList">
+                  <div class="accordion-body">edzhi keeps students engaged by giving them one platform to talk with peers, receive announcements and fee reminders, join online classes, and follow homework and results. Students use the Android or iOS app, so your team reaches the right learners without chasing separate groups.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#edzLeadFaq4" aria-expanded="false" aria-controls="edzLeadFaq4">
+                    <span>What can I send with institute communication software like edzhi?</span><i class="bi bi-chevron-right edz-lead-faq__chev" aria-hidden="true"></i>
+                  </button>
+                </h3>
+                <div id="edzLeadFaq4" class="accordion-collapse collapse" data-bs-parent="#edzLeadFaqList">
+                  <div class="accordion-body">You can send announcements to everyone, a course, a batch, a role or one student, now or on a schedule, starting from templates. Fee reminders go out when an instalment is due. SMS, email and WhatsApp messaging starts on the Growth plan, on credits you top up.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#edzLeadFaq5" aria-expanded="false" aria-controls="edzLeadFaq5">
+                    <span>Can I manage student groups by batch or course?</span><i class="bi bi-chevron-right edz-lead-faq__chev" aria-hidden="true"></i>
+                  </button>
+                </h3>
+                <div id="edzLeadFaq5" class="accordion-collapse collapse" data-bs-parent="#edzLeadFaqList">
+                  <div class="accordion-body">Yes. Create batches, assign courses and send announcements to a batch or a course. Merging batches keeps attendance and assignments, and batch lists show running, upcoming, completed, inactive and merged groups. Roles decide who can view or export announcement records.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#edzLeadFaq6" aria-expanded="false" aria-controls="edzLeadFaq6">
+                    <span>Is the community included in every plan?</span><i class="bi bi-chevron-right edz-lead-faq__chev" aria-hidden="true"></i>
+                  </button>
+                </h3>
+                <div id="edzLeadFaq6" class="accordion-collapse collapse" data-bs-parent="#edzLeadFaqList">
+                  <div class="accordion-body">Announcements come with every edzhi plan, and SMS, email and WhatsApp messaging starts on Growth. For the community hub, Eclass and mail, our team will confirm which plan includes them before you decide. Every plan starts with a 10-day free trial, so you can try edzhi first.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#edzLeadFaq7" aria-expanded="false" aria-controls="edzLeadFaq7">
+                    <span>Can I see the community before subscribing?</span><i class="bi bi-chevron-right edz-lead-faq__chev" aria-hidden="true"></i>
+                  </button>
+                </h3>
+                <div id="edzLeadFaq7" class="accordion-collapse collapse" data-bs-parent="#edzLeadFaqList">
+                  <div class="accordion-body">Yes. Book a live demo to see the community hub, announcements, Eclass and mail on real screens. Every plan also starts with a 10-day free trial, so you can add a batch and try edzhi with your own students before you decide.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- ====== LEAD GENERATION PAGE · FAQs end ====== -->
+
+    <!-- ====== LEAD GENERATION PAGE · Bottom CTA start ====== -->
+    <section class="edz-lead-end" aria-labelledby="edzLeadEndTitle">
+      <div class="container">
+        <div class="edz-lead-end__box">
+          <span class="edz-lead-end__icon" aria-hidden="true"><i class="bi bi-stars"></i></span>
+          <p class="edz-lead-end__eyebrow">Take the next step</p>
+          <h2 class="edz-lead-end__title" id="edzLeadEndTitle">Give every student one place to hear from you.</h2>
+          <p class="edz-lead-end__text">Tell us how you reach students today. We will show you where edzhi fits and what it would change for your team.</p>
+          <div class="edz-lead-end__actions">
+            <button type="button" class="btn edzhome-btn edzhome-btn--primary edz-lead-btn" data-bs-toggle="modal" data-bs-target="#edzhomeBookModal">Book a live demo <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="btn edzhome-btn edz-lead-btn edz-lead-end__ghost" href="#features">Explore all features <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ====== LEAD GENERATION PAGE · Bottom CTA end ====== -->
+    </main>
+
+    <!-- ====== Footer start (place after </main>) ====== -->
+    <footer class="edzhome-footer">
+      <div class="container">
+        <div class="row gy-4 gx-4 gx-xl-5">
+          <!-- Brand column -->
+          <div class="col-12 col-lg-3">
+            <a class="edzhome-footer__logo" href="/" aria-label="EDZHICRM home"
+              ><img src="./edzhi (2).svg" alt="EDZHICRM"
+            /></a>
+            <!-- <a class="edzhome-footer__logo" href="/" aria-label="EDZHICRM home" style="text-decoration: none;"> <div class="nav-logo">EDZHI<span>C</span><em>R</em>M</div></a> -->
+            <p class="edzhome-footer__about">
+              All-in-one business CRM combining lead management, field force GPS
+              tracking, invoicing, helpdesk and AI automation.
+            </p>
+            <span class="edzhome-iso"
+              ><i class="bi bi-shield-fill-check" aria-hidden="true"></i>ISO
+              27001 Certified</span
+            >
+            <div class="edzhome-footer__social">
+              <a class="edzhome-social" href="#" aria-label="X (Twitter)"
+                ><i class="bi bi-twitter-x" aria-hidden="true"></i
+              ></a>
+              <a class="edzhome-social" href="#" aria-label="LinkedIn"
+                ><i class="bi bi-linkedin" aria-hidden="true"></i
+              ></a>
+              <a class="edzhome-social" href="#" aria-label="Instagram"
+                ><i class="bi bi-instagram" aria-hidden="true"></i
+              ></a>
+              <a class="edzhome-social" href="#" aria-label="YouTube"
+                ><i class="bi bi-youtube" aria-hidden="true"></i
+              ></a>
+              <a class="edzhome-social" href="#" aria-label="WhatsApp"
+                ><i class="bi bi-whatsapp" aria-hidden="true"></i
+              ></a>
+            </div>
+          </div>
+
+          <!-- Link columns: 2 per row on phones, 4 across from 768px -->
+          <nav class="col-12 col-sm-4 col-lg-3" aria-label="CRM Features">
+            <h3 class="edzhome-footer__title">CRM Features</h3>
+            <ul class="edzhome-footer__links list-unstyled edzhome-footer__links--cols">
+              <li><a href="#">Lead Generation</a></li>
+              <li><a href="#">Lead Distribution</a></li>
+              <li><a href="#">Deal Pipeline</a></li>
+              <li><a href="#">Marketing Automation</a></li>
+              <li><a href="#">Quotes &amp; Invoicing</a></li>
+              <li><a href="#">Payment Gateway</a></li>
+              <li><a href="#">Helpdesk Ticketing</a></li>
+              <li><a href="#">AI Chatbot</a></li>
+            </ul>
+          </nav>
+          <!-- <nav class="col-6 col-md-3 col-lg-2" aria-label="Field Force">
+            <h3 class="edzhome-footer__title">Field Force</h3>
+            <ul class="edzhome-footer__links list-unstyled">
+              <li><a href="#">GPS Employee Tracking</a></li>
+              <li><a href="#">Field Service FSM</a></li>
+              <li><a href="#">Geo Attendance</a></li>
+              <li><a href="#">Beat Plan Scheduler</a></li>
+              <li><a href="#">MR Reporting</a></li>
+              <li><a href="#">HRMS &amp; Payroll</a></li>
+              <li><a href="#">Expense Management</a></li>
+            </ul>
+          </nav> -->
+          <nav class="col-6 col-sm-4 col-lg-3" aria-label="Industries">
+            <h3 class="edzhome-footer__title">Industries</h3>
+            <ul class="edzhome-footer__links list-unstyled">
+              <li><a href="#">Real Estate CRM</a></li>
+              <li><a href="#">Travel Agency</a></li>
+              <li><a href="#">Insurance Agency</a></li>
+              <li><a href="#">Education &amp; Coaching</a></li>
+              <li><a href="#">SaaS &amp; Startups</a></li>
+              <li><a href="#">Logistics</a></li>
+              <li><a href="#">Manufacturing</a></li>
+            </ul>
+          </nav>
+          <nav class="col-6 col-sm-4 col-lg-3" aria-label="Company">
+            <h3 class="edzhome-footer__title">Company</h3>
+            <ul class="edzhome-footer__links list-unstyled">
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Blog &amp; Resources</a></li>
+              <li><a href="#">Become a Partner</a></li>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="./privacy.html">Privacy Policy</a></li>
+              <li><a href="./refund.html">Refund Policy</a></li>
+              <li><a href="./terms.html">Terms of Service</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <!-- Bottom bar -->
+        <div class="edzhome-footer__bar">
+          <p class="edzhome-footer__copy">
+            © 2026 EDZHICRM. All rights reserved. Made with
+            <i
+              class="bi bi-heart-fill edzhome-footer__heart"
+              aria-label="love"
+            ></i>
+            for Indian businesses.
+          </p>
+          <ul class="edzhome-footer__legal list-unstyled">
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Refunds</a></li>
+            <li><a href="#">Security</a></li>
+            <li><a href="#">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+    <!-- ====== Footer end ====== -->
+
+
+    <!-- ==========================================================================
+     2) MODAL – paste right before  (before the Bootstrap script).
+        Keep it OUTSIDE any section: scroll-reveal animations on a parent would break fixed positioning.
+     ========================================================================== -->
+    <!-- Book a demo modal start -->
+    <div class="modal fade edzhome-book" id="edzhomeBookModal" tabindex="-1" aria-labelledby="edzhomeBookTitle" aria-describedby="edzhomeBookSub" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
+          <div class="modal-body">
+            <!-- Heading -->
+            <span class="edzhome-book__icon" aria-hidden="true"><i class="bi bi-calendar-check"></i></span>
+            <h2 class="edzhome-book__title" id="edzhomeBookTitle">Book a Free Demo</h2>
+            <p class="edzhome-book__sub" id="edzhomeBookSub">Discover how Edzhi can help transform your institution's learning and management experience. Fill out the form and our team will get in touch with you.</p>
+
+            <!-- PHP DEVELOPER: set action/method, add CSRF token and server-side validation.
+                Browser validation (required + 10-digit Indian mobile pattern) works without JavaScript. -->
+            <form class="edzhome-book__form" action="#" method="post">
+              <div class="row g-3">
+
+                <div class="col-12 edzhome-book__field">
+                  <label class="form-label" for="edzhomeBookInstitute">Institute Name <span class="edzhome-book__req" aria-hidden="true">*</span></label>
+                  <div class="input-group edzhome-book__input">
+                    <span class="input-group-text"><i class="bi bi-building" aria-hidden="true"></i></span>
+                    <input class="form-control" type="text" id="edzhomeBookInstitute" name="institute" placeholder="Enter your institute name" autocomplete="organization" required aria-describedby="edzhomeBookInstituteErr">
+                  </div>
+                  <div class="edzhome-book__err edzhome-book__err--required" id="edzhomeBookInstituteErr">Please enter your institute name.</div>
+                </div>
+
+                <div class="col-sm-6 edzhome-book__field">
+                  <label class="form-label" for="edzhomeBookName">Full Name <span class="edzhome-book__req" aria-hidden="true">*</span></label>
+                  <div class="input-group edzhome-book__input">
+                    <span class="input-group-text"><i class="bi bi-person" aria-hidden="true"></i></span>
+                    <input class="form-control" type="text" id="edzhomeBookName" name="name" placeholder="Enter your full name" autocomplete="name" required aria-describedby="edzhomeBookNameErr">
+                  </div>
+                  <div class="edzhome-book__err edzhome-book__err--required" id="edzhomeBookNameErr">Please enter your full name.</div>
+                </div>
+
+                <div class="col-sm-6 edzhome-book__field">
+                  <label class="form-label" for="edzhomeBookMobile">Mobile Number <span class="edzhome-book__req" aria-hidden="true">*</span></label>
+                  <div class="input-group edzhome-book__input">
+                    <span class="input-group-text"><i class="bi bi-telephone" aria-hidden="true"></i></span>
+                    <input class="form-control" type="tel" id="edzhomeBookMobile" name="mobile" placeholder="10-digit mobile number" autocomplete="tel-national" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit Indian mobile number (starts with 6, 7, 8 or 9)" required aria-describedby="edzhomeBookMobileErr">
+                  </div>
+                  <div class="edzhome-book__err edzhome-book__err--required" id="edzhomeBookMobileErr">Please enter your mobile number.</div>
+                  <div class="edzhome-book__err edzhome-book__err--format">Enter a valid 10-digit Indian mobile number.</div>
+                </div>
+
+                <div class="col-12 edzhome-book__field">
+                  <label class="form-label" for="edzhomeBookMessage">Message <span class="edzhome-book__opt">(Optional)</span></label>
+                  <div class="input-group edzhome-book__input edzhome-book__input--area">
+                    <span class="input-group-text"><i class="bi bi-chat-left-text" aria-hidden="true"></i></span>
+                    <textarea class="form-control" id="edzhomeBookMessage" name="message" rows="2" placeholder="Anything you'd like us to know? (optional)"></textarea>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <button type="submit" class="btn edzhome-btn edzhome-btn--primary edzhome-book__submit">
+                    <i class="bi bi-calendar-check" aria-hidden="true"></i> Request a Free Demo
+                  </button>
+                  <p class="edzhome-book__note"><i class="bi bi-lock-fill" aria-hidden="true"></i>Your information is safe with us. We'll only use it to contact you about your demo.</p>
+                </div>
+
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Book a demo modal end -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./edzhi.js" defer></script>
+  </body>
+</html>
