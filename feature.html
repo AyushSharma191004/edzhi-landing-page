@@ -212,10 +212,10 @@
 
     <main>
 
-        <!-- ====== FEATURES PAGE · Hero start ====== -->
+      <!-- ====== FEATURES PAGE · Hero start ====== -->
         <section class="edz-feature-hero" aria-labelledby="edzFeatureHeroTitle">
           <div class="container">
-            <div class="row g-5 align-items-center">
+            <div class="row align-items-center">
 
               <!-- Left: content -->
               <div class="col-lg-6">
@@ -233,17 +233,23 @@
                 <button type="button" class="btn edzhome-btn edzhome-btn--primary edz-feature-hero__btn" data-bs-toggle="modal" data-bs-target="#edzhomeBookModal">Request a product walkthrough <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
               </div>
 
-              <!-- Right: main product visual + smaller overlapping one (each image sits in a fixed-ratio wrapper) -->
+              <!-- Right: one dashboard visual with a floating card (image sits in a fixed-ratio wrapper) -->
               <div class="col-lg-6">
                 <div class="edz-feature-hero__visual">
                   <figure class="edz-feature-shot">
+                    <div class="edz-feature-shot__bar" aria-hidden="true">
+                      <span class="edz-feature-shot__dots"><i></i><i></i><i></i></span>
+                      <span class="edz-feature-shot__title">EDZHI Dashboard</span>
+                    </div>
                     <div class="edz-feature-shot__media"><img src="./img.png" alt="EDZHI learning and delivery product visual" loading="eager"></div>
                     <figcaption class="edz-feature-shot__caption">EDZHI learning and delivery product visual</figcaption>
                   </figure>
-                  <figure class="edz-feature-shot edz-feature-shot--sm">
-                    <div class="edz-feature-shot__media"><img src="./img.png" alt="EDZHI fee administration product visual" loading="eager"></div>
-                    <figcaption class="edz-feature-shot__caption">EDZHI fee administration product visual</figcaption>
-                  </figure>
+
+                  <!-- Floating card overlapping the bottom-left of the dashboard -->
+                  <div class="edz-feature-float">
+                    <span class="edz-feature-float__icon" aria-hidden="true"><i class="bi bi-grid-1x2-fill"></i></span>
+                    <span><strong>Connected feature areas</strong><small>See how they work together</small></span>
+                  </div>
                 </div>
               </div>
 
@@ -251,6 +257,7 @@
           </div>
         </section>
         <!-- ====== FEATURES PAGE · Hero end ====== -->
+
         <!-- ====== FEATURES PAGE · Connected operating view start ====== -->
         <section class="edz-feature-intro" aria-labelledby="edzFeatureIntroTitle">
         <div class="container">

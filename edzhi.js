@@ -302,6 +302,14 @@
     '.edz-lead-flow .row > [class*="col"]', '.edz-lead-flow__diagram', '.edz-lead-flow__cta',
     '.edz-lead-manage__cta', '.edz-lead-end__box',
 
+    /* ---------- FEATURES PAGE (edz-feature-) ---------- */
+    '.edz-feature-intro .row > [class*="col"]', '.edz-feature-head', '.edz-feature-flow .row > [class*="col"]',
+    '.edz-feature-coll__head', '.edz-feature-coll .row > [class*="col"]',
+    '.edz-feature-hero__label', '.edz-feature-hero__title', '.edz-feature-hero__text', '.edz-feature-hero__checks',
+    '.edz-feature-hero__btn', '.edz-feature-hero__visual',
+    '.edz-feature-who__head', '.edz-feature-who .row > [class*="col"]', '.edz-feature-who__all',
+    '.edz-feature-plan .row > [class*="col"]', '.edz-feature-trust__box',
+
     /* ---------- SHARED (footer is on every page) ---------- */
     '.edzhome-footer .row > [class*="col"]', '.edzhome-footer__bar'
   ].join(',');

@@ -26,23 +26,41 @@
 .edz-feature-hero__btn:hover .bi { transform: translateX(4px); }
 @media (max-width: 575.98px) { .edz-feature-hero__btn { width: 100%; } }
 
-/* ---------- Visual: main card + smaller card overlapping its bottom-right (negative margin, no absolute positioning) ---------- */
+/* ---------- Visual: one dashboard card + a floating card overlapping its bottom-left (negative margin, no absolute positioning) ---------- */
 .edz-feature-hero__visual { max-width: 36rem; margin-inline: auto; }
 .edz-feature-shot {
-  margin: 0; overflow: hidden; background: var(--edz-bg-white); border: var(--edz-border-width-thin) solid #e4d9ba; border-radius: 1.1rem;
-  box-shadow: 0 24px 48px -30px rgba(var(--edz-color-dark-rgb), .35);
+  margin: 0; overflow: hidden; background: var(--edz-bg-white); border: var(--edz-border-width-thin) solid #e4d9ba; border-radius: 1.25rem;
+  box-shadow: 0 28px 56px -30px rgba(var(--edz-color-dark-rgb), .4), 10px 10px 0 var(--edz-bg-soft);              /* soft yellow offset edge */
 }
-.edz-feature-shot__media { aspect-ratio: 16 / 9; overflow: hidden; background: var(--edz-bg-soft); }       /* fixed ratio: any backend image fits */
+/* browser-style bar */
+.edz-feature-shot__bar { display: flex; align-items: center; gap: .75rem; padding: .55rem .9rem; background: var(--edz-bg-surface); border-bottom: var(--edz-border-width-thin) solid var(--edz-border-color-soft); }
+.edz-feature-shot__dots { display: inline-flex; gap: .35rem; }
+.edz-feature-shot__dots i { width: .6rem; height: .6rem; border-radius: var(--edz-radius-circle); background: #FF5F57; }
+.edz-feature-shot__dots i:nth-child(2) { background: #FEBC2E; }
+.edz-feature-shot__dots i:nth-child(3) { background: #28C840; }
+.edz-feature-shot__title { font-size: .6875rem; font-weight: var(--edz-font-weight-semibold); color: var(--edz-text-muted); }
+/* image wrapper: fixed ratio, so any backend image fits */
+.edz-feature-shot__media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--edz-bg-soft); }
 .edz-feature-shot__media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .6s ease; }
 .edz-feature-shot:hover .edz-feature-shot__media img { transform: scale(1.03); }
 .edz-feature-shot__caption { padding: .55rem .9rem; border-top: var(--edz-border-width-thin) solid var(--edz-border-color-soft); font-size: .6875rem; line-height: 1.4; color: var(--edz-text-muted); }
 
-.edz-feature-shot--sm {
-  position: relative; z-index: 2; width: 52%; margin: -3rem -.75rem 0 auto;
-  box-shadow: 0 20px 40px -22px rgba(var(--edz-color-dark-rgb), .5);
+/* Floating card */
+.edz-feature-float {
+  position: relative; z-index: 2; display: flex; align-items: center; gap: .8rem; width: fit-content; max-width: 100%;
+  margin: -2.25rem 0 0 -.75rem; padding: .7rem 1.15rem .7rem .7rem; background: var(--edz-bg-white); border-radius: 1rem;
+  box-shadow: 0 18px 36px -18px rgba(var(--edz-color-dark-rgb), .5), 0 0 0 1px var(--edz-border-color-soft);
 }
-@media (max-width: 991.98px) { .edz-feature-shot--sm { margin-right: 0; } }
-@media (max-width: 575.98px) { .edz-feature-shot--sm { width: 64%; margin-top: -2.25rem; } }
+.edz-feature-float strong { display: block; font-size: var(--edz-font-size-sm); font-weight: var(--edz-font-weight-bold); line-height: 1.25; }
+.edz-feature-float small { display: block; font-size: var(--edz-font-size-xs); line-height: 1.3; color: var(--edz-text-muted); }
+.edz-feature-float__icon { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: .75rem; background: var(--edz-color-primary); color: var(--edz-color-dark); font-size: 1.15rem; }
+
+/* Phones: keep everything inside the screen (no negative left margin, smaller offset edge) */
+@media (max-width: 575.98px) {
+  .edz-feature-shot { box-shadow: 0 22px 44px -28px rgba(var(--edz-color-dark-rgb), .4), 6px 6px 0 var(--edz-bg-soft); }
+  .edz-feature-hero__visual { padding-right: 6px; }
+  .edz-feature-float { margin: -1.75rem 0 0; }
+}
 
 @media (prefers-reduced-motion: reduce) { .edz-feature-shot__media img { transition: none; } .edz-feature-shot:hover .edz-feature-shot__media img { transform: none; } }
 /* ==========================================================================
