@@ -310,6 +310,10 @@
     '.edz-feature-who__head', '.edz-feature-who .row > [class*="col"]', '.edz-feature-who__all',
     '.edz-feature-plan .row > [class*="col"]', '.edz-feature-trust__box',
 
+    /* ---------- RESOURCES PAGE (edz-res-) ---------- */
+    '.edz-res-hero__label', '.edz-res-hero__title', '.edz-res-hero__text', '.edz-res-hero__meta', '.edz-res-visual',
+    '.edz-resource-blog-head', '.edz-resource-blog-post', '.edz-resource-blog-foot', '.edz-res-cta__box',
+
     /* ---------- SHARED (footer is on every page) ---------- */
     '.edzhome-footer .row > [class*="col"]', '.edzhome-footer__bar'
   ].join(',');

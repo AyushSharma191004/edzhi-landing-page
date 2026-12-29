@@ -222,3 +222,25 @@ body{
   .edz-resource-blog-post__media img, .edz-resource-blog-post__link .bi, .edz-resource-blog-cta__link .bi { transition: none; }
   .edz-resource-blog-post:hover .edz-resource-blog-post__media img { transform: none; }
 }
+
+
+/* ==========================================================================
+   EDZHI RESOURCES PAGE – CTA BANNER   (append to the shared style file)   prefix: edz-res-
+   Only global dependency: .edzhome-btn / .edzhome-btn--primary (home page button styles).
+   ========================================================================== */
+
+.edz-res-cta { padding-block: clamp(1rem, .5rem + 2vw, 2rem) clamp(3rem, 2rem + 4vw, 5rem); background: var(--edz-bg-body); }
+.edz-res-cta__box {
+  position: relative; isolation: isolate; overflow: hidden; color: var(--edz-text-on-dark); background: var(--edz-color-dark); border-radius: 1.25rem;
+  padding: clamp(1.75rem, 1.2rem + 2.5vw, 3.25rem) clamp(1.25rem, .8rem + 2.5vw, 3rem);
+}
+.edz-res-cta__box::before {                                                         /* soft yellow glow */
+  content: ""; position: absolute; z-index: -1; top: -50%; right: -8%; width: 45%; height: 140%; pointer-events: none;
+  background: radial-gradient(circle, rgba(var(--edz-color-primary-rgb), .18), transparent 65%);
+}
+.edz-res-cta__label { margin: 0 0 .75rem; font-size: .6875rem; font-weight: var(--edz-font-weight-bold); letter-spacing: .14em; text-transform: uppercase; color: var(--edz-color-primary); }
+.edz-res-cta__title { max-width: 18ch; margin: 0 0 .85rem; font-size: clamp(1.75rem, 1.25rem + 2vw, 2.75rem); font-weight: var(--edz-font-weight-extrabold); line-height: 1.1; letter-spacing: var(--edz-letter-spacing-tight); color: var(--edz-text-on-dark); }
+.edz-res-cta__text { max-width: 36rem; margin: 0; font-size: var(--edz-font-size-sm); line-height: 1.65; color: var(--edz-text-on-dark-muted); }
+.edz-res-cta__btn { padding: .8rem 1.5rem; font-size: var(--edz-font-size-sm); }
+.edz-res-cta__btn:hover .bi { transform: translateX(4px); }
+@media (max-width: 575.98px) { .edz-res-cta__btn { width: 100%; } }
