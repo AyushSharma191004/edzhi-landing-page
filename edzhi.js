@@ -314,6 +314,9 @@
     '.edz-res-hero__label', '.edz-res-hero__title', '.edz-res-hero__text', '.edz-res-hero__meta', '.edz-res-visual',
     '.edz-resource-blog-head', '.edz-resource-blog-post', '.edz-resource-blog-foot', '.edz-res-cta__box',
 
+    /* ---------- RESOURCE ARTICLE PAGE (edz-resarticle-) ---------- */
+    '.edz-resarticle-hero__top', '.edz-resarticle-hero__title', '.edz-resarticle-hero__lead', '.edz-resarticle-hero__meta', '.edz-resarticle-cover',
+
     /* ---------- SHARED (footer is on every page) ---------- */
     '.edzhome-footer .row > [class*="col"]', '.edzhome-footer__bar'
   ].join(',');

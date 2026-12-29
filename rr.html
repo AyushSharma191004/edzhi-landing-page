@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Institute Management Software: A Practical Guide | EDZHI Resources</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       EDZHI Resources Article Hero Section (Prefix: .edz-resarticle-*)
+       ========================================================================== */
+    .edz-resarticle-hero {
+      --edz-bg: #fcfbf7;
+      --edz-text-primary: #18181b;
+      --edz-text-secondary: #52525b;
+      --edz-text-muted: #6b7280;
+      --edz-badge-bg: #fdf2d0;
+      --edz-badge-border: #f5e1a4;
+      --edz-badge-text: #6b4e08;
+      --edz-card-border: rgba(24, 24, 27, 0.08);
+
+      background-color: var(--edz-bg);
+      background-image: radial-gradient(
+        circle at 50% 0%,
+        rgba(253, 242, 208, 0.28) 0%,
+        rgba(252, 251, 247, 0) 55%
+      );
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--edz-text-primary);
+      padding-top: clamp(2.5rem, 5vw, 4.25rem);
+      padding-bottom: clamp(3rem, 6vw, 5rem);
+      overflow-x: clip;
+    }
+
+    /* Top Bar: Back Button + Category Badge */
+    .edz-resarticle-topbar {
+      margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+    }
+
+    .edz-resarticle-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.375rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--edz-text-secondary);
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .edz-resarticle-back-btn .bi {
+      font-size: 0.95rem;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .edz-resarticle-back-btn:hover,
+    .edz-resarticle-back-btn:focus-visible {
+      color: var(--edz-text-primary);
+      background-color: rgba(24, 24, 27, 0.05);
+      border-color: rgba(24, 24, 27, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .edz-resarticle-back-btn:hover .bi {
+      transform: translateX(-3px);
+    }
+
+    .edz-resarticle-cat-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.42rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--edz-badge-text);
+      background-color: var(--edz-badge-bg);
+      border: 1px solid var(--edz-badge-border);
+      text-decoration: none;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .edz-resarticle-cat-badge:hover,
+    .edz-resarticle-cat-badge:focus-visible {
+      color: #4f3804;
+      background-color: #fbe9b3;
+      border-color: #ebd082;
+      box-shadow: 0 4px 12px rgba(107, 78, 8, 0.1);
+      transform: translateY(-1px);
+    }
+
+    /* Title & Subtitle */
+    .edz-resarticle-title {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 4.4vw, 3.35rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--edz-text-primary);
+      max-width: 900px;
+      margin-inline: auto;
+      margin-bottom: 1.25rem;
+    }
+
+    .edz-resarticle-subtitle {
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      line-height: 1.65;
+      color: var(--edz-text-secondary);
+      max-width: 660px;
+      margin-inline: auto;
+      margin-bottom: 1.75rem;
+      font-weight: 400;
+    }
+
+    /* Meta Row */
+    .edz-resarticle-meta {
+      font-size: 0.875rem;
+      color: var(--edz-text-muted);
+      margin-bottom: clamp(2.25rem, 4.5vw, 3.25rem);
+    }
+
+    .edz-resarticle-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      white-space: nowrap;
+    }
+
+    .edz-resarticle-meta-item .bi {
+      font-size: 0.95rem;
+      color: #71717a;
+    }
+
+    /* ==========================================================================
+       Dedicated Responsive Image Wrapper (Backend-Safe)
+       ========================================================================== */
+    .edz-resarticle-media-frame {
+      background-color: #ffffff;
+      border: 1px solid var(--edz-card-border);
+      border-radius: clamp(14px, 2vw, 22px);
+      padding: clamp(0.4rem, 1vw, 0.65rem);
+      box-shadow:
+        0 20px 50px -15px rgba(24, 24, 27, 0.1),
+        0 4px 16px -4px rgba(24, 24, 27, 0.05);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .edz-resarticle-media-frame:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 28px 60px -16px rgba(24, 24, 27, 0.14),
+        0 8px 20px -6px rgba(24, 24, 27, 0.06);
+    }
+
+    /* Locks layout aspect ratio & prevents any backend image overflow/distortion */
+    .edz-resarticle-img-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 620px;
+      border-radius: clamp(10px, 1.5vw, 16px);
+      overflow: hidden;
+      background-color: #f4f4f5;
+    }
+
+    .edz-resarticle-img-wrapper img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      object-fit: cover;         /* Prevents stretching/distortion on any dimension */
+      object-position: top center; /* Keeps dashboard headers/top UI visible */
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .edz-resarticle-media-frame:hover .edz-resarticle-img-wrapper img {
+      transform: scale(1.015);
+    }
+
+    /* Optional subtle tablet/mobile aspect refinement */
+    @media (max-width: 575.98px) {
+      .edz-resarticle-img-wrapper {
+        aspect-ratio: 16 / 10;
+      }
+    }
+  </style>
+   <style>
+    /* ==========================================================================
+       EDZHI Resources Article Body Section (Prefix: .edz-resarticle-*)
+       ========================================================================== */
+    .edz-resarticle-body-section {
+      --edz-bg: #fcfbf7;
+      --edz-surface: #ffffff;
+      --edz-card-tint: #faf6eb;
+      --edz-text-primary: #18181b;
+      --edz-text-secondary: #52525b;
+      --edz-text-muted: #71717a;
+      --edz-border: rgba(24, 24, 27, 0.1);
+      --edz-accent: #facc15;
+      --edz-accent-hover: #eab308;
+      --edz-accent-dark: #855c08;
+      --edz-badge-bg: #fdf2d0;
+      --edz-badge-border: #f5e1a4;
+      --edz-badge-text: #6b4e08;
+
+      background-color: var(--edz-bg);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--edz-text-primary);
+      padding-top: clamp(2rem, 4vw, 3.5rem);
+      padding-bottom: clamp(3rem, 6vw, 5rem);
+    }
+
+    /* Typography Helpers */
+    .edz-resarticle-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--edz-accent-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .edz-resarticle-num-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--edz-accent-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    /* ==========================================================================
+       Sticky Left & Right Sidebars + Scrollable Center (Desktop >= 992px)
+       ========================================================================== */
+    @media (min-width: 992px) {
+      .edz-resarticle-sticky-col {
+        position: sticky;
+        top: 1.75rem;
+        align-self: flex-start;
+      }
+
+      .edz-resarticle-center-scroll {
+        height: calc(100vh - 3.5rem);
+        overflow-y: auto;
+        scroll-behavior: smooth;
+        padding-right: 0.25rem;
+        /* Hide Scrollbar across all major browsers */
+        scrollbar-width: none;        /* Firefox */
+        -ms-overflow-style: none;     /* IE / Edge */
+      }
+
+      .edz-resarticle-center-scroll::-webkit-scrollbar {
+        display: none;                /* Chrome, Safari, Opera */
+      }
+    }
+
+    /* ==========================================================================
+       Left Column: Table of Contents & Mini Author Card
+       ========================================================================== */
+    .edz-resarticle-toc-title {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--edz-text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .edz-resarticle-toc-nav .nav-link {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.72rem 0.4rem;
+      border-bottom: 1px solid var(--edz-border);
+      border-radius: 0;
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      color: var(--edz-text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .edz-resarticle-toc-nav .nav-link:first-child {
+      border-top: 1px solid var(--edz-border);
+    }
+
+    .edz-resarticle-toc-code {
+      flex-shrink: 0;
+      min-width: 1.65rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--edz-text-muted);
+      padding-top: 0.1rem;
+      transition: color 0.2s ease;
+    }
+
+    .edz-resarticle-toc-nav .nav-link:hover {
+      color: var(--edz-text-primary);
+      background-color: rgba(250, 204, 21, 0.08);
+      padding-left: 0.65rem;
+    }
+
+    .edz-resarticle-toc-nav .nav-link:hover .edz-resarticle-toc-code,
+    .edz-resarticle-toc-nav .nav-link.active .edz-resarticle-toc-code {
+      color: var(--edz-accent-dark);
+    }
+
+    .edz-resarticle-toc-nav .nav-link.active {
+      color: var(--edz-text-primary);
+      font-weight: 600;
+      background-color: rgba(253, 242, 208, 0.55);
+      padding-left: 0.65rem;
+      border-bottom-color: rgba(133, 92, 8, 0.22);
+    }
+
+    /* Author Avatar Badge */
+    .edz-resarticle-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--edz-accent);
+      color: var(--edz-text-primary);
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(250, 204, 21, 0.35);
+    }
+
+    .edz-resarticle-mini-author {
+      margin-top: 1.5rem;
+    }
+
+    .edz-resarticle-mini-author-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--edz-text-primary);
+      margin-top: 0.65rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .edz-resarticle-mini-author-sub {
+      font-size: 0.78rem;
+      color: var(--edz-text-muted);
+      line-height: 1.45;
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       Center Column: Article Typography, Lists, FAQ & Author Bio
+       ========================================================================== */
+    .edz-resarticle-lead {
+      font-size: clamp(1.06rem, 1.45vw, 1.2rem);
+      line-height: 1.72;
+      color: var(--edz-text-primary);
+      font-weight: 400;
+      margin-bottom: 2.5rem;
+    }
+
+    .edz-resarticle-sec-block {
+      margin-bottom: 2.75rem;
+      scroll-margin-top: 1rem;
+    }
+
+    .edz-resarticle-h2 {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      color: var(--edz-text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .edz-resarticle-p {
+      font-size: 0.965rem;
+      line-height: 1.75;
+      color: var(--edz-text-secondary);
+      margin-bottom: 1.1rem;
+    }
+
+    .edz-resarticle-list {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .edz-resarticle-list li {
+      position: relative;
+      padding-left: 1.35rem;
+      font-size: 0.94rem;
+      line-height: 1.68;
+      color: var(--edz-text-secondary);
+      margin-bottom: 0.75rem;
+    }
+
+    .edz-resarticle-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--edz-accent-dark);
+      opacity: 0.75;
+    }
+
+    .edz-resarticle-divider {
+      border: 0;
+      border-top: 1px solid var(--edz-border);
+      margin: 2.5rem 0;
+      opacity: 1;
+    }
+
+    /* FAQ Accordion (Bootstrap Flush Override) */
+    .edz-resarticle-faq .accordion-item {
+      background-color: transparent;
+      border-color: var(--edz-border);
+    }
+
+    .edz-resarticle-faq .accordion-button {
+      background-color: transparent;
+      color: var(--edz-text-primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 1.1rem 0.25rem;
+      box-shadow: none;
+      gap: 0.75rem;
+    }
+
+    .edz-resarticle-faq .accordion-button::after {
+      width: 1rem;
+      height: 1rem;
+      background-size: 1rem;
+      opacity: 0.7;
+    }
+
+    .edz-resarticle-faq .accordion-button:not(.collapsed) {
+      color: var(--edz-text-primary);
+      background-color: transparent;
+    }
+
+    .edz-resarticle-faq .accordion-button:hover {
+      color: var(--edz-accent-dark);
+    }
+
+    .edz-resarticle-faq .accordion-body {
+      padding: 0 0.25rem 1.25rem 0.25rem;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: var(--edz-text-secondary);
+    }
+
+    /* Bottom Author Box */
+    .edz-resarticle-author-box {
+      padding: 0.5rem 0;
+    }
+
+    .edz-resarticle-author-title {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--edz-text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .edz-resarticle-text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--edz-text-primary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .edz-resarticle-text-link .bi {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .edz-resarticle-text-link:hover {
+      color: var(--edz-accent-dark);
+    }
+
+    .edz-resarticle-text-link:hover .bi {
+      transform: translateX(4px);
+    }
+
+    /* Category Footer Pills */
+    .edz-resarticle-tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.38rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--edz-badge-text);
+      background-color: var(--edz-badge-bg);
+      border: 1px solid var(--edz-badge-border);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .edz-resarticle-tag-pill--subtle {
+      background-color: #f6f4ec;
+      border-color: var(--edz-border);
+      color: var(--edz-text-secondary);
+    }
+
+    .edz-resarticle-tag-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px rgba(24, 24, 27, 0.08);
+      color: var(--edz-text-primary);
+    }
+
+    /* ==========================================================================
+       Right Column: Enquiry Form Card & Walkthrough Card
+       ========================================================================== */
+    .edz-resarticle-form-card {
+      background-color: var(--edz-card-tint);
+      border: 1px solid var(--edz-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 12px 32px -12px rgba(24, 24, 27, 0.06);
+    }
+
+    .edz-resarticle-form-heading {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--edz-text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .edz-resarticle-form-sub {
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--edz-text-secondary);
+      margin-bottom: 1.15rem;
+    }
+
+    .edz-resarticle-form-card .form-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--edz-text-primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .edz-resarticle-form-card .form-control {
+      background-color: var(--edz-surface);
+      border: 1px solid rgba(24, 24, 27, 0.14);
+      border-radius: 8px;
+      font-size: 0.84rem;
+      padding: 0.55rem 0.75rem;
+      color: var(--edz-text-primary);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .edz-resarticle-form-card .form-control::placeholder {
+      color: #a1a1aa;
+    }
+
+    .edz-resarticle-form-card .form-control:focus {
+      border-color: var(--edz-accent-dark);
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.25);
+    }
+
+    .edz-resarticle-form-card .form-check-label {
+      font-size: 0.74rem;
+      color: var(--edz-text-secondary);
+      line-height: 1.4;
+    }
+
+    .edz-resarticle-form-card .form-check-input:checked {
+      background-color: var(--edz-accent-dark);
+      border-color: var(--edz-accent-dark);
+    }
+
+    .edz-resarticle-submit-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background-color: var(--edz-accent);
+      color: var(--edz-text-primary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.7rem 1rem;
+      border: 1px solid rgba(24, 24, 27, 0.08);
+      border-radius: 8px;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .edz-resarticle-submit-btn .bi {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .edz-resarticle-submit-btn:hover,
+    .edz-resarticle-submit-btn:focus-visible {
+      background-color: var(--edz-accent-hover);
+      color: var(--edz-text-primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -6px rgba(234, 179, 8, 0.55);
+    }
+
+    .edz-resarticle-submit-btn:hover .bi {
+      transform: translateX(4px);
+    }
+
+    .edz-resarticle-form-note {
+      font-size: 0.72rem;
+      color: var(--edz-text-muted);
+      text-align: center;
+      margin-top: 0.65rem;
+      margin-bottom: 0;
+    }
+
+    /* Walkthrough Card */
+    .edz-resarticle-demo-card {
+      background-color: var(--edz-bg);
+      border: 1px solid var(--edz-border);
+      border-radius: 14px;
+      padding: 1.15rem 1.35rem;
+      margin-top: 1rem;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .edz-resarticle-demo-card:hover {
+      border-color: rgba(133, 92, 8, 0.28);
+      box-shadow: 0 10px 24px -10px rgba(24, 24, 27, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .edz-resarticle-demo-icon {
+      font-size: 1.1rem;
+      color: var(--edz-text-secondary);
+      margin-bottom: 0.45rem;
+    }
+
+    .edz-resarticle-demo-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--edz-text-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .edz-resarticle-demo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--edz-accent-dark);
+      text-decoration: none;
+    }
+
+    .edz-resarticle-demo-link .bi {
+      transition: transform 0.25s ease;
+    }
+
+    .edz-resarticle-demo-link:hover {
+      color: var(--edz-text-primary);
+    }
+
+    .edz-resarticle-demo-link:hover .bi {
+      transform: translateX(4px);
+    }
+  </style>
+
+</head>
+<body>
+
+  <!-- EDZHI Resources Article Hero Section -->
+  <section class="edz-resarticle-hero" aria-labelledby="edz-resarticle-heading">
+    <div class="container">
+
+      <!-- Top Breadcrumb / Category Row -->
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-10 text-center">
+          <div class="edz-resarticle-topbar d-inline-flex flex-wrap align-items-center justify-content-center gap-2 gap-sm-3">
+            <a href="/resources" class="edz-resarticle-back-btn">
+              <i class="bi bi-arrow-left" aria-hidden="true"></i>
+              <span>Back to resources</span>
+            </a>
+
+            <a href="/resources/institute-management" class="badge edz-resarticle-cat-badge">
+              Institute Management
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Headline & Summary -->
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-11 col-xl-10 text-center">
+          <h1 id="edz-resarticle-heading" class="edz-resarticle-title">
+            Institute Management Software: A Practical Guide for Coaching and Training Institutes
+          </h1>
+
+          <p class="edz-resarticle-subtitle">
+            Understand what institute management software should help you organise, which workflows to assess, and how to evaluate a platform before choosing one.
+          </p>
+        </div>
+      </div>
+
+      <!-- Article Metadata -->
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-10">
+          <div class="edz-resarticle-meta d-flex flex-wrap align-items-center justify-content-center gap-3 gap-md-4">
+            <span class="edz-resarticle-meta-item">
+              <i class="bi bi-person" aria-hidden="true"></i>
+              <span>EDZHI Editorial Team</span>
+            </span>
+
+            <span class="edz-resarticle-meta-item">
+              <i class="bi bi-calendar3" aria-hidden="true"></i>
+              <time datetime="2026-12-24">24 December 2026</time>
+            </span>
+
+            <span class="edz-resarticle-meta-item">
+              <i class="bi bi-clock" aria-hidden="true"></i>
+              <span>8 min read</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Dashboard Image inside Dedicated Responsive Wrapper -->
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-11 col-xl-10">
+          <div class="edz-resarticle-media-frame">
+            <div class="edz-resarticle-img-wrapper">
+              <!-- Replace src with your dynamic backend article image URL -->
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 675'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f8fafc'/%3E%3Cstop offset='100%25' stop-color='%23f1f5f9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='675' fill='url(%23bg)'/%3E%3C!-- Sidebar --%3E%3Crect width='220' height='675' fill='%231e242c'/%3E%3Crect x='22' y='28' width='176' height='42' rx='8' fill='%23facc15'/%3E%3Ctext x='64' y='54' font-family='sans-serif' font-size='15' font-weight='700' fill='%231e242c'%3EHome%3C/text%3E%3Crect x='28' y='96' width='130' height='12' rx='6' fill='%23475569'/%3E%3Crect x='28' y='136' width='110' height='12' rx='6' fill='%23475569'/%3E%3Crect x='28' y='176' width='140' height='12' rx='6' fill='%23475569'/%3E%3Crect x='28' y='216' width='120' height='12' rx='6' fill='%23475569'/%3E%3Crect x='28' y='256' width='135' height='12' rx='6' fill='%23475569'/%3E%3C!-- Header --%3E%3Ctext x='260' y='54' font-family='sans-serif' font-size='22' font-weight='700' fill='%2318181b'%3EInstitute Overview%3C/text%3E%3C!-- KPI Cards --%3E%3Crect x='260' y='82' width='155' height='96' rx='10' fill='%23ffffff' stroke='%23e2e8f0'/%3E%3Ctext x='278' y='110' font-family='sans-serif' font-size='12' fill='%2364748b'%3EFees Collected%3C/text%3E%3Ctext x='278' y='140' font-family='sans-serif' font-size='22' font-weight='700' fill='%2318181b'%3E$2,232%3C/text%3E%3Crect x='278' y='156' width='88' height='6' rx='3' fill='%23facc15'/%3E%3Crect x='432' y='82' width='155' height='96' rx='10' fill='%23ffffff' stroke='%23e2e8f0'/%3E%3Ctext x='450' y='110' font-family='sans-serif' font-size='12' fill='%2364748b'%3ENew Admissions%3C/text%3E%3Ctext x='450' y='140' font-family='sans-serif' font-size='22' font-weight='700' fill='%2318181b'%3E$7,180%3C/text%3E%3Crect x='450' y='156' width='96' height='6' rx='3' fill='%23facc15'/%3E%3Crect x='604' y='82' width='155' height='96' rx='10' fill='%23ffffff' stroke='%23e2e8f0'/%3E%3Ctext x='622' y='110' font-family='sans-serif' font-size='12' fill='%2364748b'%3EPending Dues%3C/text%3E%3Ctext x='622' y='140' font-family='sans-serif' font-size='22' font-weight='700' fill='%2318181b'%3E$3,268%3C/text%3E%3Crect x='622' y='156' width='78' height='6' rx='3' fill='%23facc15'/%3E%3Crect x='776' y='82' width='155' height='96' rx='10' fill='%23ffffff' stroke='%23e2e8f0'/%3E%3Ctext x='794' y='110' font-family='sans-serif' font-size='12' fill='%2364748b'%3EActive Students%3C/text%3E%3Ctext x='794' y='140' font-family='sans-serif' font-size='22' font-weight='700' fill='%2318181b'%3E50,045%3C/text%3E%3Crect x='794' y='156' width='104' height='6' rx='3' fill='%23facc15'/%3E%3Crect x='948' y='82' width='215' height='96' rx='10' fill='%23ffffff' stroke='%23e2e8f0'/%3E%3Ctext x='966' y='110' font-family='sans-serif' font-size='12' fill='%2364748b'%3EAnnual Revenue%3C/text%3E%3Ctext x='966' y='140' font-family='sans-serif' font-size='22' font-weight='700' fill='%2318181b'%3E2,256,931%3C/text%3E%3Ctext x='966' y='162' font-family='sans-serif' font-size='12' font-weight='600' fill='%2316a34a'%3E+12.4%25 vs last month%3C/text%3E%3C!-- Main Chart --%3E%3Crect x='260' y='200' width='671' height='250' rx='12' fill='%23ffffff' stroke='%23e2e8f0'/%3E%3Ctext x='284' y='232' font-family='sans-serif' font-size='16' font-weight='700' fill='%2318181b'%3EEnquiry Trend%3C/text%3E%3Cline x1='300' y1='400' x2='900' y2='400' stroke='%23e2e8f0'/%3E%3Cline x1='300' y1='340' x2='900' y2='340' stroke='%23f1f5f9'/%3E%3Cline x1='300' y1='280' x2='900' y2='280' stroke='%23f1f5f9'/%3E%3Cpolyline fill='none' stroke='%23334155' stroke-width='3' points='310,360 410,350 510,320 610,300 710,275 810,260 890,235'/%3E%3Cpolyline fill='none' stroke='%23f59e0b' stroke-width='3' points='310,380 410,355 510,335 610,305 710,295 810,280 890,250'/%3E%3C!-- Right Panel --%3E%3Crect x='948' y='200' width='215' height='215' rx='12' fill='%23ffffff' stroke='%23e2e8f0'/%3E%3Ctext x='968' y='232' font-family='sans-serif' font-size='15' font-weight='700' fill='%2318181b'%3ERecent Enquiries%3C/text%3E%3Crect x='968' y='252' width='175' height='38' rx='8' fill='%23f8fafc'/%3E%3Crect x='968' y='300' width='175' height='38' rx='8' fill='%23f8fafc'/%3E%3Crect x='968' y='348' width='175' height='38' rx='8' fill='%23f8fafc'/%3E%3C!-- Bottom Left Table --%3E%3Crect x='260' y='470' width='671' height='175' rx='12' fill='%23ffffff' stroke='%23e2e8f0'/%3E%3Ctext x='284' y='502' font-family='sans-serif' font-size='15' font-weight='700' fill='%2318181b'%3ERecent Enquiries%3C/text%3E%3Crect x='284' y='524' width='623' height='40' rx='6' fill='%23f8fafc'/%3E%3Crect x='284' y='576' width='623' height='40' rx='6' fill='%23f8fafc'/%3E%3C!-- Bottom Right Card --%3E%3Crect x='948' y='432' width='215' height='213' rx='12' fill='%23ffffff' stroke='%23e2e8f0'/%3E%3Ctext x='968' y='464' font-family='sans-serif' font-size='15' font-weight='700' fill='%2318181b'%3EUpcoming Follow ups%3C/text%3E%3Crect x='968' y='486' width='175' height='34' rx='6' fill='%23f8fafc'/%3E%3Crect x='968' y='534' width='175' height='34' rx='6' fill='%23f8fafc'/%3E%3C/svg%3E"
+                alt="Institute Management Software Overview Dashboard showing enquiry trends, revenue, and follow-ups"
+                loading="eager"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  
+  <!-- EDZHI Resources Article Body Section -->
+  <section class="edz-resarticle-body-section">
+    <div class="container">
+      <div class="row g-4 g-xl-5 align-items-start">
+
+        <!-- ================================================================
+             LEFT STICKY COLUMN: Table of Contents & Author Badge
+             ================================================================ -->
+        <aside class="col-12 col-lg-3 edz-resarticle-sticky-col" aria-label="Table of contents">
+          <div class="edz-resarticle-eyebrow">ON THIS PAGE</div>
+          <h2 class="edz-resarticle-toc-title">Table of contents</h2>
+
+          <nav id="edzResarticleToc" class="nav flex-column edz-resarticle-toc-nav">
+            <a class="nav-link active" href="#edz-sec-01">
+              <span class="edz-resarticle-toc-code">01</span>
+              <span>What is institute management software?</span>
+            </a>
+            <a class="nav-link" href="#edz-sec-02">
+              <span class="edz-resarticle-toc-code">02</span>
+              <span>The workflows to review before choosing a system</span>
+            </a>
+            <a class="nav-link" href="#edz-sec-03">
+              <span class="edz-resarticle-toc-code">03</span>
+              <span>Questions to ask during a software evaluation</span>
+            </a>
+            <a class="nav-link" href="#edz-sec-04">
+              <span class="edz-resarticle-toc-code">04</span>
+              <span>A practical implementation checklist</span>
+            </a>
+            <a class="nav-link" href="#edz-sec-05">
+              <span class="edz-resarticle-toc-code">05</span>
+              <span>How EDZHI fits into the institute workflow</span>
+            </a>
+            <a class="nav-link" href="#edz-sec-faq">
+              <span class="edz-resarticle-toc-code">FAQ</span>
+              <span>Frequently asked questions</span>
+            </a>
+          </nav>
+
+          <!-- Mini Author Info -->
+          <div class="edz-resarticle-mini-author d-none d-lg-block">
+            <div class="edz-resarticle-avatar" aria-hidden="true">E</div>
+            <div class="edz-resarticle-mini-author-name">EDZHI Editorial Team</div>
+            <p class="edz-resarticle-mini-author-sub">Institute operations &amp; learning workflows</p>
+          </div>
+        </aside>
+
+        <!-- ================================================================
+             CENTER COLUMN: Vertically Scrollable Article (Scrollbar Hidden)
+             ================================================================ -->
+        <main
+          class="col-12 col-lg-6 edz-resarticle-center-scroll"
+          data-bs-spy="scroll"
+          data-bs-target="#edzResarticleToc"
+          data-bs-offset="80"
+          tabindex="0"
+        >
+          <article>
+            <!-- Lead Intro -->
+            <p class="edz-resarticle-lead">
+              Running a coaching centre, academy or training institute involves many connected responsibilities. Enquiries arrive, counsellors follow up, students enrol, fees are recorded, batches are organised and courses are delivered. When these activities live in separate spreadsheets, messages and registers, it becomes harder to see the full student journey. Institute management software can bring those workflows into a more connected operating view.
+            </p>
+
+            <!-- Section 01 -->
+            <section id="edz-sec-01" class="edz-resarticle-sec-block">
+              <span class="edz-resarticle-num-tag">01</span>
+              <h2 class="edz-resarticle-h2">What is institute management software?</h2>
+              <p class="edz-resarticle-p">
+                Institute management software is a digital platform designed to organise the administrative and academic workflows involved in running an education or training provider. Depending on the product, it may bring together enquiries, admissions, student information, fee administration, batches, courses, assignments, trainer coordination and reports.
+              </p>
+              <p class="edz-resarticle-p">
+                The important point is not simply having many features. The system should help your team understand how one activity connects to the next. An enquiry should have a clear path into counselling and admission, while an enrolled learner should connect to the relevant course, batch and fee information.
+              </p>
+            </section>
+
+            <!-- Section 02 -->
+            <section id="edz-sec-02" class="edz-resarticle-sec-block">
+              <span class="edz-resarticle-num-tag">02</span>
+              <h2 class="edz-resarticle-h2">The workflows to review before choosing a system</h2>
+              <p class="edz-resarticle-p">
+                Start by mapping how work currently moves through your institute. Ask the people who handle enquiries, admissions, accounts and academic delivery where information is first recorded, who updates it and where handovers become difficult.
+              </p>
+              <ul class="edz-resarticle-list">
+                <li><strong>Enquiries and lead ownership:</strong> how new student interest is captured and assigned.</li>
+                <li><strong>Counselling and admissions:</strong> how conversations, follow-ups and admission stages are tracked.</li>
+                <li><strong>Student profiles and access:</strong> where learner information is maintained and who needs to see it.</li>
+                <li><strong>Fees and payments:</strong> how fee records, due amounts and payment activity are reviewed.</li>
+                <li><strong>Courses and batches:</strong> how learners are grouped and training activity is coordinated.</li>
+                <li><strong>Assignments, certification and reports:</strong> how learning tasks and operational information are brought together.</li>
+              </ul>
+            </section>
+
+            <!-- Section 03 -->
+            <section id="edz-sec-03" class="edz-resarticle-sec-block">
+              <span class="edz-resarticle-num-tag">03</span>
+              <h2 class="edz-resarticle-h2">Questions to ask during a software evaluation</h2>
+              <p class="edz-resarticle-p">
+                A product demonstration should use examples that resemble your actual operating process. Avoid evaluating a platform only from a feature checklist. Ask the provider to show how a prospective learner moves from first enquiry to enrolment, and how the same learner's information is used by the team afterwards.
+              </p>
+              <ul class="edz-resarticle-list">
+                <li>Can the platform support our institute type and student capacity?</li>
+                <li>Can our team follow an enquiry through counselling and admission?</li>
+                <li>How are student profiles, fee records, courses and batches connected?</li>
+                <li>Which plan includes the features and capacity we need?</li>
+                <li>What onboarding, support and data-handling details should we confirm?</li>
+              </ul>
+            </section>
+
+            <!-- Section 04 -->
+            <section id="edz-sec-04" class="edz-resarticle-sec-block">
+              <span class="edz-resarticle-num-tag">04</span>
+              <h2 class="edz-resarticle-h2">A practical implementation checklist</h2>
+              <p class="edz-resarticle-p">
+                Before moving records into a new platform, agree on a small, consistent set of processes. Decide which fields are essential, define who owns each stage, clean duplicate records and document how your team should update information. Start with a representative group of users and review the workflow before expanding it.
+              </p>
+              <p class="edz-resarticle-p">
+                Also confirm the commercial and operational details directly with the provider: plan limits, billing terms, trial conditions, support arrangements, data export options and any integrations your institute depends on. These details vary by product and should not be assumed from a general feature description.
+              </p>
+            </section>
+
+            <!-- Section 05 -->
+            <section id="edz-sec-05" class="edz-resarticle-sec-block">
+              <span class="edz-resarticle-num-tag">05</span>
+              <h2 class="edz-resarticle-h2">How EDZHI fits into the institute workflow</h2>
+              <p class="edz-resarticle-p">
+                EDZHI is positioned for coaching centres, coaching institutes, academies and training providers. Its published product areas cover lead generation and distribution, 360° profiles and access control, community and announcements, admission pipeline, fee management and payments, batch and course management, assignments, certification, trainer and reports, and counsellor management.
+              </p>
+              <p class="edz-resarticle-p">
+                Explore the feature pages and published plan information, then request a walkthrough focused on the workflows your team wants to manage. The right evaluation is based on your institute's requirements, not assumptions about features or outcomes.
+              </p>
+            </section>
+
+            <hr class="edz-resarticle-divider" />
+
+            <!-- FAQ Section (Bootstrap Accordion) -->
+            <section id="edz-sec-faq" class="edz-resarticle-sec-block">
+              <div class="edz-resarticle-eyebrow">COMMON QUESTIONS</div>
+              <h2 class="edz-resarticle-h2 mb-3">Frequently asked questions</h2>
+
+              <div class="accordion accordion-flush edz-resarticle-faq" id="edzResarticleFaqAccordion">
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#edzFaqOne"
+                      aria-expanded="true"
+                      aria-controls="edzFaqOne"
+                    >
+                      Who can use institute management software?
+                    </button>
+                  </h3>
+                  <div
+                    id="edzFaqOne"
+                    class="accordion-collapse collapse show"
+                    data-bs-parent="#edzResarticleFaqAccordion"
+                  >
+                    <div class="accordion-body">
+                      It can be relevant to coaching institutes, tuition centres, academies, skill-development providers and training institutes that need to organise student and administrative workflows. The fit depends on the software's actual features and plan limits.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#edzFaqTwo"
+                      aria-expanded="false"
+                      aria-controls="edzFaqTwo"
+                    >
+                      Which features should I compare first?
+                    </button>
+                  </h3>
+                  <div
+                    id="edzFaqTwo"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#edzResarticleFaqAccordion"
+                  >
+                    <div class="accordion-body">
+                      Start with the workflows that cause the most manual work today—typically enquiry tracking, counselling follow-ups, admission conversion, fee schedules, and batch-level academic coordination—and check how cleanly data flows between them.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#edzFaqThree"
+                      aria-expanded="false"
+                      aria-controls="edzFaqThree"
+                    >
+                      How do I know whether a platform is suitable for my institute?
+                    </button>
+                  </h3>
+                  <div
+                    id="edzFaqThree"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#edzResarticleFaqAccordion"
+                  >
+                    <div class="accordion-body">
+                      Request a live walkthrough using a real student journey from your institute, verify user roles and plan capacities, and review onboarding support and data export policies before making a decision.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <hr class="edz-resarticle-divider" />
+
+            <!-- About the Author Box -->
+            <section class="edz-resarticle-author-box" aria-label="About the author">
+              <div class="d-flex align-items-start gap-3">
+                <div class="edz-resarticle-avatar mt-1" aria-hidden="true">E</div>
+                <div>
+                  <div class="edz-resarticle-eyebrow">ABOUT THE AUTHOR</div>
+                  <h3 class="edz-resarticle-author-title">EDZHI Editorial Team</h3>
+                  <p class="edz-resarticle-p mb-2" style="font-size: 0.875rem;">
+                    The EDZHI Editorial Team prepares practical resources about institute administration, coaching operations and connected learning workflows. Product references are based on EDZHI's published website information; confirm current feature and plan details with the EDZHI team.
+                  </p>
+                  <a href="/about" class="edz-resarticle-text-link">
+                    <span>About EDZHI</span>
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+            </section>
+
+            <hr class="edz-resarticle-divider" />
+
+            <!-- Category Tags Footer -->
+            <div class="d-flex flex-wrap align-items-center gap-2 pb-2">
+              <span class="me-1" style="font-size: 0.8rem; color: #71717a;">Category</span>
+              <a href="/resources/institute-management" class="edz-resarticle-tag-pill">
+                Institute Management
+              </a>
+              <a href="/resources" class="edz-resarticle-tag-pill edz-resarticle-tag-pill--subtle">
+                All resources
+              </a>
+            </div>
+          </article>
+        </main>
+
+        <!-- ================================================================
+             RIGHT STICKY COLUMN: Lead Enquiry Form & Walkthrough Card
+             ================================================================ -->
+        <aside class="col-12 col-lg-3 edz-resarticle-sticky-col" aria-label="Enquiry form">
+          <!-- Main Enquiry Card -->
+          <div class="edz-resarticle-form-card">
+            <div class="edz-resarticle-eyebrow">LET'S TALK</div>
+            <h2 class="edz-resarticle-form-heading">Discuss your institute's needs.</h2>
+            <p class="edz-resarticle-form-sub">
+              Share your details and tell us what you would like to manage.
+            </p>
+
+            <form action="#" method="post">
+              <div class="mb-2">
+                <label for="edzName" class="form-label">Your name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="edzName"
+                  placeholder="Full name"
+                  required
+                />
+              </div>
+
+              <div class="mb-2">
+                <label for="edzEmail" class="form-label">Email address</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="edzEmail"
+                  placeholder="you@example.com"
+                  required
+                />
+              </div>
+
+              <div class="mb-2">
+                <label for="edzMobile" class="form-label">Mobile number</label>
+                <input
+                  type="tel"
+                  class="form-control"
+                  id="edzMobile"
+                  placeholder="Your contact number"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="edzMessage" class="form-label">Message</label>
+                <textarea
+                  class="form-control"
+                  id="edzMessage"
+                  rows="3"
+                  placeholder="What would you like help with?"
+                ></textarea>
+              </div>
+
+              <div class="form-check mb-3">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="edzConsent"
+                  required
+                />
+                <label class="form-check-label" for="edzConsent">
+                  I agree to be contacted about my enquiry.
+                </label>
+              </div>
+
+              <button type="submit" class="btn edz-resarticle-submit-btn">
+                <span>Send enquiry</span>
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </button>
+
+              <p class="edz-resarticle-form-note">
+                Your details will be used to respond to this enquiry.
+              </p>
+            </form>
+          </div>
+
+          <!-- Secondary Walkthrough Card -->
+          <div class="edz-resarticle-demo-card">
+            <div class="edz-resarticle-demo-icon">
+              <i class="bi bi-envelope" aria-hidden="true"></i>
+            </div>
+            <div class="edz-resarticle-demo-title">Prefer a product walkthrough?</div>
+            <a href="/book-demo" class="edz-resarticle-demo-link">
+              <span>Book a demo</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+  
+    <!-- ====== Footer start (place after </main>) ====== -->
+    <footer class="edzhome-footer">
+      <div class="container">
+        <div class="row gy-4 gx-4 gx-xl-5">
+          <!-- Brand column -->
+          <div class="col-12 col-lg-3">
+            <a class="edzhome-footer__logo" href="/" aria-label="EDZHICRM home"
+              ><img src="./edzhi (2).svg" alt="EDZHICRM"
+            /></a>
+            <!-- <a class="edzhome-footer__logo" href="/" aria-label="EDZHICRM home" style="text-decoration: none;"> <div class="nav-logo">EDZHI<span>C</span><em>R</em>M</div></a> -->
+            <p class="edzhome-footer__about">
+              All-in-one business CRM combining lead management, field force GPS
+              tracking, invoicing, helpdesk and AI automation.
+            </p>
+            <span class="edzhome-iso"
+              ><i class="bi bi-shield-fill-check" aria-hidden="true"></i>ISO
+              27001 Certified</span
+            >
+            <div class="edzhome-footer__social">
+              <a class="edzhome-social" href="#" aria-label="X (Twitter)"
+                ><i class="bi bi-twitter-x" aria-hidden="true"></i
+              ></a>
+              <a class="edzhome-social" href="#" aria-label="LinkedIn"
+                ><i class="bi bi-linkedin" aria-hidden="true"></i
+              ></a>
+              <a class="edzhome-social" href="#" aria-label="Instagram"
+                ><i class="bi bi-instagram" aria-hidden="true"></i
+              ></a>
+              <a class="edzhome-social" href="#" aria-label="YouTube"
+                ><i class="bi bi-youtube" aria-hidden="true"></i
+              ></a>
+              <a class="edzhome-social" href="#" aria-label="WhatsApp"
+                ><i class="bi bi-whatsapp" aria-hidden="true"></i
+              ></a>
+            </div>
+          </div>
+
+          <!-- Link columns: 2 per row on phones, 4 across from 768px -->
+          <nav class="col-12 col-sm-4 col-lg-3" aria-label="CRM Features">
+            <h3 class="edzhome-footer__title">CRM Features</h3>
+            <ul class="edzhome-footer__links list-unstyled edzhome-footer__links--cols">
+              <li><a href="#">Lead Generation</a></li>
+              <li><a href="#">Lead Distribution</a></li>
+              <li><a href="#">Deal Pipeline</a></li>
+              <li><a href="#">Marketing Automation</a></li>
+              <li><a href="#">Quotes &amp; Invoicing</a></li>
+              <li><a href="#">Payment Gateway</a></li>
+              <li><a href="#">Helpdesk Ticketing</a></li>
+              <li><a href="#">AI Chatbot</a></li>
+            </ul>
+          </nav>
+          <!-- <nav class="col-6 col-md-3 col-lg-2" aria-label="Field Force">
+            <h3 class="edzhome-footer__title">Field Force</h3>
+            <ul class="edzhome-footer__links list-unstyled">
+              <li><a href="#">GPS Employee Tracking</a></li>
+              <li><a href="#">Field Service FSM</a></li>
+              <li><a href="#">Geo Attendance</a></li>
+              <li><a href="#">Beat Plan Scheduler</a></li>
+              <li><a href="#">MR Reporting</a></li>
+              <li><a href="#">HRMS &amp; Payroll</a></li>
+              <li><a href="#">Expense Management</a></li>
+            </ul>
+          </nav> -->
+          <nav class="col-6 col-sm-4 col-lg-3" aria-label="Industries">
+            <h3 class="edzhome-footer__title">Industries</h3>
+            <ul class="edzhome-footer__links list-unstyled">
+              <li><a href="#">Real Estate CRM</a></li>
+              <li><a href="#">Travel Agency</a></li>
+              <li><a href="#">Insurance Agency</a></li>
+              <li><a href="#">Education &amp; Coaching</a></li>
+              <li><a href="#">SaaS &amp; Startups</a></li>
+              <li><a href="#">Logistics</a></li>
+              <li><a href="#">Manufacturing</a></li>
+            </ul>
+          </nav>
+          <nav class="col-6 col-sm-4 col-lg-3" aria-label="Company">
+            <h3 class="edzhome-footer__title">Company</h3>
+            <ul class="edzhome-footer__links list-unstyled">
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Blog &amp; Resources</a></li>
+              <li><a href="#">Become a Partner</a></li>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="./privacy.html">Privacy Policy</a></li>
+              <li><a href="./refund.html">Refund Policy</a></li>
+              <li><a href="./terms.html">Terms of Service</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <!-- Bottom bar -->
+        <div class="edzhome-footer__bar">
+          <p class="edzhome-footer__copy">
+            © 2026 EDZHICRM. All rights reserved. Made with
+            <i
+              class="bi bi-heart-fill edzhome-footer__heart"
+              aria-label="love"
+            ></i>
+            for Indian businesses.
+          </p>
+          <ul class="edzhome-footer__legal list-unstyled">
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Refunds</a></li>
+            <li><a href="#">Security</a></li>
+            <li><a href="#">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+    <!-- ====== Footer end ====== -->
+  <!-- Bootstrap 5.3 JS Bundle (optional if other page components require it) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
