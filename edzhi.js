@@ -316,7 +316,18 @@
 
     /* ---------- RESOURCE ARTICLE PAGE (edz-resarticle-) ---------- */
     '.edz-resarticle-hero__top', '.edz-resarticle-hero__title', '.edz-resarticle-hero__lead', '.edz-resarticle-hero__meta', '.edz-resarticle-cover',
-
+    /* ---------- SOLUTION PAGE (edz-solution-) ---------- */
+    '.edz-solution-hero__label', '.edz-solution-hero__title', '.edz-solution-hero__text',
+    '.edz-solution-hero__actions', '.edz-solution-hero__points', '.edz-solution-visual',
+    '.edz-solution-answer .row.gy-5 > [class*="col"]',
+    '.edz-solution-head', '.edz-solution-pain .row > [class*="col"]',
+    '.edz-solution-journey .row > .col', '.edz-solution-frame--wide',
+    '.edz-solution-features .row > .col', '.edz-solution-info',
+    '.edz-solution-roles .row > [class*="col"]', '.edz-solution-day .row > [class*="col"]',
+    '.edz-solution-proof .row > [class*="col"]',
+    '.edz-solution-table', '.edz-solution-strip',
+    '.edz-solution-setup .row.g-4 > [class*="col"]', '.edz-solution-quote .row > [class*="col"]',
+    '.edz-solution-faq .row > [class*="col"]', '.edz-solution-explore .row > [class*="col"]', '.edz-solution-end__box',
     /* ---------- SHARED (footer is on every page) ---------- */
     '.edzhome-footer .row > [class*="col"]', '.edzhome-footer__bar'
   ].join(',');

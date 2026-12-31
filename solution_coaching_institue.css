@@ -1,0 +1,315 @@
+/* <!--start--> EDZHI SOLUTION PAGE: HERO  (prefix: edz-solution-)
+   Uses the :root variables and .edzhome-btn from edzhi.css */
+
+.edz-solution-hero {
+  padding: calc(4.75rem + clamp(1.5rem, 4vw, 3.5rem)) 0 clamp(3rem, 6vw, 5rem);  /* clears fixed navbar */
+  background: var(--edz-bg-surface);
+  border-bottom: 1px solid var(--edz-border-color-soft);
+  overflow: hidden;
+}
+
+/* ---------- Content ---------- */
+.edz-solution-hero__label {
+  display: flex; align-items: center; gap: .6rem; margin: 0 0 var(--edz-spacing-5);
+  font-size: var(--edz-font-size-xs); font-weight: var(--edz-font-weight-bold);
+  letter-spacing: .12em; text-transform: uppercase; color: var(--edz-text-eyebrow);
+}
+.edz-solution-hero__label::before { content: ""; flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: var(--edz-color-primary); }
+.edz-solution-hero__title {
+  margin: 0 0 var(--edz-spacing-6);
+  font-size: clamp(2rem, 6vw, 3.5rem); font-weight: var(--edz-font-weight-extrabold);
+  line-height: 1.08; letter-spacing: -.035em; text-wrap: balance;
+}
+@media (min-width: 992px) { .edz-solution-hero__title { font-size: clamp(2rem, .5rem + 3vw, 3.5rem); } }
+.edz-solution-hero__text { max-width: 36rem; margin: 0 0 var(--edz-spacing-8); font-size: var(--edz-font-size-lg); line-height: var(--edz-line-height-relaxed); color: var(--edz-text-muted); }
+
+/* ---------- Buttons ---------- */
+.edz-solution-hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: var(--edz-spacing-6); }
+.edz-solution-btn { padding: .95rem 1.5rem; font-size: var(--edz-font-size-base); border-radius: var(--edz-radius-lg); }
+.edz-solution-btn:hover .bi { transform: translateX(4px); }
+.edz-solution-btn--text { color: var(--edz-color-dark); }
+.edz-solution-btn--text:hover { color: var(--edz-color-dark); background: var(--edz-bg-soft); }
+
+/* ---------- Check points ---------- */
+.edz-solution-hero__points { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 0; font-size: var(--edz-font-size-sm); color: var(--edz-text-muted); }
+.edz-solution-hero__points li { display: flex; align-items: center; gap: .5rem; }
+.edz-solution-hero__points .bi { color: var(--edz-text-eyebrow); }
+
+/* ---------- Dashboard visual ---------- */
+.edz-solution-visual { max-width: 42rem; margin: 0 auto; }
+.edz-solution-visual__frame {
+  overflow: hidden; background: var(--edz-bg-white);
+  border: 1px solid var(--edz-border-color-soft); border-radius: var(--edz-radius-card);
+  box-shadow: 14px 14px 0 var(--edz-bg-soft), 0 32px 60px -32px rgba(var(--edz-color-dark-rgb), .4);
+}
+.edz-solution-visual__bar { display: flex; gap: .4rem; padding: .8rem 1rem; border-bottom: 1px solid var(--edz-border-color-soft); }
+.edz-solution-visual__bar span { width: .6rem; height: .6rem; border-radius: 50%; background: #FF5F57; }
+.edz-solution-visual__bar span:nth-child(2) { background: #FEBC2E; }
+.edz-solution-visual__bar span:nth-child(3) { background: #28C840; }
+
+/* Image wrapper: ratio is fixed, so any image size fits without stretching */
+.edz-solution-visual__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--edz-bg-soft); }
+.edz-solution-visual__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+
+.edz-solution-visual__caption { display: flex; justify-content: center; gap: .6rem; margin-top: 2rem; font-size: var(--edz-font-size-sm); color: var(--edz-text-muted); }
+.edz-solution-visual__caption .bi { color: var(--edz-text-eyebrow); }
+
+/* ---------- Phones ---------- */
+@media (max-width: 575.98px) {
+  .edz-solution-hero__actions .btn { width: 100%; }
+  .edz-solution-visual__frame { margin-right: 8px; box-shadow: 8px 8px 0 var(--edz-bg-soft); }
+}
+@media (prefers-reduced-motion: reduce) { .edz-solution-btn, .edz-solution-btn .bi { transition: none; } }
+/* <!--end--> EDZHI SOLUTION PAGE: HERO */
+
+/* <!--start--> EDZHI SOLUTION PAGE: QUICK ANSWER (append to solution.css) */
+.edz-solution-answer { padding-block: clamp(2rem, 3.5vw, 3rem); background: var(--edz-bg-body); }
+
+/* ---------- Content ---------- */
+.edz-solution-answer__label {
+  margin: 0 0 var(--edz-spacing-4); font-size: var(--edz-font-size-xs); font-weight: var(--edz-font-weight-bold);
+  letter-spacing: .12em; text-transform: uppercase; color: var(--edz-text-eyebrow);
+}
+.edz-solution-answer__title {
+  margin: 0 0 var(--edz-spacing-5); font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.25rem);
+  font-weight: var(--edz-font-weight-extrabold); line-height: 1.15; letter-spacing: var(--edz-letter-spacing-tight); text-wrap: balance;
+}
+.edz-solution-answer__text { max-width: 36rem; margin: 0 0 var(--edz-spacing-4); line-height: 1.65; color: var(--edz-text-muted); }
+.edz-solution-answer__link {
+  display: inline-flex; align-items: center; gap: .6rem; margin-top: var(--edz-spacing-3); padding-bottom: .35rem;
+  border-bottom: 2px solid var(--edz-color-primary); color: var(--edz-color-dark);
+  font-size: var(--edz-font-size-sm); font-weight: var(--edz-font-weight-bold); text-decoration: none;
+}
+.edz-solution-answer__link .bi { transition: transform var(--edz-transition); }
+.edz-solution-answer__link:hover { color: var(--edz-text-eyebrow); }
+.edz-solution-answer__link:hover .bi { transform: translateX(5px); }
+
+/* ---------- Workflow panel ---------- */
+.edz-solution-panel {
+  padding: clamp(.75rem, 1.5vw, 1rem); background: var(--edz-bg-surface);
+  border: 1px solid var(--edz-border-color-soft); border-radius: var(--edz-radius-card);
+  box-shadow: 0 30px 60px -36px rgba(var(--edz-color-dark-rgb), .35);
+}
+.edz-solution-panel__figure { margin: 0 0 .75rem; overflow: hidden; background: var(--edz-bg-white); border: 1px solid var(--edz-border-color-soft); border-radius: var(--edz-radius-xl); }
+/* Image wrapper: fixed ratio. "contain" keeps diagram labels from being cropped */
+.edz-solution-panel__media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--edz-bg-white); }
+.edz-solution-panel__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.edz-solution-panel__caption { padding: .4rem .75rem; border-top: 1px solid var(--edz-border-color-soft); font-size: var(--edz-font-size-xs); color: var(--edz-text-muted); }
+
+/* ---------- Steps ---------- */
+.edz-solution-step {
+  position: relative; height: 100%; padding: .6rem .75rem; background: var(--edz-bg-white);
+  border: 1px solid var(--edz-border-color-soft); border-radius: var(--edz-radius-lg);
+}
+.edz-solution-step__num { display: block; line-height: 1.3; font-size: var(--edz-font-size-xs); font-weight: var(--edz-font-weight-bold); color: var(--edz-text-eyebrow); }
+.edz-solution-step__title { margin: 0; font-size: .9375rem; font-weight: var(--edz-font-weight-bold); }
+.edz-solution-step__text { margin: 0; font-size: var(--edz-font-size-xs); line-height: 1.4; color: var(--edz-text-muted); }
+/* Arrow sits in the gap between two cards */
+.edz-solution-step__arrow {
+  position: absolute; z-index: 1; top: 50%; right: 0; transform: translate(75%, -50%);
+  display: grid; place-items: center; width: 1.4rem; height: 1.4rem;
+  border-radius: 50%; background: var(--edz-color-primary); font-size: .75rem;
+}
+/* No arrow at the end of a row: 2 per row on phones, 3 from 576px */
+@media (max-width: 575.98px) { .edz-solution-panel li:nth-child(2n) .edz-solution-step__arrow { display: none; } }
+@media (min-width: 576px) { .edz-solution-panel li:nth-child(3n) .edz-solution-step__arrow { display: none; } }
+
+/* Laptops: image height follows the screen height, so the section fits without scrolling */
+@media (min-width: 992px) {
+  .edz-solution-panel__media { aspect-ratio: auto; height: clamp(11rem, 32vh, 16rem); }
+}
+
+@media (prefers-reduced-motion: reduce) { .edz-solution-answer__link .bi { transition: none; } }
+/* <!--end--> EDZHI SOLUTION PAGE: QUICK ANSWER */
+
+/* <!--start--> EDZHI SOLUTION PAGE: PAIN POINTS + STUDENT JOURNEY
+   Append to solution.css AFTER the Quick answer block (reuses its label, title, text, link and step styles) */
+.edz-solution-pain, .edz-solution-journey { padding-block: clamp(2.5rem, 4vw, 3.5rem); }
+.edz-solution-pain { background: var(--edz-bg-surface); }
+.edz-solution-journey { background: var(--edz-bg-body); scroll-margin-top: 4.75rem; }
+.edz-solution-head { max-width: 46rem; margin-bottom: var(--edz-spacing-6); }
+.edz-solution-head .edz-solution-answer__text { margin-bottom: 0; }
+
+/* ---------- Cards ---------- */
+.edz-solution-card {
+  height: 100%; padding: 1.15rem; background: var(--edz-bg-white);
+  border: 1px solid var(--edz-border-color-soft); border-radius: var(--edz-radius-xl);
+  transition: border-color var(--edz-transition), box-shadow var(--edz-transition);
+}
+.edz-solution-card:hover { border-color: var(--edz-color-primary); box-shadow: 0 14px 28px -20px rgba(var(--edz-color-dark-rgb), .45); }
+.edz-solution-card--row { display: flex; gap: .85rem; }
+.edz-solution-card__icon {
+  display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; margin-bottom: .85rem;
+  border-radius: var(--edz-radius-lg); background: var(--edz-bg-soft); color: var(--edz-text-eyebrow); font-size: 1.15rem;
+}
+.edz-solution-card__icon--yellow { margin: 0; background: var(--edz-color-primary); color: var(--edz-color-dark); }
+.edz-solution-card__title { margin: 0 0 .35rem; font-size: var(--edz-font-size-base); font-weight: var(--edz-font-weight-bold); line-height: 1.35; }
+.edz-solution-card__text { margin: 0; font-size: var(--edz-font-size-sm); line-height: 1.6; color: var(--edz-text-muted); }
+
+/* ---------- Image frames ---------- */
+.edz-solution-frame { overflow: hidden; background: var(--edz-bg-white); border: 1px solid var(--edz-border-color-soft); border-radius: var(--edz-radius-card); }
+.edz-solution-frame__media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--edz-bg-soft); }
+.edz-solution-frame__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.edz-solution-frame__caption { padding: .55rem .9rem; font-size: var(--edz-font-size-xs); color: var(--edz-text-muted); border-top: 1px solid var(--edz-border-color-soft); }
+.edz-solution-frame--wide { margin: var(--edz-spacing-6) 0 var(--edz-spacing-4); }
+.edz-solution-frame--wide img { object-position: center; }
+@media (min-width: 992px) { .edz-solution-frame--wide .edz-solution-frame__media { aspect-ratio: auto; height: clamp(14rem, 48vh, 24rem); } }
+
+.edz-solution-subtitle { margin: 0 0 var(--edz-spacing-4); font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem); font-weight: var(--edz-font-weight-extrabold); line-height: 1.2; }
+.edz-solution-linkbtn { background: none; border-width: 0 0 2px; border-style: solid; padding-inline: 0; text-align: left; }
+
+/* ---------- Timeline ---------- */
+.edz-solution-timeline { margin-bottom: var(--edz-spacing-5); }
+.edz-solution-timeline .edz-solution-step { border-color: var(--edz-border-color-soft); }
+/* Hide the arrow at the end of each row: 2, 3, then 6 per row */
+@media (max-width: 767.98px) { .edz-solution-timeline li:nth-child(2n) .edz-solution-step__arrow { display: none; } }
+@media (min-width: 768px) and (max-width: 991.98px) { .edz-solution-timeline li:nth-child(3n) .edz-solution-step__arrow { display: none; } }
+@media (min-width: 992px) { .edz-solution-timeline li:last-child .edz-solution-step__arrow { display: none; } }
+
+@media (prefers-reduced-motion: reduce) { .edz-solution-card { transition: none; } }
+/* <!--end--> EDZHI SOLUTION PAGE: PAIN POINTS + STUDENT JOURNEY */
+
+/* <!--start--> EDZHI SOLUTION PAGE: CORE FEATURES
+   Append to solution.css after the earlier blocks (reuses head, label, title, text and link styles) */
+.edz-solution-features { padding-block: clamp(2.5rem, 4vw, 3.5rem); background: var(--edz-bg-surface); }
+
+/* ---------- Cards (Bootstrap .card + h-100 = equal height per row) ---------- */
+.edz-solution-feature {
+  --bs-card-bg: var(--edz-bg-white); --bs-card-border-width: 1px; --bs-card-border-color: var(--edz-border-color-soft);
+  --bs-card-border-radius: var(--edz-radius-xl); --bs-card-spacer-x: 1.15rem; --bs-card-spacer-y: 1rem;
+  overflow: hidden; transition: border-color var(--edz-transition);
+}
+.edz-solution-feature:hover, .edz-solution-feature:focus-within { border-color: var(--edz-color-primary); }
+
+/* Image wrapper: same ratio on every card, whatever the backend sends */
+.edz-solution-feature__media { position: relative; flex: none; aspect-ratio: 16 / 9; overflow: hidden; background: var(--edz-bg-soft); border-bottom: 1px solid #ece5d2; }
+.edz-solution-feature__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+
+.edz-solution-feature__tag { margin: 0 0 .35rem; font-size: .6875rem; font-weight: var(--edz-font-weight-bold); letter-spacing: .12em; text-transform: uppercase; color: var(--edz-text-eyebrow); }
+.edz-solution-feature__title { margin: 0 0 .35rem; font-size: var(--edz-font-size-lg); font-weight: var(--edz-font-weight-bold); line-height: 1.35; }
+.edz-solution-feature__text { margin: 0 0 .9rem; font-size: var(--edz-font-size-sm); line-height: 1.6; color: var(--edz-text-muted); }
+.edz-solution-feature__link { align-self: flex-start; font-size: var(--edz-font-size-sm); font-weight: var(--edz-font-weight-bold); color: var(--edz-color-dark); text-decoration: none; }
+.edz-solution-feature:hover .edz-solution-feature__link { color: var(--edz-text-eyebrow); }
+
+/* ---------- Information box ---------- */
+.edz-solution-info {
+  display: flex; align-items: flex-start; gap: .85rem; margin: var(--edz-spacing-6) 0 var(--edz-spacing-4); padding: 1rem 1.25rem;
+  background: var(--edz-bg-body); border: 1px solid var(--edz-color-primary); border-radius: var(--edz-radius-lg);
+}
+.edz-solution-info .bi { flex: none; font-size: 1.25rem; color: var(--edz-text-eyebrow); }
+.edz-solution-info p { margin: 0; font-size: var(--edz-font-size-sm); line-height: 1.6; }
+
+@media (prefers-reduced-motion: reduce) { .edz-solution-feature { transition: none; } }
+/* <!--end--> EDZHI SOLUTION PAGE: CORE FEATURES */
+
+/* <!--start--> EDZHI SOLUTION PAGE: ROLES + WORKFLOW + PROOF (append to solution.css) */
+.edz-solution-roles, .edz-solution-day, .edz-solution-proof { padding-block: clamp(2.5rem, 4vw, 3.5rem); }
+.edz-solution-roles, .edz-solution-proof { background: var(--edz-bg-body); }
+.edz-solution-day { background: var(--edz-bg-surface); }
+
+/* ---------- Role tabs ---------- */
+.edz-solution-roles__box { padding: .75rem; margin-bottom: var(--edz-spacing-4); background: var(--edz-bg-white); border: 1px solid var(--edz-border-color-soft); border-radius: var(--edz-radius-card); }
+.edz-solution-roles__nav { --bs-nav-pills-link-active-bg: var(--edz-color-primary); --bs-nav-pills-link-active-color: var(--edz-color-dark); gap: .5rem; }
+.edz-solution-roles__nav .nav-link { display: flex; align-items: center; gap: .85rem; padding: .7rem .85rem; text-align: left; border-radius: var(--edz-radius-lg); background: var(--edz-color-dark); color: var(--edz-text-on-dark); }
+.edz-solution-roles__nav .nav-link:hover { background: var(--edz-color-dark-hover); }
+.edz-solution-roles__nav .nav-link.active { background: var(--edz-color-primary); color: var(--edz-color-dark); }
+.edz-solution-roles__nav .nav-link:focus-visible { outline: 3px solid var(--edz-color-dark); outline-offset: 2px; }
+.edz-solution-roles__nav strong, .edz-solution-roles__nav small { display: block; line-height: 1.35; }
+.edz-solution-roles__nav small { font-size: var(--edz-font-size-xs); opacity: .8; }
+.edz-solution-roles__icon { display: grid; place-items: center; flex: none; width: 2.4rem; height: 2.4rem; border-radius: var(--edz-radius-md); background: var(--edz-color-primary); color: var(--edz-color-dark); font-size: 1.1rem; }
+.edz-solution-roles__nav .active .edz-solution-roles__icon { background: var(--edz-bg-white); }
+
+/* ---------- Numbered / timed rows ---------- */
+.edz-solution-detail li, .edz-solution-day__list li { display: flex; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--edz-border-color-soft); }
+.edz-solution-detail li > span, .edz-solution-day__time { flex: none; font-size: var(--edz-font-size-xs); font-weight: var(--edz-font-weight-bold); color: var(--edz-text-eyebrow); line-height: 1.8; }
+.edz-solution-day__time { width: 5.5rem; }
+.edz-solution-detail h4, .edz-solution-day__list h3 { margin: 0 0 .2rem; font-size: var(--edz-font-size-base); font-weight: var(--edz-font-weight-bold); line-height: 1.4; }
+.edz-solution-detail p, .edz-solution-day__list p { margin: 0; font-size: var(--edz-font-size-sm); line-height: 1.6; color: var(--edz-text-muted); }
+
+/* ---------- Evidence card ---------- */
+.edz-solution-evidence { padding: clamp(1.5rem, 3vw, 2.25rem); background: var(--edz-color-dark); color: var(--edz-text-on-dark-muted); border-radius: var(--edz-radius-card); }
+.edz-solution-evidence__label { margin: 0 0 1rem; font-size: var(--edz-font-size-xs); font-weight: var(--edz-font-weight-bold); letter-spacing: .12em; text-transform: uppercase; color: var(--edz-color-primary); }
+.edz-solution-evidence h3 { margin: 0 0 .75rem; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); font-weight: var(--edz-font-weight-extrabold); color: var(--edz-text-on-dark); }
+.edz-solution-evidence p { font-size: var(--edz-font-size-sm); line-height: 1.65; }
+.edz-solution-evidence li { display: flex; gap: .65rem; padding: .65rem 0; border-top: 1px solid rgba(255, 255, 255, .14); font-size: var(--edz-font-size-sm); }
+.edz-solution-evidence li .bi { color: var(--edz-color-primary); }
+
+@media (max-width: 575.98px) { .edz-solution-day__list li { flex-direction: column; gap: .15rem; } }
+/* <!--end--> EDZHI SOLUTION PAGE: ROLES + WORKFLOW + PROOF */
+
+
+/* <!--start--> EDZHI SOLUTION PAGE: COMPARISON + SETUP + QUOTATION (append to solution.css) */
+.edz-solution-compare, .edz-solution-setup, .edz-solution-quote { padding-block: clamp(2.5rem, 4vw, 3.5rem); }
+.edz-solution-compare, .edz-solution-quote { background: var(--edz-bg-surface); }
+.edz-solution-setup { background: var(--edz-bg-body); }
+
+/* ---------- Table ---------- */
+.edz-solution-table { border: 1px solid var(--edz-border-color-soft); border-radius: var(--edz-radius-xl); background: var(--edz-bg-white); }
+.edz-solution-table .table { --bs-table-bg: transparent; --bs-table-border-color: var(--edz-border-color-soft); min-width: 40rem; font-size: var(--edz-font-size-sm); }
+.edz-solution-table th, .edz-solution-table td { padding: .75rem 1rem; border-width: 0 0 1px; }
+.edz-solution-table thead th { background: var(--edz-bg-body); }
+.edz-solution-table tbody tr:last-child > * { border-bottom: 0; }
+
+/* ---------- Summary strip ---------- */
+.edz-solution-strip { margin-top: 1rem; padding: 1.15rem 1.25rem; background: var(--edz-bg-body); border: 1px solid var(--edz-border-color-soft); border-radius: var(--edz-radius-xl); }
+.edz-solution-strip__icon { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-bottom: .6rem; border-radius: var(--edz-radius-lg); background: var(--edz-bg-soft); color: var(--edz-text-eyebrow); font-size: 1.15rem; }
+.edz-solution-strip h3, .edz-solution-note h3 { margin: 0 0 .2rem; font-size: var(--edz-font-size-base); font-weight: var(--edz-font-weight-bold); }
+.edz-solution-strip p, .edz-solution-note p { margin: 0; font-size: var(--edz-font-size-sm); line-height: 1.6; color: var(--edz-text-muted); }
+
+/* ---------- Notes ---------- */
+.edz-solution-note { display: flex; gap: .85rem; margin-top: 1rem; padding: .9rem 1rem; background: var(--edz-bg-surface); border-left: 3px solid var(--edz-color-primary); border-radius: var(--edz-radius-md); }
+.edz-solution-note .bi { color: var(--edz-text-eyebrow); font-size: 1.25rem; }
+.edz-solution-note:last-of-type { margin-bottom: var(--edz-spacing-3); }
+
+/* ---------- Dark form ---------- */
+.edz-solution-form { padding: clamp(1.25rem, 3vw, 2rem); background: var(--edz-color-dark); color: var(--edz-text-on-dark-muted); border-radius: var(--edz-radius-card); scroll-margin-top: 6rem; }
+.edz-solution-form h3 { margin: 0 0 .5rem; font-size: clamp(1.4rem, 1.1rem + 1vw, 1.875rem); font-weight: var(--edz-font-weight-extrabold); color: var(--edz-text-on-dark); }
+.edz-solution-form p, .edz-solution-form label { font-size: var(--edz-font-size-sm); }
+.edz-solution-form .form-label { margin-bottom: .3rem; color: var(--edz-text-on-dark); }
+.edz-solution-form .form-control { background: var(--edz-color-dark-hover); border: 1px solid rgba(255, 255, 255, .18); color: var(--edz-text-on-dark); font-size: var(--edz-font-size-sm); padding: .65rem .85rem; }
+.edz-solution-form .form-control::placeholder { color: rgba(255, 255, 255, .5); }
+.edz-solution-form .form-control:focus, .edz-solution-form .form-check-input:focus { border-color: var(--edz-color-primary); box-shadow: 0 0 0 .2rem rgba(var(--edz-color-primary-rgb), .3); }
+.edz-solution-form .form-check-input:checked { background-color: var(--edz-color-primary); border-color: var(--edz-color-primary); }
+.edz-solution-form .form-control:user-invalid { border-color: #ff8a8d; }
+.edz-solution-form__small { margin: .85rem 0 0; text-align: center; }
+
+/* ---------- Quotation: both cards share the row height ---------- */
+.edz-solution-quote__card { height: 100%; background: var(--edz-bg-body); border: 1px solid #ece5d2; border-radius: var(--edz-radius-card); }
+.edz-solution-quote__card--image { display: flex; padding: 1rem; }
+.edz-solution-quote__media { position: relative; flex: 1; min-height: 16rem; overflow: hidden; border-radius: var(--edz-radius-xl); background: var(--edz-bg-white); }
+.edz-solution-quote__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.edz-solution-quote__card--text { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(1.5rem, 3vw, 2.5rem); }
+@media (max-width: 575.98px) { .edz-solution-quote__card--text .btn { width: 100%; } .edz-solution-quote__media { min-height: 12rem; } }
+/* <!--end--> EDZHI SOLUTION PAGE: COMPARISON + SETUP + QUOTATION */
+
+/* <!--start--> EDZHI SOLUTION PAGE: FAQ + EXPLORE + CTA (append to solution.css) */
+.edz-solution-faq, .edz-solution-explore, .edz-solution-end { padding-block: clamp(2.5rem, 4vw, 3.5rem); }
+.edz-solution-faq, .edz-solution-end { background: var(--edz-bg-body); }
+.edz-solution-explore { background: var(--edz-bg-surface); }
+
+/* ---------- FAQ accordion ---------- */
+.edz-solution-accordion {
+  --bs-accordion-bg: transparent; --bs-accordion-border-color: var(--edz-border-color-soft); --bs-accordion-border-width: 1px;
+  --bs-accordion-btn-padding-x: 0; --bs-accordion-btn-padding-y: 1rem; --bs-accordion-body-padding-x: 0;
+  --bs-accordion-active-bg: transparent; --bs-accordion-active-color: var(--edz-color-dark); --bs-accordion-btn-focus-box-shadow: none;
+}
+.edz-solution-accordion .accordion-button { gap: 1rem; font-size: .9375rem; font-weight: var(--edz-font-weight-bold); box-shadow: none; text-align: left; }
+.edz-solution-accordion .accordion-button:focus-visible { outline: 3px solid var(--edz-color-primary); outline-offset: 2px; }
+.edz-solution-accordion .accordion-body { padding-top: 0; font-size: var(--edz-font-size-sm); line-height: 1.7; color: var(--edz-text-muted); }
+
+/* ---------- Explore: image and equal-height link cards ---------- */
+.edz-solution-explore__media img { object-position: center; }
+.edz-solution-link { display: flex; flex-direction: column; gap: .3rem; color: var(--edz-color-dark); text-decoration: none; }
+.edz-solution-link small { font-size: .6875rem; font-weight: var(--edz-font-weight-bold); letter-spacing: .12em; text-transform: uppercase; color: var(--edz-text-eyebrow); }
+.edz-solution-link strong { font-size: var(--edz-font-size-base); line-height: 1.4; }
+.edz-solution-link .bi { align-self: flex-end; margin-top: auto; }
+.edz-solution-link:hover { color: var(--edz-color-dark); }
+.edz-solution-link:focus-visible { outline: 3px solid var(--edz-color-primary); outline-offset: 2px; }
+
+/* ---------- Dark CTA banner ---------- */
+.edz-solution-end__box { padding: clamp(1.5rem, 4vw, 3rem); background: var(--edz-color-dark); color: var(--edz-text-on-dark-muted); border-radius: var(--edz-radius-card); }
+.edz-solution-end__box h2 { margin: 0 0 .75rem; font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.5rem); font-weight: var(--edz-font-weight-extrabold); line-height: 1.15; color: var(--edz-text-on-dark); }
+.edz-solution-end__alt { margin: 1rem 0 0; text-align: center; font-size: var(--edz-font-size-sm); color: var(--edz-text-muted); }
+.edz-solution-end__alt a { font-weight: var(--edz-font-weight-bold); color: var(--edz-color-dark); }
+@media (max-width: 575.98px) { .edz-solution-end__box .btn { width: 100%; } }
+/* <!--end--> EDZHI SOLUTION PAGE: FAQ + EXPLORE + CTA */
